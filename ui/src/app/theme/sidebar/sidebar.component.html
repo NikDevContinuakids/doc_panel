@@ -1,0 +1,120 @@
+<ul class="d-grid gap-4 list-unstyled">
+  <li
+    class="d-flex gap-4"
+    routerLinkActive="active"
+    *ngFor="let menuItem of menus"
+  >
+    <i class="{{ menuItem.icon }}"></i>
+    <div>
+      <h5 class="mb-0">
+        <a
+        class="matero-sidemenu-link"
+        [routerLink]="['/', menuItem.state]"
+        *ngIf="menuItem.type === 'link'"
+      >
+        {{ menuItem.name }}
+        <!-- <span class="menu-name">{{ menuItem.name }}</span> -->
+        <!-- <span class="menu-label bg-{{ menuItem.label.color }}" *ngIf="menuItem.label">
+          {{ menuItem.label.value }}
+        </span>
+        <span fxFlex></span>
+        <span class="menu-badge bg-{{ menuItem.badge.color }}" *ngIf="menuItem.badge">
+          {{ menuItem.badge.value }}
+        </span> -->
+      </a>
+      </h5>
+    </div>
+  </li>
+<!--
+
+  <li class="d-flex gap-4">
+    <i class="bi bi-people"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Family</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-heart-pulse"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Care Team</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-calendar4-event"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Appointment</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-card-checklist"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Assessments</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-bandaid"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Vaccination</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-fingerprint"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Milestones</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-align-end"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Height</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-align-top"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Weight</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-headphones"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Head Size</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-life-preserver"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Services</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-journal-text"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Conditions</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-file-code"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Development</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-hospital"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Clinic</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-person-rolodex"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Contact</a></h5>
+    </div>
+  </li>
+  <li class="d-flex gap-4">
+    <i class="bi bi-geo-alt"></i>
+    <div>
+      <h5 class="mb-0"><a href="#">Locations</a></h5>
+    </div>
+  </li>
+</ul> -->
