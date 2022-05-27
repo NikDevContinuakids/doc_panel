@@ -7,6 +7,7 @@ import { OrganisationService } from '../common/services/organisation.service';
   templateUrl: './organisation-registration.component.html',
   styleUrls: ['./organisation-registration.component.scss']
 })
+
 export class OrganisationRegistrationComponent implements OnInit {
   submitted = true;
   OrgForm: FormGroup;
@@ -37,7 +38,14 @@ export class OrganisationRegistrationComponent implements OnInit {
         name: 'Name',
         label: 'Name',
         value: '',
-        required: true,
+        // required: true,
+        validations: [
+          {
+            name: 'required',
+            validator: Validators.required,
+            message: 'Name Required',
+          },
+        ],
         className: 'col-sm-3',
         formControlName:'Name',
         regex: "",
@@ -49,7 +57,19 @@ export class OrganisationRegistrationComponent implements OnInit {
         name: 'Email',
         label: 'Email',
         value: '',
-        required: true,
+        // required: true,
+        validations: [
+          {
+            name: 'required',
+            validator: Validators.required,
+            message: 'email Required',
+          },
+          {
+            name: 'required',
+            validator: Validators.email,
+            message: 'invalid email',
+          },
+        ],
         className: 'col-sm-3',
         formControlName:'Email',
         controlType:'email',
@@ -60,7 +80,14 @@ export class OrganisationRegistrationComponent implements OnInit {
         name: 'Mobile',
         label: 'Mobile',
         value: '',
-        required: true,
+        // required: true,
+        validations: [
+          {
+            name: 'required',
+            validator: Validators.required,
+            message: 'Mobile Required',
+          },
+        ],
         className: 'col-sm-3',
         formControlName:'Mobile',
         controlType:'mobile',
@@ -71,7 +98,14 @@ export class OrganisationRegistrationComponent implements OnInit {
         name: 'About',
         label: 'About',
         value: '',
-        required: true,
+        // required: true,
+        validations: [
+          {
+            name: 'required',
+            validator: Validators.required,
+            message: 'About Required',
+          }
+        ],
         className: 'col-sm-3',
         formControlName:'About',
         controlType:'textarea',
@@ -134,16 +168,13 @@ export class OrganisationRegistrationComponent implements OnInit {
     ]);
   }
 
-
   get orgControls() {
     return this.OrgForm.controls;
   }
 
   SubmitData(data) {
-    if(data.valid) {
-      this.orgService.submitData(data.value).subscribe(response => {
-        alert(response.data.OrgId + ' : ' + response.msg);
-      });
-    }
+    this.orgService.submitData(data).subscribe(response => {
+      alert(response.data.OrgId + ' : ' + response.msg);
+    });
   }
 }

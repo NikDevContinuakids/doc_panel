@@ -18,7 +18,7 @@
               placeholder="Name"
               formControlName="Name"
               [ngClass]="{
-                'is-invalid': submitted && familyControls.Name.errors,
+                'is-invalid': submitted && familyControls['Name'].errors,
                 'is-Dirty': familyForm.get('Name').dirty
               }"
             />
@@ -34,7 +34,7 @@
               placeholder="name@example.com"
               formControlName="Email"
               [ngClass]="{
-                'is-invalid': submitted && familyControls.Email.errors,
+                'is-invalid': submitted && familyControls['Email'].errors,
                 'is-Dirty': familyForm.get('Email').dirty
               }"
             />
@@ -50,7 +50,7 @@
               placeholder="Mobile"
               formControlName="Mobile"
               [ngClass]="{
-                'is-invalid': submitted && familyControls.Mobile.errors,
+                'is-invalid': submitted && familyControls['Mobile'].errors,
                 'is-Dirty': familyForm.get('Mobile').dirty
               }"
             />
@@ -65,7 +65,7 @@
               rows="3"
               formControlName="About"
               [ngClass]="{
-                'is-invalid': submitted && familyControls.About.errors,
+                'is-invalid': submitted && familyControls['About'].errors,
                 'is-Dirty': familyForm.get('About').dirty
               }"
             ></textarea>

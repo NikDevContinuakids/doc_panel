@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { Component, DebugElement, EventEmitter, Input, Output } from "@angular/core";
 import { FormControl, FormGroup, Validators } from "@angular/forms";
 import { BehaviorSubject } from "rxjs";
 
@@ -6,7 +6,7 @@ import { BehaviorSubject } from "rxjs";
   selector: "dynamic-form-builder",
   template: `
     <form
-      (ngSubmit)="onSubmit.emit(this.form)"
+      (ngSubmit)="submitData($event)"
       [formGroup]="form"
       class="form-horizontal"
     >
@@ -19,6 +19,8 @@ import { BehaviorSubject } from "rxjs";
     </form>
   `,
 })
+
+// (ngSubmit)="onSubmit.emit(this.form)"
 export class DynamicFormBuilderComponent {
   @Output() onSubmit = new EventEmitter();
   @Input() fields: any[] = [];
@@ -31,28 +33,28 @@ export class DynamicFormBuilderComponent {
     const fieldsCtrls = {};
     for (const f of this.fields) {
       if (f.type !== "checkbox") {
-        if(f.controlType == 'text') {
+        // if(f.controlType == 'text') {
+        //   fieldsCtrls[f.name] = new FormControl(
+        //     f.value || "",
+        //     [(f.required ? Validators.required : null)]
+        //   );
+        // } else if (f.controlType == 'email') {
+        //   fieldsCtrls[f.name] = new FormControl(
+        //     f.value || "",
+        //     [(f.required ? Validators.required : null), Validators.email]
+        //   );
+        // } else if (f.controlType == 'mobile') {
+        //   fieldsCtrls[f.name] = new FormControl(
+        //     f.value || "",
+        //     [(f.required ? Validators.required : null), Validators.pattern('[0-9]{10}'), Validators.min(1000000000)]
+        //   );
+        // } else if(f.controlType == 'textarea')
+        // {
           fieldsCtrls[f.name] = new FormControl(
             f.value || "",
-            [(f.required ? Validators.required : null)]
+            this.bindValidations(f.validations || [])
           );
-        } else if (f.controlType == 'email') {
-          fieldsCtrls[f.name] = new FormControl(
-            f.value || "",
-            [(f.required ? Validators.required : null), Validators.email]
-          );
-        } else if (f.controlType == 'mobile') {
-          fieldsCtrls[f.name] = new FormControl(
-            f.value || "",
-            [(f.required ? Validators.required : null), Validators.pattern('[0-9]{10}'), Validators.min(1000000000)]
-          );
-        } else if(f.controlType == 'textarea')
-        {
-          fieldsCtrls[f.name] = new FormControl(
-            f.value || "",
-            [(f.required ? Validators.required : null)]
-          );
-        }
+        //}
       } else {
         const opts = {};
         for (const opt of f.options) {
@@ -81,6 +83,36 @@ export class DynamicFormBuilderComponent {
         // hobby: filterData[0].hobby
       });
       // }
+    });
+  }
+
+  bindValidations(validations: any) {
+    if (validations.length > 0) {
+      const validList = [];
+      validations.forEach(valid => {
+        validList.push(valid.validator);
+      });
+      return Validators.compose(validList);
+    }
+    return null;
+  }
+
+  submitData(event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+    debugger;
+    if (this.form.valid) {
+      this.onSubmit.emit(this.form.value);
+    } else {
+      this.validateAllFormFields(this.form);
+    }
+  }
+
+  validateAllFormFields(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach(field => {
+      debugger;
+      const control = formGroup.get(field);
+      control.markAsTouched({ onlySelf: true });
     });
   }
 

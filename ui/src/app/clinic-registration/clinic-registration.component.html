@@ -4,13 +4,9 @@
     <div class="card h-100">
       <div class="card-body">
         <h5 class="card-title">Add Clinic</h5>
-        <!-- <div class="mb-5" [formGroup]="clinicForm">
+        <div class="mb-5" [formGroup]="clinicForm">
           <div class="mb-3">
-            <label
-              for="exampleFormControlInput1"
-              class="form-label"
-              >Organisation Name</label
-            >
+            <label for="exampleFormControlInput1" class="form-label" >Organisation Name</label>
             <input
               class="form-control"
               list="OrgNamedatalistOptions"
@@ -19,7 +15,7 @@
               (change)="selectedOrg($event)"
               formControlName="OrgName"
               [ngClass]="{
-                'is-invalid': submitted && clinicControls.OrgName.errors,
+                'is-invalid': submitted && clinicControls['OrgName'].errors,
                 'is-Dirty': clinicForm.get('OrgName').dirty
               }">
             <datalist id="OrgNamedatalistOptions">
@@ -39,7 +35,7 @@
               placeholder="Name"
               formControlName="Name"
               [ngClass]="{
-                'is-invalid': submitted && clinicControls.Name.errors,
+                'is-invalid': submitted && clinicControls['Name'].errors,
                 'is-Dirty': clinicForm.get('Name').dirty
               }"
             />
@@ -55,7 +51,7 @@
               placeholder="name@example.com"
               formControlName="Email"
               [ngClass]="{
-                'is-invalid': submitted && clinicControls.Email.errors,
+                'is-invalid': submitted && clinicControls['Email'].errors,
                 'is-Dirty': clinicForm.get('Email').dirty
               }"
             />
@@ -71,7 +67,7 @@
               placeholder="Mobile"
               formControlName="Mobile"
               [ngClass]="{
-                'is-invalid': submitted && clinicControls.Mobile.errors,
+                'is-invalid': submitted && clinicControls['Mobile'].errors,
                 'is-Dirty': clinicForm.get('Mobile').dirty
               }"
             />
@@ -87,7 +83,7 @@
               placeholder="Address"
               formControlName="Address"
               [ngClass]="{
-                'is-invalid': submitted && clinicControls.Address.errors,
+                'is-invalid': submitted && clinicControls['Address'].errors,
                 'is-Dirty': clinicForm.get('Address').dirty
               }"
             />
@@ -100,7 +96,7 @@
                   (change)="selectedCountry($event)" placeholder="Type to search..."
                   formControlName="Country"
                     [ngClass]="{
-                      'is-invalid': submitted && clinicControls.Country.errors,
+                      'is-invalid': submitted && clinicControls['Country'].errors,
                       'is-Dirty': clinicForm.get('Country').dirty
                     }">
                   <datalist id="countrydatalistOptions">
@@ -114,7 +110,7 @@
                   (change)="selectedState($event)" placeholder="Type to search..."
                   formControlName="State"
                     [ngClass]="{
-                      'is-invalid': submitted && clinicControls.State.errors,
+                      'is-invalid': submitted && clinicControls['State'].errors,
                       'is-Dirty': clinicForm.get('State').dirty
                     }">
                   <datalist id="statedatalistOptions">
@@ -128,7 +124,7 @@
                   (change)="selectedCity($event)" placeholder="Type to search..."
                   formControlName="City"
                     [ngClass]="{
-                      'is-invalid': submitted && clinicControls.City.errors,
+                      'is-invalid': submitted && clinicControls['City'].errors,
                       'is-Dirty': clinicForm.get('City').dirty
                     }">
                   <datalist id="citydatalistOptions">
@@ -143,7 +139,7 @@
                     placeholder="Pin Code"
                     formControlName="Pin"
                     [ngClass]="{
-                      'is-invalid': submitted && clinicControls.closeTime.errors,
+                      'is-invalid': submitted && clinicControls['closeTime'].errors,
                       'is-Dirty': clinicForm.get('closeTime').dirty
                     }">
                 </div>
@@ -160,7 +156,7 @@
                     placeholder="Type to search..."
                     formControlName="openTime"
                     [ngClass]="{
-                      'is-invalid': submitted && clinicControls.openTime.errors,
+                      'is-invalid': submitted && clinicControls['openTime'].errors,
                       'is-Dirty': clinicForm.get('openTime').dirty
                     }">
                   <datalist id="openTimedatalistOptions">
@@ -176,11 +172,11 @@
                     (change)="selectedOpenTimePeriod($event)"
                     formControlName="openTimePeriod"
                     [ngClass]="{
-                      'is-invalid': submitted && clinicControls.openTimePeriod.errors,
+                      'is-invalid': submitted && clinicControls['openTimePeriod'].errors,
                       'is-Dirty': clinicForm.get('openTimePeriod').dirty
                     }">
                   <datalist id="openTimePerioddatalistOptions">
-                      <option *ngFor="let item of TimingPeriod" [value]="item.TD_Name"> {{ item.TD_Name}}</option>
+                      <option *ngFor="let item of TimingPeriod" [value]="item['TD_Name']"> {{ item['TD_Name']}}</option>
                   </datalist>
                 </div>
 
@@ -199,13 +195,14 @@
                     placeholder="Type to search..."
                     formControlName="closeTime"
                     [ngClass]="{
-                      'is-invalid': submitted && clinicControls.closeTime.errors,
+                      'is-invalid': submitted && clinicControls['closeTime'].errors,
                       'is-Dirty': clinicForm.get('closeTime').dirty
                     }">
                   <datalist id="closeTimedatalistOptions">
                       <option *ngFor="let item of TimingHour" [value]="item">{{item}}</option>
                   </datalist>
                 </div>
+
                 <div class="col mb-1">
                   <input
                     class="form-control"
@@ -215,33 +212,29 @@
                     (change)="selectedCloseTimePeriod($event)"
                     formControlName="closeimePeriod"
                     [ngClass]="{
-                      'is-invalid': submitted && clinicControls.closeimePeriod.errors,
+                      'is-invalid': submitted && clinicControls['closeimePeriod'].errors,
                       'is-Dirty': clinicForm.get('closeimePeriod').dirty
                     }">
                   <datalist id="closeimePerioddatalistOptions">
-                      <option *ngFor="let item of TimingPeriod" [value]="item.TD_Name">{{ item.TD_Name}}</option>
+                      <option *ngFor="let item of TimingPeriod" [value]="item['TD_Name']">{{ item['TD_Name']}}</option>
                   </datalist>
                 </div>
               </div>
           </div>
           <div class="col-auto">
-            <button
-              type="submit"
-              class="btn btn-primary mb-3"
-              (click)="SubmitData(this.clinicForm.value)"
-            >
+            <button type="submit" class="btn btn-primary mb-3" (click)="SubmitData(this.clinicForm.value)">
               Submit
             </button>
           </div>
-        </div> -->
+        </div>
 
         <div class="mb-5">
-          <dynamic-form-builder
+          <!-- <dynamic-form-builder
             *ngFor="let form of forms"
             [fields]="form"
             (onSubmit)="SubmitData($event)"
           >
-          </dynamic-form-builder>
+          </dynamic-form-builder> -->
         </div>
       </div>
     </div>

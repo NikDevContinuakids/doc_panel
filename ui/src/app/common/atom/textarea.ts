@@ -10,6 +10,7 @@ import { Component, Input } from "@angular/core";
         [id]="field.name"
         [name]="field.name"
         [formControlName]="field.name"
+        autocomplete="off"
       ></textarea>
     </div>
   `,

@@ -4,7 +4,19 @@
       "state": "organisation",
       "name": "Organisation",
       "type": "link",
-      "icon": "bi bi-building"
+      "icon": "bi bi-building",
+      "children": [
+        {
+          "state": "RestartServer",
+          "name": "Restart Server",
+          "type": "Restartlink"
+        },
+        {
+          "state": "SetWorkerNumber",
+          "name": "Set Worker Number",
+          "type": "modallink"
+        }
+      ]
     },
     {
       "state": "clinic",
@@ -17,90 +29,6 @@
       "name": "Room",
       "type": "link",
       "icon": "bi bi-people"
-    },
-    {
-      "state": "family",
-      "name": "Family",
-      "type": "link",
-      "icon": "bi bi-people"
-    },
-    {
-      "state": "careTeam",
-      "name": "Care Team",
-      "type": "link",
-      "icon": "bi bi-heart-pulse"
-    },
-    {
-      "state": "appointment",
-      "name": "Appointment",
-      "type": "link",
-      "icon": "bi bi-calendar4-event"
-    },
-    {
-      "state": "assessments",
-      "name": "Assessments",
-      "type": "link",
-      "icon": "bi bi-card-checklist"
-    },
-    {
-      "state": "vaccination",
-      "name": "Vaccination",
-      "type": "link",
-      "icon": "bi bi-bandaid"
-    },
-    {
-      "state": "milestones",
-      "name": "Milestones",
-      "type": "link",
-      "icon": "bi bi-fingerprint"
-    },
-    {
-      "state": "height",
-      "name": "Height",
-      "type": "link",
-      "icon": "bi bi-align-end"
-    },
-    {
-      "state": "weight",
-      "name": "Weight",
-      "type": "link",
-      "icon": "bi bi-align-top"
-    },
-    {
-      "state": "headSize",
-      "name": "Head Size",
-      "type": "link",
-      "icon": "bi bi-headphones"
-    },
-    {
-      "state": "services",
-      "name": "Services",
-      "type": "link",
-      "icon": "bi bi-life-preserver"
-    },
-    {
-      "state": "conditions",
-      "name": "Conditions",
-      "type": "link",
-      "icon": "bi bi-journal-text"
-    },
-    {
-      "state": "development",
-      "name": "Development",
-      "type": "link",
-      "icon": "bi bi-file-code"
-    },
-    {
-      "state": "contact",
-      "name": "Contact",
-      "type": "link",
-      "icon": "bi bi-person-rolodex"
-    },
-    {
-      "state": "locations",
-      "name": "Locations",
-      "type": "link",
-      "icon": "bi bi-geo-alt"
     }
   ]
 }

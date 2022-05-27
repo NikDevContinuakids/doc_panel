@@ -5,15 +5,13 @@ import { Component, Input } from "@angular/core";
   template: `
     <div [formGroup]="form">
       <input
-        *ngIf="!field.multiline"
         [attr.type]="field.type"
         class="form-control"
         [id]="field.name"
         [name]="field.name"
         [formControlName]="field.name"
+        autocomplete="off"
       />
-      <textarea *ngIf="field.multiline" class="form-control" [name]="field.name" [id]="field.name"
-        [formControlName]="field.name" rows="5" ></textarea>
     </div>
   `,
 })

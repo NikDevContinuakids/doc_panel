@@ -28,6 +28,7 @@ import { DynamicFormBuilderModule } from './common/dynamic-form-builder.module';
 import { TextboxComponent } from './common/atom/textbox';
 import { CommonModule } from '@angular/common';
 import { fieldBuildercomponent } from './common/field-builder.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 // bind Menu Item
 export function StartupServiceFactory(startupService: StartupService) {
@@ -69,7 +70,8 @@ export function getApiRoot(http: HttpClient) {
     DynamicFormBuilderModule,
     ThemeModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    BrowserAnimationsModule
   ],
   schemas: [
     CUSTOM_ELEMENTS_SCHEMA,

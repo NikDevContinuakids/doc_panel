@@ -6,12 +6,11 @@
   <div class="card-body collapse show" id="collapseSearchbox">
 
   <div class="row g-3">
-
-      <!--
-        <dynamic-form-builder *ngFor="let form of forms"
-          [fields]="form" (onSubmit)="SubmitData($event)">
-        </dynamic-form-builder>
-      -->
+    <!--
+      <dynamic-form-builder *ngFor="let form of forms"
+        [fields]="form" (onSubmit)="SubmitData($event)">
+      </dynamic-form-builder>
+    -->
 
     <div class="col-sm-2">
       <label for="exampleDataList" class="form-label">Name</label>
@@ -81,12 +80,14 @@
     <hr />
 
     <div class="col-sm-12 text-right">
-    <button type="button" class="btn btn-primary">Search</button>
-    <button type="button" class="btn btn-danger">Reset</button>
+      <button type="button" class="btn btn-primary" data-toggle="tooltip" data-html="true" title="Search">
+        <i class="bi bi-search"></i>
+      </button> &nbsp;
+      <button type="button" class="btn btn-danger" data-toggle="tooltip" data-html="true" title="Reset">
+        <i class="bi bi-arrow-counterclockwise"></i>
+      </button>
     </div>
-
   </div>
-
 </div>
 </div>
 
@@ -101,8 +102,8 @@
   <thead>
   <tr class="table-dark">
     <th scope="col" *ngFor="let columnName of columnData">{{columnName}}</th>
-    <!-- <th scope="col">Name</th>
-    <th scope="col">Email</th>
+    <th scope="col">Action</th>
+    <!-- <th scope="col">Email</th>
     <th scope="col">Mobile</th>
     <th scope="col">About</th> -->
   </tr>
@@ -114,6 +115,14 @@
       <td>{{data.Email}}</td>
       <td>{{data.Mobile}}</td>
       <td>{{data.About}}</td>
+      <td>
+        <button type="button" class="btn btn-primary" data-toggle="tooltip" data-html="true" title="Edit">
+          <i class="bi bi-pencil-square"></i>
+        </button> &nbsp;
+        <button type="button" class="btn btn-danger" data-toggle="tooltip" data-html="true" title="Delete">
+          <i class="bi bi-trash"></i>
+        </button>
+      </td>
     </tr>
   </tbody>
 </table>

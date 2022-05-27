@@ -1,6 +1,11 @@
 import { HttpClient, HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from "@angular/common/http";
-import { Observable, of } from "rxjs";
+import { Injectable } from "@angular/core";
+import { Observable, of, throwError } from "rxjs";
 import { catchError, mergeMap } from "rxjs/operators";
+
+@Injectable({
+  providedIn: 'root'
+})
 
 export class DefaultInterceptor  implements HttpInterceptor {
 
@@ -46,9 +51,9 @@ export class DefaultInterceptor  implements HttpInterceptor {
             //   this.router.navigate(['/']);
             // }
           }
-        // return of(err);
+        return of(err);
         // return throwError(err);
-        return Observable.throw(err);
+        // return Observable.throw(err);
       }),
       // timeout(900000)
     );
