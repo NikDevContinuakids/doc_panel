@@ -1,0 +1,34 @@
+{
+  "menu": [
+    {
+      "state": "organisation",
+      "name": "Organisation",
+      "type": "link",
+      "icon": "bi bi-building",
+      "children": [
+        {
+          "state": "RestartServer",
+          "name": "Restart Server",
+          "type": "Restartlink"
+        },
+        {
+          "state": "SetWorkerNumber",
+          "name": "Set Worker Number",
+          "type": "modallink"
+        }
+      ]
+    },
+    {
+      "state": "clinic",
+      "name": "Clinic",
+      "type": "link",
+      "icon": "bi bi-hospital"
+    },
+    {
+      "state": "room",
+      "name": "Room",
+      "type": "link",
+      "icon": "bi bi-people"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<div class="container-fluid">
+  <div class="row gap-0">
+    <!-- Start col-lg-9 -->
+    <div class="col-lg-9 py-2">
+      <app-header></app-header>
+      <!-- <app-main-menu></app-main-menu> -->
+      <div class="row mt-4">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+    <div class="col-lg-3 p-0">
+      <div class="weblinks sticky-top">
+        <div class="pt-5 pb-4 ps-5 pe-2">
+          <app-sidebar></app-sidebar>
+          <!-- <div class="pe-5">
+            <button
+              type="button"
+              class="btn btn-lg btn-warning mt-5 w-100"
+              data-bs-dismiss="modal"
+            >
+              Great, thanks!
+            </button>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Start MainMenuDiv -->
+<div
+  class="modal fade p-0 mainmenudiv"
+  id="MainMenuDiv"
+  aria-hidden="true"
+  aria-labelledby="exampleModalToggleLabel"
+  tabindex="-1"
+>
+  <app-main-menu></app-main-menu>
+</div>
+<!-- End MainMenuDiv -->
+
+<!-- <app-footer></app-footer> -->

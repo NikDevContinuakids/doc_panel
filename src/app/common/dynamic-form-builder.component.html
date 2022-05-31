@@ -1,0 +1,339 @@
+<form
+  (ngSubmit)="submitData($event)"
+  [formGroup]="form"
+  class="form-horizontal"
+>
+  <div *ngFor="let field of fields" class="mb-3">
+    <label class="form-label" [attr.for]="field.label" *ngIf="!field.align">
+      {{ field.label }}
+    </label>
+    <div [ngSwitch]="field.type" *ngIf="!field.align">
+      <!-- Input -->
+      <input
+        [attr.type]="field.type"
+        class="form-control"
+        [id]="field.name"
+        [name]="field.name"
+        [formControlName]="field.name"
+        autocomplete="off"
+        *ngSwitchCase="'text'"
+        [ngClass]="{
+          'is-invalid': submitted && formControls[field.name].errors,
+          'is-Dirty': form.get(field.name).dirty
+        }"
+      />
+
+      <!-- textbox -->
+      <textarea
+        class="form-control"
+        [attr.rows]="field.rows"
+        [id]="field.name"
+        [name]="field.name"
+        [formControlName]="field.name"
+        autocomplete="off"
+        *ngSwitchCase="'textarea'"
+        [ngClass]="{
+          'is-invalid': submitted && formControls[field.name].errors,
+          'is-Dirty': form.get(field.name).dirty
+        }"
+        [minlength]="field.minLength"
+        [maxlength]="field.maxLength"
+      ></textarea>
+
+      <!-- datalist -->
+      <input
+        class="form-control"
+        [attr.list]="field.name + 'options'"
+        [id]="field.name"
+        [name]="field.name"
+        placeholder="Type to search..."
+        [formControlName]="field.name"
+        *ngSwitchCase="'datalist'"
+        [ngClass]="{
+          'is-invalid': submitted && formControls[field.name].errors,
+          'is-Dirty': form.get(field.name).dirty
+        }"
+      />
+      <datalist [id]="field.name + 'options'" *ngSwitchCase="'datalist'">
+        <option *ngFor="let item of field.options" [value]="item.Name">
+          {{ item.Name }}
+        </option>
+      </datalist>
+
+      <!-- checkbox -->
+      <div *ngSwitchCase="'checkbox'">
+        <div
+          *ngFor="let opt of field.options"
+          class="form-check form-check-inline"
+        >
+          <label class="form-check-label">
+            <input
+              [formControlName]="opt.key"
+              class="form-check-input"
+              type="checkbox"
+              [attr.id]="opt.name"
+              [attr.value]="opt.value"
+              [ngClass]="{
+                'is-invalid': submitted && formControls[field.name].errors,
+                'is-Dirty': form.get(field.name).dirty
+              }"
+            />
+            {{ opt.label }}
+          </label>
+        </div>
+      </div>
+
+      <!-- radiobutton -->
+      <div *ngSwitchCase="'radiobutton'">
+        <div
+          *ngFor="let opt of field.options"
+          class="form-check form-check-inline"
+        >
+          <label class="form-check-label">
+            <input
+              [formControlName]="opt.key"
+              class="form-check-input"
+              type="radio"
+              [attr.id]="opt.name"
+              [attr.value]="opt.value"
+              [ngClass]="{
+                'is-invalid': submitted && formControls[field.name].errors,
+                'is-Dirty': form.get(field.name).dirty
+              }"
+            />
+            {{ opt.label }}
+          </label>
+        </div>
+      </div>
+
+      <!-- dropdown -->
+      <select
+        class="form-control"
+        [id]="field.name"
+        [formControlName]="field.name"
+        *ngSwitchCase="'dropdown'"
+        [ngClass]="{
+          'is-invalid': submitted && formControls[field.name].errors,
+          'is-Dirty': form.get(field.name).dirty
+        }"
+      >
+        <option *ngFor="let opt of field.options" [value]="opt.key">
+          {{ opt.label }}
+        </option>
+      </select>
+
+      <!-- <textbox *ngSwitchCase="'text'" [field]="field" [form]="form"></textbox>
+          <textareaCon *ngSwitchCase="'textarea'" [field]="field" [form]="form"></textareaCon>
+          <datalistCon *ngSwitchCase="'datalist'" [field]="field" [form]="form"></datalistCon>
+          <checkboxCon *ngSwitchCase="'checkbox'" [field]="field" [form]="form"></checkboxCon>
+          <radiobuttonCon *ngSwitchCase="'radiobutton'" [field]="field" [form]="form"></radiobuttonCon>
+          <dropdown *ngSwitchCase="'dropdown'" [field]="field" [form]="form"></dropdown> -->
+    </div>
+
+    <div class="row" *ngIf="field.align && field.type == 'time'">
+      <div class="col mb-1">
+        <input
+          class="form-control"
+          list="openTimedatalistOptions"
+          id="openTimeDataList"
+          placeholder="Type to search..."
+          formControlName="openTime"
+          [ngClass]="{
+            'is-invalid': submitted && clinicControls['openTime'].errors,
+            'is-Dirty': clinicForm.get('openTime').dirty
+          }">
+        <datalist id="openTimedatalistOptions">
+            <option *ngFor="let item of TimingHour" [value]="item"> {{ item}}</option>
+        </datalist>
+      </div>
+      <div class="col mb-1">
+        <input
+          class="form-control"
+          list="openTimePerioddatalistOptions"
+          id="openTimePeriodDataList"
+          placeholder="Type to search..."
+          (change)="selectedOpenTimePeriod($event)"
+          formControlName="openTimePeriod"
+          [ngClass]="{
+            'is-invalid': submitted && clinicControls['openTimePeriod'].errors,
+            'is-Dirty': clinicForm.get('openTimePeriod').dirty
+          }">
+        <datalist id="openTimePerioddatalistOptions">
+            <option *ngFor="let item of TimingPeriod" [value]="item['TD_Name']"> {{ item['TD_Name']}}</option>
+        </datalist>
+      </div>
+
+      <div class="col mb-2">
+        <label style="
+        text-align: center;
+        padding-top: 10px;
+        margin-left: 75px;">To</label>
+      </div>
+
+      <div class="col mb-1">
+        <input
+          class="form-control"
+          list="closeTimedatalistOptions"
+          id="closeTimeDataList"
+          placeholder="Type to search..."
+          formControlName="closeTime"
+          [ngClass]="{
+            'is-invalid': submitted && clinicControls['closeTime'].errors,
+            'is-Dirty': clinicForm.get('closeTime').dirty
+          }">
+        <datalist id="closeTimedatalistOptions">
+            <option *ngFor="let item of TimingHour" [value]="item">{{item}}</option>
+        </datalist>
+      </div>
+
+      <div class="col mb-1">
+        <input
+          class="form-control"
+          list="closeimePerioddatalistOptions"
+          id="closeimePeriodDataList"
+          placeholder="Type to search..."
+          (change)="selectedCloseTimePeriod($event)"
+          formControlName="closeimePeriod"
+          [ngClass]="{
+            'is-invalid': submitted && clinicControls['closeimePeriod'].errors,
+            'is-Dirty': clinicForm.get('closeimePeriod').dirty
+          }">
+        <datalist id="closeimePerioddatalistOptions">
+            <option *ngFor="let item of TimingPeriod" [value]="item['TD_Name']">{{ item['TD_Name']}}</option>
+        </datalist>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="field.align && field.type == 'row'">
+      <div [ngClass]="child.className" *ngFor="let child of field.childControl">
+        <label class="form-label" [attr.for]="child.label">
+          {{ child.label }}
+        </label>
+        <div [ngSwitch]="child.type">
+          <!-- Input -->
+          <input
+            [attr.type]="field.type"
+            class="form-control"
+            [id]="field.name"
+            [name]="field.name"
+            [formControlName]="field.name"
+            autocomplete="off"
+            *ngSwitchCase="'text'"
+            [ngClass]="{
+              'is-invalid': submitted && formControls[field.name].errors,
+              'is-Dirty': form.get(field.name).dirty
+            }"
+          />
+
+          <!-- TextBox -->
+          <textarea
+            class="form-control"
+            [attr.rows]="field.rows"
+            [id]="field.name"
+            [name]="field.name"
+            [formControlName]="field.name"
+            autocomplete="off"
+            *ngSwitchCase="'textarea'"
+            [ngClass]="{
+              'is-invalid': submitted && formControls[field.name].errors,
+              'is-Dirty': form.get(field.name).dirty
+            }"
+          ></textarea>
+
+          <!-- DataList -->
+          <input
+            class="form-control"
+            [attr.list]="field.name + 'options'"
+            [id]="field.name"
+            [name]="field.name"
+            placeholder="Type to search..."
+            [formControlName]="field.name"
+            *ngSwitchCase="'datalist'"
+            [ngClass]="{
+              'is-invalid': submitted && formControls[field.name].errors,
+              'is-Dirty': form.get(field.name).dirty
+            }"
+          />
+          <datalist [id]="field.name + 'options'" *ngSwitchCase="'datalist'">
+            <option *ngFor="let item of field.options" [value]="item.Name">
+              {{ item.Name }}
+            </option>
+          </datalist>
+
+          <!-- CheckBox -->
+          <div *ngSwitchCase="'checkbox'">
+            <div
+              *ngFor="let opt of field.options"
+              class="form-check form-check-inline"
+            >
+              <label class="form-check-label">
+                <input
+                  [formControlName]="opt.key"
+                  class="form-check-input"
+                  type="checkbox"
+                  [attr.id]="opt.name"
+                  [attr.value]="opt.value"
+                  [ngClass]="{
+                    'is-invalid': submitted && formControls[field.name].errors,
+                    'is-Dirty': form.get(field.name).dirty
+                  }"
+                />
+                {{ opt.label }}
+              </label>
+            </div>
+          </div>
+
+          <!-- RadioButton -->
+          <div *ngSwitchCase="'radiobutton'">
+            <div
+              *ngFor="let opt of field.options"
+              class="form-check form-check-inline"
+            >
+              <label class="form-check-label">
+                <input
+                  [formControlName]="opt.key"
+                  class="form-check-input"
+                  type="radio"
+                  [attr.id]="opt.name"
+                  [attr.value]="opt.value"
+                  [ngClass]="{
+                    'is-invalid': submitted && formControls[field.name].errors,
+                    'is-Dirty': form.get(field.name).dirty
+                  }"
+                />
+                {{ opt.label }}
+              </label>
+            </div>
+          </div>
+
+          <!-- Dropdown -->
+          <select
+            class="form-control"
+            [id]="field.name"
+            [formControlName]="field.name"
+            *ngSwitchCase="'dropdown'"
+            [ngClass]="{
+              'is-invalid': submitted && formControls[field.name].errors,
+              'is-Dirty': form.get(field.name).dirty
+            }"
+          >
+            <option *ngFor="let opt of field.options" [value]="opt.key">
+              {{ opt.label }}
+            </option>
+          </select>
+
+          <!-- <textbox *ngSwitchCase="'text'" [field]="child" [form]="form"></textbox>
+              <textareaCon *ngSwitchCase="'textarea'" [field]="child" [form]="form"></textareaCon>
+              <datalistCon *ngSwitchCase="'datalist'" [field]="child" [form]="form"></datalistCon>
+              <checkboxCon *ngSwitchCase="'checkbox'" [field]="child" [form]="form"></checkboxCon>
+              <radiobuttonCon *ngSwitchCase="'radiobutton'" [field]="child" [form]="form"></radiobuttonCon>
+              <dropdown *ngSwitchCase="'dropdown'" [field]="child" [form]="form"></dropdown> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Submit</button> &nbsp;
+    <button type="reset" class="btn btn-danger">Reset</button>
+  </div>
+</form>
