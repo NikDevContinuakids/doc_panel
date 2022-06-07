@@ -173,6 +173,7 @@ export class OrganisationRegistrationComponent implements OnInit {
   }
 
   SubmitData(data) {
+    console.log(data);
     this.orgService.submitData(data).subscribe(response => {
       alert(response.data.OrgId + ' : ' + response.msg);
     });

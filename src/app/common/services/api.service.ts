@@ -17,13 +17,12 @@ export class ApiService {
     // private dbService: NgxIndexedDBService,
     private router: Router,
   ){}
-
-
+ 
   public get(url: string): any {
     this.options = { headers: this.configHeaders() };
     return this.httpClient.get(ApiService.API_URL + url, this.options).pipe(catchError(this.handleError));
   }
-
+ 
   public post(url: string, request: any): any {
     this.options = { Headers: this.configHeaders() };
     return this.httpClient.post( ApiService.API_URL + url, request, this.options).pipe(catchError(this.handleError));

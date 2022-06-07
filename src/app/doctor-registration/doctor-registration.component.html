@@ -1,0 +1,23 @@
+<div class="row mt-12">
+  <div class="col-1"></div>
+  <div class="col-10">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Doctor Details</h5>
+        <!-- Default switch -->
+        <div class="custom-control custom-switch" style="margin-left: 5px;">
+          <input type="checkbox" class="custom-control-input" id="customSwitches">
+          <label class="custom-control-label" for="customSwitches">Toggle this switch element</label>
+        </div>
+        <div class="mb-5">
+          <dynamic-form-builder
+            *ngFor="let form of forms"
+            [fields]="form"
+            (onSubmit)="SubmitData($event)">
+          </dynamic-form-builder>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-1"></div>
+</div>

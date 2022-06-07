@@ -43,5 +43,3 @@ export class CommonFuntion {
     return null;
   }
 }
-
-

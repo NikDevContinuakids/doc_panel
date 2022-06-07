@@ -11,6 +11,8 @@ import { ActivatedRoute } from '@angular/router';
 export class RoomRegistrationComponent implements OnInit {
   public forms: any[] = [];
   ID: string;
+  title: string;
+  submitButtonTitle: string;
   constructor(
     private roomService: RoomregistrationService,
     private route: ActivatedRoute
@@ -21,9 +23,13 @@ export class RoomRegistrationComponent implements OnInit {
       this.ID = params['ID'];
       if (this.ID != null && this.ID != undefined && this.ID != "") {
         this.EditData(this.ID);
+        this.title = 'Edit Room';
+        this.submitButtonTitle = 'Update';
       } 
       else {
         this.getFormFields();
+        this.title = 'Add Room';
+        this.submitButtonTitle = 'Submit';
       }
     })
   }

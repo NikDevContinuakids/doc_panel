@@ -29,6 +29,15 @@ import { TextboxComponent } from './common/atom/textbox';
 import { CommonModule } from '@angular/common';
 import { fieldBuildercomponent } from './common/field-builder.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
+import { PatientComponent } from './patient/patient.component';
+import { RouterModule } from '@angular/router';
+import { DoctorDetailsComponent } from './doctor-details/doctor-details.component';
+import { DoctorRegistrationComponent } from './doctor-registration/doctor-registration.component';
+import { DoctorPracticeDetailsComponent } from './doctor-practice-details/doctor-practice-details.component';
+import { PatientAppointmentsComponent } from './patient-appointments/patient-appointments.component';
+import { AddPatientAppointmentsComponent } from './add-patient-appointments/add-patient-appointments.component';
+import { PatientFilesUploadComponent } from './patient-files-upload/patient-files-upload.component';
 
 // bind Menu Item
 export function StartupServiceFactory(startupService: StartupService) {
@@ -56,7 +65,15 @@ export function getApiRoot(http: HttpClient) {
     ClinicComponent,
     OrganisationComponent,
     RoomComponent,
-    RoomRegistrationComponent
+    RoomRegistrationComponent,
+    PatientRegistrationComponent,
+    PatientComponent,
+    DoctorDetailsComponent,
+    DoctorRegistrationComponent,
+    DoctorPracticeDetailsComponent,
+    PatientAppointmentsComponent,
+    AddPatientAppointmentsComponent,
+    PatientFilesUploadComponent
   ],
   imports: [
     BrowserModule,

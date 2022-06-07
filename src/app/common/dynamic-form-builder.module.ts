@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { ReactiveFormsModule } from "@angular/forms";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { RouterModule } from "@angular/router";
 import { CheckboxComponent } from "./atom/checkbox";
 import { DataListComponent } from "./atom/datalist";
 import { DropDownComponent } from "./atom/dropdown";
@@ -12,7 +13,7 @@ import { DynamicSearchBuilderComponent } from "./dynamic-search-builder.componen
 import { fieldBuildercomponent } from "./field-builder.component";
 
 @NgModule({
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
   declarations: [
     DynamicFormBuilderComponent,
     fieldBuildercomponent,

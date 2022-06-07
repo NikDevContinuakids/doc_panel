@@ -26,49 +26,42 @@ import { CommonFuntion } from "./commonFunction";
 export class DynamicFormBuilderComponent {
   @Output() onSubmit = new EventEmitter();
   @Input() fields: any[] = [];
+  @Input() submitButtonTitle: string;
   form: FormGroup;
   submitted = false;
   @Input() events = new BehaviorSubject(0);
+  meridian = true;
+  time = {hour: 13, minute: 30};
 
   constructor(private commonFuntion: CommonFuntion) {}
 
+  fieldsCtrls = {};
   ngOnInit() {
-    const fieldsCtrls = {};
+    this.fieldsCtrls = {};
     for (const f of this.fields) {
-      if (f.type !== "checkbox") {
-
-        // if(f.controlType == 'text') {
-        //   fieldsCtrls[f.name] = new FormControl(
-        //     f.value || "",
-        //     [(f.required ? Validators.required : null)]
-        //   );
-        // } else if (f.controlType == 'email') {
-        //   fieldsCtrls[f.name] = new FormControl(
-        //     f.value || "",
-        //     [(f.required ? Validators.required : null), Validators.email]
-        //   );
-        // } else if (f.controlType == 'mobile') {
-        //   fieldsCtrls[f.name] = new FormControl(
-        //     f.value || "",
-        //     [(f.required ? Validators.required : null), Validators.pattern('[0-9]{10}'), Validators.min(1000000000)]
-        //   );
-        // } else if(f.controlType == 'textarea')
-        // {
-          fieldsCtrls[f.name] = new FormControl(
-            f.value || "",
-            this.commonFuntion.bindValidations(f.validations || [])
-          );
-        //}
-      } else {
-        const opts = {};
-        for (const opt of f.options) {
-          opts[opt.key] = new FormControl(opt.value);
+      if(f.hasOwnProperty('childControl')) {
+        for (const cf of f.childControl) {
+          this.bindControl(cf);
         }
-        fieldsCtrls[f.name] = new FormGroup(opts);
       }
+      else {
+        this.bindControl(f);
+      }
+      // if (f.type !== "checkbox") {
+      //     this.fieldsCtrls[f.name] = new FormControl(
+      //       f.value || "",
+      //       this.commonFuntion.bindValidations(f.validations || [])
+      //     );
+      // } else {
+      //   const opts = {};
+      //   for (const opt of f.options) {
+      //     opts[opt.key] = new FormControl(opt.value);
+      //   }
+      //   this.fieldsCtrls[f.name] = new FormGroup(opts);
+      // }
     }
 
-    this.form = new FormGroup(fieldsCtrls);
+    this.form = new FormGroup(this.fieldsCtrls);
 
     this.events.subscribe((data) => {
       // const filterData = this.objDynamicService.getDataUsingId(data);
@@ -91,8 +84,27 @@ export class DynamicFormBuilderComponent {
     });
   }
 
+  bindControl(f: any) {
+    if (f.type !== "checkbox") {
+        this.fieldsCtrls[f.name] = new FormControl(
+          f.value || "",
+          this.commonFuntion.bindValidations(f.validations || [])
+        );
+    } else {
+      const opts = {};
+      for (const opt of f.options) {
+        opts[opt.key] = new FormControl(opt.value);
+      }
+      this.fieldsCtrls[f.name] = new FormGroup(opts);
+    }
+  }
+
   get formControls() {
     return this.form.controls;
+  }
+
+  toggleMeridian() {
+    this.meridian = !this.meridian;
   }
 
   // bindValidations(validations: any) {
@@ -120,6 +132,7 @@ export class DynamicFormBuilderComponent {
   submitData(event: Event) {
     event.preventDefault();
     event.stopPropagation();
+    debugger;
     this.submitted = true;
     if (this.form.valid) {
       this.onSubmit.emit(this.form.value);

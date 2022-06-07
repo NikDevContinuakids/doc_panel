@@ -8,6 +8,14 @@ import { OrganisationComponent } from "./organisation/organisation.component";
 import { RoomRegistrationComponent } from "./room-registration/room-registration.component";
 import { RoomComponent } from "./room/room.component";
 import { AdminLayoutComponent } from "./theme/admin-layout/admin-layout.component";
+import { PatientRegistrationComponent } from "./patient-registration/patient-registration.component";
+import { PatientComponent } from "./patient/patient.component";
+import { DoctorDetailsComponent } from "./doctor-details/doctor-details.component";
+import { DoctorRegistrationComponent } from "./doctor-registration/doctor-registration.component";  
+import { DoctorPracticeDetailsComponent } from "./doctor-practice-details/doctor-practice-details.component";  
+import { AddPatientAppointmentsComponent } from "./add-patient-appointments/add-patient-appointments.component";  
+import { PatientAppointmentsComponent } from "./patient-appointments/patient-appointments.component"; 
+import { PatientFilesUploadComponent } from "./patient-files-upload/patient-files-upload.component"; 
 
 const routes: Routes = [
   {
@@ -48,13 +56,53 @@ const routes: Routes = [
         path: 'family',
         component: FamilyComponent,
         data: { title: 'Family', titleI18n: 'family' },
+      },
+      {
+        path: 'patient-registration',
+        component: PatientRegistrationComponent,
+        data: { title: 'patient-registration', titleI18n: 'Patient Registration' },
+      },
+      {
+        path: 'patient',
+        component: PatientComponent,
+        data: { title: 'patient', titleI18n: 'Patient' },
+      },
+      {
+        path: 'doctor-details',
+        component: DoctorDetailsComponent,
+        data: { title: 'Doctor Details', titleI18n: 'doctor details' },
+      },
+      {
+        path: 'doctor-registration',
+        component: DoctorRegistrationComponent,
+        data: { title: 'Doctor Registration', titleI18n: 'doctor registration' },
+      },
+      {
+        path: 'doctor-practice-details',
+        component: DoctorPracticeDetailsComponent,
+        data: { title: 'Doctor Practice Details', titleI18n: 'doctor practice details' },
+      },
+      {
+        path: 'add-patient-appointments',
+        component: AddPatientAppointmentsComponent,
+        data: { title: 'Add-Patient-Appointments', titleI18n: 'Add-Patient-Appointments'},
+      },
+      {
+        path: 'patient-appointments',
+        component: PatientAppointmentsComponent, 
+        data: { title: 'Patient Appointments', titleI18n: 'Patient Appointments'},
+      },
+      {
+        path: 'patient-files-upload',
+        component: PatientFilesUploadComponent, 
+        data: { title: 'Patient Files Upload', titleI18n: 'Patient Files Upload'}, 
       }
-    ],
+    ], 
   },
-];
+];    
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes)],  
   exports: [RouterModule]
 })
 
