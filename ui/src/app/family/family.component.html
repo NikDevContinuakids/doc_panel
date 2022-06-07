@@ -1,0 +1,83 @@
+<div class="row mt-12">
+  <div class="col-1"></div>
+  <div class="col-10">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Add Family</h5>
+        <div class="mb-5" [formGroup]="familyForm">
+          <div class="mb-3">
+            <label
+              for="exampleFormControlInput1"
+              class="form-label"
+              >Name</label
+            >
+            <input
+              type="name"
+              class="form-control"
+              id="exampleFormControlInput1"
+              placeholder="Name"
+              formControlName="Name"
+              [ngClass]="{
+                'is-invalid': submitted && familyControls['Name'].errors,
+                'is-Dirty': familyForm.get('Name').dirty
+              }"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label"
+              >Email</label
+            >
+            <input
+              type="email"
+              class="form-control"
+              id="exampleFormControlInput1"
+              placeholder="name@example.com"
+              formControlName="Email"
+              [ngClass]="{
+                'is-invalid': submitted && familyControls['Email'].errors,
+                'is-Dirty': familyForm.get('Email').dirty
+              }"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label"
+              >Mobile</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="exampleFormControlInput1"
+              placeholder="Mobile"
+              formControlName="Mobile"
+              [ngClass]="{
+                'is-invalid': submitted && familyControls['Mobile'].errors,
+                'is-Dirty': familyForm.get('Mobile').dirty
+              }"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="exampleFormControlTextarea1" class="form-label"
+              >About</label
+            >
+            <textarea
+              class="form-control"
+              id="exampleFormControlTextarea1"
+              rows="3"
+              formControlName="About"
+              [ngClass]="{
+                'is-invalid': submitted && familyControls['About'].errors,
+                'is-Dirty': familyForm.get('About').dirty
+              }"
+            ></textarea>
+          </div>
+          <div class="col-auto">
+            <button type="submit" class="btn btn-primary mb-3" (click)="SubmitData(this.familyForm.value)">
+              Submit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-1"></div>
+</div>
