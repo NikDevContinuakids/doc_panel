@@ -1,6 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { ReactiveFormsModule } from "@angular/forms";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { CheckboxComponent } from "./atom/checkbox";
 import { DataListComponent } from "./atom/datalist";
 import { DropDownComponent } from "./atom/dropdown";
@@ -9,9 +9,10 @@ import { TextareaComponent } from "./atom/textarea";
 import { TextboxComponent } from "./atom/textbox";
 import { DynamicFormBuilderComponent } from "./dynamic-form-builder.component";
 import { fieldBuildercomponent } from "./field-builder.component";
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgbModule],
   declarations: [
     DynamicFormBuilderComponent,
     fieldBuildercomponent,
@@ -26,4 +27,7 @@ import { fieldBuildercomponent } from "./field-builder.component";
   providers: []
 })
 
-export class DynamicFormBuilderModule {}
+export class DynamicFormBuilderModule {
+  constructor() {
+  }
+}

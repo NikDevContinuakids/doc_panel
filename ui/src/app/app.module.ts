@@ -29,6 +29,10 @@ import { TextboxComponent } from './common/atom/textbox';
 import { CommonModule } from '@angular/common';
 import { fieldBuildercomponent } from './common/field-builder.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { DoctorDetailsComponent } from './doctor-details/doctor-details.component';
+import { DoctorRegistrationComponent } from './doctor-registration/doctor-registration.component';
+import { DoctorPracticeDetailsComponent } from './doctor-practice-details/doctor-practice-details.component';
+import { AgGridModule } from 'ag-grid-angular';
 
 // bind Menu Item
 export function StartupServiceFactory(startupService: StartupService) {
@@ -57,7 +61,10 @@ export function getApiRoot(http: HttpClient) {
     ClinicComponent,
     OrganisationComponent,
     RoomComponent,
-    RoomRegistrationComponent
+    RoomRegistrationComponent,
+    DoctorDetailsComponent,
+    DoctorRegistrationComponent,
+    DoctorPracticeDetailsComponent
   ],
   imports: [
     BrowserModule,
@@ -71,7 +78,8 @@ export function getApiRoot(http: HttpClient) {
     ThemeModule,
     FormsModule,
     ReactiveFormsModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    AgGridModule.withComponents([])
   ],
   schemas: [
     CUSTOM_ELEMENTS_SCHEMA,
@@ -102,4 +110,7 @@ export function getApiRoot(http: HttpClient) {
   bootstrap: [AppComponent]
 })
 
-export class AppModule { }
+export class AppModule {
+  constructor() {
+  }
+}

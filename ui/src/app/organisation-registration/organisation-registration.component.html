@@ -77,7 +77,7 @@
           </div>
         </div> -->
 
-        <div class="mb-5">
+        <div class="mb-5" *ngIf="this.forms.length > 0">
           <dynamic-form-builder
             *ngFor="let form of forms"
             [fields]="form"

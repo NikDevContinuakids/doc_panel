@@ -2,6 +2,9 @@ import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { ClinicRegistrationComponent } from "./clinic-registration/clinic-registration.component";
 import { ClinicComponent } from "./clinic/clinic.component";
+import { DoctorDetailsComponent } from "./doctor-details/doctor-details.component";
+import { DoctorPracticeDetailsComponent } from "./doctor-practice-details/doctor-practice-details.component";
+import { DoctorRegistrationComponent } from "./doctor-registration/doctor-registration.component";
 import { FamilyComponent } from "./family/family.component";
 import { OrganisationRegistrationComponent } from "./organisation-registration/organisation-registration.component";
 import { OrganisationComponent } from "./organisation/organisation.component";
@@ -48,6 +51,21 @@ const routes: Routes = [
         path: 'family',
         component: FamilyComponent,
         data: { title: 'Family', titleI18n: 'family' },
+      },
+      {
+        path: 'doctor-details',
+        component: DoctorDetailsComponent,
+        data: { title: 'Doctor Details', titleI18n: 'doctor details' },
+      },
+      {
+        path: 'doctor-registration',
+        component: DoctorRegistrationComponent,
+        data: { title: 'Doctor Registration', titleI18n: 'doctor registration' },
+      },
+      {
+        path: 'doctor-practice-details',
+        component: DoctorPracticeDetailsComponent,
+        data: { title: 'Doctor Practice Details', titleI18n: 'doctor practice details' },
       }
     ],
   },

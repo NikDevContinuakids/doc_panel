@@ -9,5 +9,6 @@ export class OrganisationConstants {
     public static getCity: string = "getCity";
     public static getOrgDetails: string = "getOrgAllDtls";
     public static getTimePeriod: string = "getPeriod";
+    public static getAddOrgForm: string = "getAddOrgForm";
   }
 }

@@ -16,4 +16,7 @@ export class ClinicService {
   public getBranch(request: any): any {
     return this.apiService.get(ClinicConstants.API.getBranch + request);
   }
+  public getfields(request: any): any {
+    return this.apiService.get(ClinicConstants.API.getfields + request);
+  }
 }

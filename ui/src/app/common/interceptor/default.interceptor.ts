@@ -3,9 +3,11 @@ import { Injectable } from "@angular/core";
 import { Observable, of, throwError } from "rxjs";
 import { catchError, mergeMap } from "rxjs/operators";
 
-@Injectable({
-  providedIn: 'root'
-})
+// @Injectable({
+//   providedIn: 'root'
+// })
+
+@Injectable()
 
 export class DefaultInterceptor  implements HttpInterceptor {
 

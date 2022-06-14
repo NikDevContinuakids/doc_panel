@@ -4,7 +4,7 @@
     <div class="card h-100">
       <div class="card-body">
         <h5 class="card-title">Add Clinic</h5>
-        <div class="mb-5" [formGroup]="clinicForm">
+        <!-- <div class="mb-5" [formGroup]="clinicForm">
           <div class="mb-3">
             <label for="exampleFormControlInput1" class="form-label" >Organisation Name</label>
             <input
@@ -226,15 +226,15 @@
               Submit
             </button>
           </div>
-        </div>
+        </div> -->
 
         <div class="mb-5">
-          <!-- <dynamic-form-builder
+          <dynamic-form-builder
             *ngFor="let form of forms"
             [fields]="form"
             (onSubmit)="SubmitData($event)"
           >
-          </dynamic-form-builder> -->
+          </dynamic-form-builder>
         </div>
       </div>
     </div>
