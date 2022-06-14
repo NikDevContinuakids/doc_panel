@@ -1,0 +1,36 @@
+<div class="row mt-12">
+  <div class="col-1"></div>
+  <div class="col-10">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="col-sm-12">
+          <h5 class="card-title">Doctor Registration
+            <div class="form-check form-switch float-end">
+              <div class="row g-2">
+                <div class="col"><label class="form-check-label" for="flexSwitchCheckChecked"><small>Inactive</small></label></div>
+                <div class="col"><input class="form-check-input ms-0" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked></div>
+                <div class="col"><label class="form-check-label" for="flexSwitchCheckChecked"><small>Active</small></label></div>
+              </div>
+            </div>
+          </h5>
+          <!-- <div class="custom-control custom-switch" style="margin-right: 5px;">
+            <input type="checkbox" class="custom-control-input" id="customSwitches">
+            <label class="custom-control-label" for="customSwitches">Status</label>
+          </div> -->
+        </div>
+
+
+        <!-- Default switch -->
+        <div class="mb-5">
+          <dynamic-form-builder
+            *ngFor="let form of forms"
+            [fields]="form"
+            (onSubmit)="SubmitData($event)"
+            [submitButtonTitle] = "submitButtonTitle">
+          </dynamic-form-builder>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-1"></div>
+</div>

@@ -1,0 +1,153 @@
+<div class="col-12">
+  <div class="card mb-4 rounded-3 shadow-sm p-0">
+  <div class="card-header py-3 bg-light">
+  <h6 class="my-0 fw-normal arrowicons" data-bs-toggle="collapse" data-bs-target="#collapseSearchbox" aria-expanded="true" aria-controls="collapseSearchbox">Search</h6>
+  </div>
+  <div class="card-body collapse show" id="collapseSearchbox">
+
+  <div class="row g-3">
+    <div class="col-sm-2">
+      <label for="exampleDataList" class="form-label">Organisation Name</label>
+      <input class="form-control" list="orgdatalistOptions" id="orgDataList" (change)="selectedOrg($event)" placeholder="Type to search...">
+      <datalist id="orgdatalistOptions">
+          <option *ngFor="let item of orgData" [value]="item.MO_Name"> {{ item.MO_Name }}</option>
+      </datalist>
+    </div>
+
+    <div class="col-sm-2">
+      <label for="exampleFormControlInput1" class="form-label"
+        >Name</label
+      >
+      <input
+        type="text"
+        class="form-control"
+        id="exampleFormControlInput1"
+        placeholder="Name"
+      />
+      <!-- formControlName="Email"
+        [ngClass]="{
+          'is-invalid': submitted && clinicControls.Email.errors,
+          'is-Dirty': clinicForm.get('Email').dirty
+        }" -->
+    </div>
+
+    <div class="col-sm-2">
+      <label for="exampleFormControlInput1" class="form-label"
+        >Email</label
+      >
+      <input
+        type="email"
+        class="form-control"
+        id="exampleFormControlInput1"
+        placeholder="name@example.com"
+      />
+      <!-- formControlName="Email"
+        [ngClass]="{
+          'is-invalid': submitted && clinicControls.Email.errors,
+          'is-Dirty': clinicForm.get('Email').dirty
+        }" -->
+    </div>
+
+    <div class="col-sm-2">
+      <label for="exampleFormControlInput1" class="form-label"
+        >Mobile</label
+      >
+      <input
+        type="text"
+        class="form-control"
+        id="exampleFormControlInput1"
+        placeholder="Mobile"
+      />
+      <!-- formControlName="Mobile"
+        [ngClass]="{
+          'is-invalid': submitted && clinicControls.Mobile.errors,
+          'is-Dirty': clinicForm.get('Mobile').dirty
+        }" -->
+    </div>
+
+    <div class="col-sm-2">
+      <label for="exampleFormControlInput1" class="form-label"
+        >Address</label
+      >
+      <input
+        type="text"
+        class="form-control"
+        id="exampleFormControlInput1"
+        placeholder="Address"
+      />
+      <!-- formControlName="Address"
+        [ngClass]="{
+          'is-invalid': submitted && clinicControls.Address.errors,
+          'is-Dirty': clinicForm.get('Address').dirty
+        }" -->
+    </div>
+
+    <div class="col-sm-2">
+      <label for="exampleDataList" class="form-label">Country</label>
+      <input class="form-control" list="countrydatalistOptions" id="countryDataList" (change)="selectedCountry($event)" placeholder="Type to search...">
+      <datalist id="countrydatalistOptions">
+          <option *ngFor="let item of countryData" [value]="item.TD_Name"> {{ item.TD_Name }}</option>
+      </datalist>
+    </div>
+
+    <div class="col-sm-2">
+      <label for="exampleDataList" class="form-label">State</label>
+      <input class="form-control" list="statedatalistOptions" id="stateDataList" (change)="selectedState($event)" placeholder="Type to search...">
+      <datalist id="statedatalistOptions">
+          <option *ngFor="let item of stateData" [value]="item.TD_Name"> {{ item.TD_Name }}</option>
+      </datalist>
+    </div>
+
+    <div class="col-sm-2">
+      <label for="exampleDataList" class="form-label">City</label>
+      <input class="form-control" list="citydatalistOptions" id="cityDataList" (change)="selectedCity($event)" placeholder="Type to search...">
+      <datalist id="citydatalistOptions">
+          <option *ngFor="let item of cityData" [value]="item.TD_Name"> {{ item.TD_Name }}</option>
+      </datalist>
+    </div>
+  </div>
+
+    <hr />
+
+    <div class="col-12 text-end"> 
+      <button type="submit" class="btn btn-primary me-2">Search</button> 
+      <button type="Reset" class="btn btn-danger">Reset</button> 
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<div class="col-12">
+<h4>Clinic Details
+  <button type="button" class="btn btn-outline-primary float-end btn-sm" [routerLink]="['/clinic-registration']"><i class="bi bi-plus-lg"></i> Add</button>
+  <br class="clear" />
+</h4>
+<br/>
+<div class="table-responsive">
+<table class="table table-bordered textwrap mb-0">
+  <thead>
+  <tr class="table-dark">
+    <th scope="col" *ngFor="let columnName of columnData">{{columnName}}</th>
+    <!-- <th scope="col">Action</th> -->
+  </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of rowData">
+      <td>{{data.ID}}</td>
+      <td>{{data.Name}}</td>
+      <td>{{data.Email}}</td>
+      <td>{{data.Mobile}}</td>
+      <td>{{data.About}}</td>
+      <!-- <td>
+        <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"  > <i class="bi bi-pencil-square"></i></a>
+        &nbsp;      
+        <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete"> <i class="bi bi-trash"></i></a>
+        &nbsp; 
+      </td> -->
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
