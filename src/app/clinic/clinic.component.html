@@ -109,9 +109,9 @@
 
     <hr />
 
-    <div class="col-sm-12 text-right">
-    <button type="button" class="btn btn-primary">Search</button>
-    <button type="button" class="btn btn-danger">Reset</button>
+    <div class="col-12 text-end"> 
+      <button type="submit" class="btn btn-primary me-2">Search</button> 
+      <button type="Reset" class="btn btn-danger">Reset</button> 
     </div>
 
   </div>
@@ -130,6 +130,7 @@
   <thead>
   <tr class="table-dark">
     <th scope="col" *ngFor="let columnName of columnData">{{columnName}}</th>
+    <!-- <th scope="col">Action</th> -->
   </tr>
   </thead>
   <tbody>
@@ -139,6 +140,12 @@
       <td>{{data.Email}}</td>
       <td>{{data.Mobile}}</td>
       <td>{{data.About}}</td>
+      <!-- <td>
+        <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"  > <i class="bi bi-pencil-square"></i></a>
+        &nbsp;      
+        <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete"> <i class="bi bi-trash"></i></a>
+        &nbsp; 
+      </td> -->
     </tr>
   </tbody>
 </table>

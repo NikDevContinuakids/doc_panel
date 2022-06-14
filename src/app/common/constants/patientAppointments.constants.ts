@@ -8,6 +8,8 @@ export class patientAppointmentConstants {
       public static getPatientAppointmentEditForm: string = "getEditAppointmentForm";  
       public static getAppointmentFormGet: string = "getAppointmentForm"; 
       public static getAppointment: string = "getAppointment"; 
+      public static getUploadedFile: string = "getUploadedFile"; 
+      public static DeleteUploadedFile: string = "DeleteUploadedFile"; 
     }    
   }    
 

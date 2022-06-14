@@ -38,6 +38,12 @@ import { DoctorPracticeDetailsComponent } from './doctor-practice-details/doctor
 import { PatientAppointmentsComponent } from './patient-appointments/patient-appointments.component';
 import { AddPatientAppointmentsComponent } from './add-patient-appointments/add-patient-appointments.component';
 import { PatientFilesUploadComponent } from './patient-files-upload/patient-files-upload.component';
+import { ShowpatientFilesComponent } from './showpatient-files/showpatient-files.component';
+import { AddCreditComponent } from './add-credit/add-credit.component';
+import { PatientCreditComponent } from './patient-credit/patient-credit.component';
+import { AddConsentFormsComponent } from './add-consent-forms/add-consent-forms.component';
+import { ConsentFormsComponent } from './consent-forms/consent-forms.component';
+import { AddPackageComponent } from './add-package/add-package.component';
 
 // bind Menu Item
 export function StartupServiceFactory(startupService: StartupService) {
@@ -73,7 +79,13 @@ export function getApiRoot(http: HttpClient) {
     DoctorPracticeDetailsComponent,
     PatientAppointmentsComponent,
     AddPatientAppointmentsComponent,
-    PatientFilesUploadComponent
+    PatientFilesUploadComponent,
+    ShowpatientFilesComponent,
+    AddCreditComponent,
+    PatientCreditComponent,
+    AddConsentFormsComponent,
+    ConsentFormsComponent,
+    AddPackageComponent
   ],
   imports: [
     BrowserModule,

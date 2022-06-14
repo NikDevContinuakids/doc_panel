@@ -18,12 +18,21 @@
       <tbody>
         <tr *ngFor="let data of rowData">
           <td *ngFor="let column of columnData">{{ data[column] }}</td>
-          <td>
+          <!-- <td>
           <button id="btnedit" class="btn btn-primary" data-toggle="tooltip" title="Edit" 
           [routerLink]="['/room-registration']" [queryParams]="{ID: data.ID}"> <i class="bi bi-pencil-square"></i></button>
           &nbsp;   
           <button id="btndelete" class="btn btn-danger" data-toggle="tooltip" title="Delete" 
           (click)="DeleteRow(data.ID)"> <i class="bi bi-trash"></i></button>
+        </td> -->
+
+        <td>
+          <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"
+          [routerLink]="['/room-registration']" [queryParams]="{ID: data.ID}"> <i class="bi bi-pencil-square"></i></a>
+          &nbsp;      
+          <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete"
+          (click)="DeleteRow(data.ID)"> <i class="bi bi-trash"></i></a>
+          &nbsp; 
         </td>
         </tr>
       </tbody>

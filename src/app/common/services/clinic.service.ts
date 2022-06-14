@@ -19,4 +19,7 @@ export class ClinicService {
   public getAddClinicForm(): any {
     return this.apiService.get(ClinicConstants.API.getAddClinicForm);
   }  
+  public getfields(request: any): any {
+    return this.apiService.get(ClinicConstants.API.getfields + request);
+  }
 }

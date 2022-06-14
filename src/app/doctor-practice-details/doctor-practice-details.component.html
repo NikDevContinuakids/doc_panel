@@ -8,7 +8,8 @@
           <dynamic-form-builder
             *ngFor="let form of forms"
             [fields]="form"
-            (onSubmit)="SubmitData($event)">
+            (onSubmit)="SubmitData($event)"
+            [submitButtonTitle] = "submitButtonTitle">
           </dynamic-form-builder>
         </div>
       </div>

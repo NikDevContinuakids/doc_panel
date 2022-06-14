@@ -50,6 +50,7 @@ export class PatientRegistrationComponent implements OnInit {
   }
 
   SubmitData(data) {   
+    
     if (this.ID != null && this.ID != undefined && this.ID != "") {  
       data["ID"] =this.ID;
       this.patientService.AddPatient(data).subscribe(response => {  

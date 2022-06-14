@@ -11,12 +11,17 @@ import { AdminLayoutComponent } from "./theme/admin-layout/admin-layout.componen
 import { PatientRegistrationComponent } from "./patient-registration/patient-registration.component";
 import { PatientComponent } from "./patient/patient.component";
 import { DoctorDetailsComponent } from "./doctor-details/doctor-details.component";
-import { DoctorRegistrationComponent } from "./doctor-registration/doctor-registration.component";  
-import { DoctorPracticeDetailsComponent } from "./doctor-practice-details/doctor-practice-details.component";  
-import { AddPatientAppointmentsComponent } from "./add-patient-appointments/add-patient-appointments.component";  
-import { PatientAppointmentsComponent } from "./patient-appointments/patient-appointments.component"; 
-import { PatientFilesUploadComponent } from "./patient-files-upload/patient-files-upload.component"; 
-
+import { DoctorRegistrationComponent } from "./doctor-registration/doctor-registration.component";
+import { DoctorPracticeDetailsComponent } from "./doctor-practice-details/doctor-practice-details.component";
+import { AddPatientAppointmentsComponent } from "./add-patient-appointments/add-patient-appointments.component";
+import { PatientAppointmentsComponent } from "./patient-appointments/patient-appointments.component";
+import { PatientFilesUploadComponent } from "./patient-files-upload/patient-files-upload.component";
+import { ShowpatientFilesComponent } from "./showpatient-files/showpatient-files.component";
+import { AddCreditComponent } from "./add-credit/add-credit.component";
+import { PatientCreditComponent } from "./patient-credit/patient-credit.component"; 
+import{AddConsentFormsComponent}from "./add-consent-forms/add-consent-forms.component";  
+import{ConsentFormsComponent}from "./consent-forms/consent-forms.component";  
+import{AddPackageComponent}from "./add-package/add-package.component";  
 const routes: Routes = [
   {
     path: '',
@@ -85,25 +90,55 @@ const routes: Routes = [
       {
         path: 'add-patient-appointments',
         component: AddPatientAppointmentsComponent,
-        data: { title: 'Add-Patient-Appointments', titleI18n: 'Add-Patient-Appointments'},
+        data: { title: 'Add-Patient-Appointments', titleI18n: 'Add-Patient-Appointments' },
       },
       {
         path: 'patient-appointments',
-        component: PatientAppointmentsComponent, 
-        data: { title: 'Patient Appointments', titleI18n: 'Patient Appointments'},
+        component: PatientAppointmentsComponent,
+        data: { title: 'Patient Appointments', titleI18n: 'Patient Appointments' },
       },
       {
         path: 'patient-files-upload',
-        component: PatientFilesUploadComponent, 
-        data: { title: 'Patient Files Upload', titleI18n: 'Patient Files Upload'}, 
+        component: PatientFilesUploadComponent,
+        data: { title: 'Patient Files Upload', titleI18n: 'Patient Files Upload' },
+      },
+      {
+        path: 'showpatient-files',
+        component: ShowpatientFilesComponent,
+        data: { title: 'Patient Files', titleI18n: 'Patient Files' },
+      },
+      {
+        path: 'add-credit',
+        component: AddCreditComponent,
+        data: { title: 'Add Credit', titleI18n: 'Add Credit' },
+      },
+      {
+        path: 'patient-credit',
+        component: PatientCreditComponent,
+        data: { title: 'Patient Credit', titleI18n: 'Patient Credit' },
+      },
+      {
+        path:"add-consent-forms",
+        component:AddConsentFormsComponent,
+        data:{title: 'Add Consent Forms', titleI18n: 'Add Consent Forms'}, 
+      },
+      {
+        path:"consent-forms",
+        component:ConsentFormsComponent,
+        data:{title: 'Consent Forms', titleI18n: 'Consent Forms'}, 
+      },
+      {
+        path:"add-package",
+        component:AddPackageComponent,
+        data:{title: 'Add Package', titleI18n: 'Add Package'}, 
       }
-    ], 
+    ],
   },
-];    
+];  
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],  
+  imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
 
-export class AppRoutingModule {}
+export class AppRoutingModule { }

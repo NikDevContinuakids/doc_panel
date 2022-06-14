@@ -17,23 +17,33 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of rowData">
-          <td *ngFor="let column of columnData">{{ data[column] }}</td>
-          <td>
-          <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit" 
+        <tr *ngFor="let data of rowData">   
+          <td *ngFor="let column of columnData">{{ data[column] }}</td>   
+          <td>    
+          <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"  
           [routerLink]="['/patient-registration']" [queryParams]="{ID: data.ID}"> <i class="bi bi-pencil-square"></i></a>
-          &nbsp;   
+          &nbsp;      
           <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" 
           (click)="DeleteRow(data.ID)" style="cursor:pointer;"> <i class="bi bi-trash"></i></a>
-          &nbsp;   
+          &nbsp;      
           <a id="btnappointment" class="text-info" data-toggle="tooltip" title="Add Appointment" 
           [routerLink]="['/add-patient-appointments']" [queryParams]="{PID: data.ID}"> <i class="bi bi-calendar-check"></i></a>
-          &nbsp;   
+          &nbsp;       
           <a id="btnuploadfiles" class="text-primary" data-toggle="tooltip" title="Upload Files" 
-          [routerLink]="['/patient-files-upload']" [queryParams]="{PID: data.ID}"><i class="bi bi-upload"></i></a>
-        </td> 
-        </tr>  
-      </tbody> 
-    </table> 
+          [routerLink]="['/showpatient-files']" [queryParams]="{PID: data.ID}"><i class="bi bi-upload"></i></a>
+          &nbsp;      
+          <a id="btnaddcredit" class="text-primary" data-toggle="tooltip" title="Add Credit" 
+          [routerLink]="['/patient-credit']" [queryParams]="{PID: data.ID}"><i class="bi bi-credit-card"></i></a>
+          &nbsp;      
+          <a id="btnconsentforms" class="text-primary" data-toggle="tooltip" title="Consent Forms" 
+          [routerLink]="['/consent-forms']" [queryParams]="{PID: data.ID}"><i class="bi bi-info-circle"></i></a>
+          &nbsp;        
+          <a id="btnaddpckg" class="text-primary" data-toggle="tooltip" title="Add Package" 
+          [routerLink]="['/add-package']" [queryParams]="{PID: data.ID}"><i class="bi bi-box"></i></a>
+        </td>   
+        </tr>       
+      </tbody>  
+    </table>    
   </div> 
 </div> 
+

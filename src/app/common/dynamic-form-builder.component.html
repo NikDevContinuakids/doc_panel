@@ -10,14 +10,20 @@
           'is-invalid': submitted && formControls[field.name].errors,
           'is-Dirty': form.get(field.name).dirty
         }" />
-
+<!-- <input type="text" id="datepicker" class="datepicker"> -->
       <!-- datetime-local -->
-      <input [attr.type]="field.type" class="form-control" [id]="field.name" [name]="field.name"
+      <input type="date" class="form-control" [id]="field.name" [name]="field.name"
+      [formControlName]="field.name" autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
+      'is-invalid': submitted && formControls[field.name].errors,
+      'is-Dirty': form.get(field.name).dirty
+    }">
+
+      <!-- <input [attr.type]="field.type" class="form-control" [id]="field.name" [name]="field.name"
         [formControlName]="field.name" autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
         'is-invalid': submitted && formControls[field.name].errors,
         'is-Dirty': form.get(field.name).dirty
       }" />
-      
+       -->
       <input [formControlName]="field.name"
       [id]="field.name" type="file" *ngSwitchCase="'file'" multiple class="form-control">
 
@@ -120,11 +126,17 @@
             }" />
 
           <!-- datetime-local -->
-          <input [attr.type]="field.type" class="form-control" [id]="field.name" [name]="field.name"
+          <input type="date" class="form-control" [id]="field.name" [name]="field.name"
+          [formControlName]="field.name" autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
+          'is-invalid': submitted && formControls[field.name].errors,
+          'is-Dirty': form.get(field.name).dirty
+        }">
+        
+          <!-- <input [attr.type]="field.type" class="form-control" [id]="field.name" [name]="field.name"
             [formControlName]="field.name" autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
             'is-invalid': submitted && formControls[field.name].errors,
             'is-Dirty': form.get(field.name).dirty
-          }" />
+          }" /> -->
 
           <!-- TextBox -->
           <textarea class="form-control" [attr.rows]="child.rows" [id]="child.name" [name]="child.name"
@@ -187,6 +199,209 @@
         </div>
       </div>
     </div>
+
+    <div class="row" *ngIf="!field.align && field.type == 'tableffff'">
+      <table class="table table-bordered textwrap mb-0" #Slottable>
+        <thead>
+        <tr class="table-dark">
+          <th scope="col">S. No.</th>
+          <th scope="col" *ngFor="let columnName of field.columnData">{{columnName}}</th>
+        </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of field.rowData; let i = index;" [id]="'table' + field.name">
+            <td>{{(i + 1)}}</td>
+            <td>{{data['Day']}}</td>
+            <!-- <td *ngFor="let slot of data['Slot']; let i = index;"> -->
+            <td>
+              <!-- <div formArrayName="{{ field.name }}">
+                <div
+                  *ngFor="let obj of getSlotFormControls(idx)['controls']; index as idx"
+                  [formGroupName]="idx">
+                  <input type="time" class="form-control"/>
+                  {{obj[idx]}}
+                </div>
+              </div> -->
+              <!-- <div class="row">
+                <div class="col-sm-6">
+                  <input type="time" class="form-control"
+                    [id]="data['Day'] + '_' + i+1"
+                    [name]="data['Day'] + '_' + i+1"
+                    placeholder="{{ obj.name }}"
+                    id="{{ obj.name }}"
+                    name="{{ obj.name }}"
+                    autocomplete="off">
+                </div>
+                <div class="col-sm-3">
+                  <button class="btn btn-sm btn-primary" (click)="addSlot(i, $event, ('#table' + field.name))"> + Add Slot </button>
+                </div>
+              </div> -->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <div class="row" *ngIf="!field.align && field.type == 'table'">
+      <table class="table table-bordered textwrap mb-0" #Slottable>
+        <thead>
+          <tr class="table-dark">
+            <th scope="col">S. No.</th>
+            <th scope="col" *ngFor="let columnName of field.columnData">
+              {{ columnName }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let data of field.rowData; let i = index"
+            [id]="'table' + field.name"
+          >
+            <td>{{ i + 1 }}</td>
+            <td>{{ data["Day"] }}</td>
+            <!-- <td *ngFor="let slot of data['Slot']; let i = index;"> -->
+            <td>
+              <!-- <input
+                type="time"
+                class="form-control"
+                [id]="data['Day'] + '_' + i + 1"
+                [name]="data['Day'] + '_' + i + 1"
+                placeholder="{{ obj.name }}"
+                id="{{ obj.name }}"
+                name="{{ obj.name }}"
+                autocomplete="off"
+              /> -->
+
+
+              <div class="row">
+
+                <div class="col-sm-3">
+                  <label
+                    class="form-label"
+                    style="
+                      display: block;
+                      text-align: center;
+                      line-height: 150%;
+                      padding-top: 10px;
+                    "
+                  >
+                    From
+                  </label>
+                </div>
+
+                <div class="col-sm-3">
+                  <!-- Time -->
+                  <input
+                    type="time"
+                    class="form-control"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="col-sm-3">
+                  <label
+                    class="form-label"
+                    style="
+                      display: block;
+                      text-align: center;
+                      line-height: 150%;
+                      padding-top: 10px;
+                    "
+                  >
+                    To
+                  </label>
+                </div>
+
+                <div class="col-sm-3">
+                  <!-- Time -->
+                  <input
+                    type="time"
+                    class="form-control"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+            <br/>
+
+              <div class="row">
+
+                <div class="col-sm-3">
+                  <label
+                    class="form-label"
+                    style="
+                      display: block;
+                      text-align: center;
+                      line-height: 150%;
+                      padding-top: 10px;
+                    "
+                  >
+                    From
+                  </label>
+                </div>
+
+                <div class="col-sm-3">
+                  <!-- Time -->
+                  <input
+                    type="time"
+                    class="form-control"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="col-sm-3">
+                  <label
+                    class="form-label"
+                    style="
+                      display: block;
+                      text-align: center;
+                      line-height: 150%;
+                      padding-top: 10px;
+                    "
+                  >
+                    To
+                  </label>
+                </div>
+
+                <div class="col-sm-3">
+                  <!-- Time -->
+                  <input
+                    type="time"
+                    class="form-control"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <!-- <div formArrayName="{{ field.name }}">
+                <div
+                  *ngFor="let obj of getSlotFormControls(idx)['controls']; index as idx"
+                  [formGroupName]="idx">
+                  <input type="time" class="form-control"/>
+                  {{obj[idx]}}
+                </div>
+              </div> -->
+              <!-- <div class="row">
+                <div class="col-sm-6">
+                  <input type="time" class="form-control"
+                    [id]="data['Day'] + '_' + i+1"
+                    [name]="data['Day'] + '_' + i+1"
+                    placeholder="{{ obj.name }}"
+                    id="{{ obj.name }}"
+                    name="{{ obj.name }}"
+                    autocomplete="off">
+                </div>
+                <div class="col-sm-3">
+                  <button class="btn btn-sm btn-primary" (click)="addSlot(i, $event, ('#table' + field.name))"> + Add Slot </button>
+                </div>
+              </div> -->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
   </div>
   <div class="col-auto">
     <button type="submit" class="btn btn-primary">{{submitButtonTitle}}</button> &nbsp;

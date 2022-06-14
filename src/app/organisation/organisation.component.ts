@@ -9,6 +9,7 @@ import { OrganisationService } from '../common/services/organisation.service';
 })
 
 export class OrganisationComponent implements OnInit {
+  submitButtonTitle = 'Submit';
   clinicForm: FormGroup;
   public form: FormGroup;
   submitted = true;
@@ -37,31 +38,12 @@ export class OrganisationComponent implements OnInit {
   ];
 
   constructor(private orgService: OrganisationService){
-    this.getFields();
     this.form = new FormGroup({
       fields: new FormControl(JSON.stringify(this.fields)),
     });
   }
 
-  getFields() {
-    this.forms.push(
-      [{
-        type: 'text',
-        name: 'firstName',
-        label: 'First Name',
-        value: '',
-        required: true,
-      },
-      {
-        type: 'text',
-        name: 'lastName',
-        label: 'Last Name',
-        value: '',
-        required: true,
-      }]
-    );
-    return this.fields;
-  }
+ 
 
   ngOnInit(){
     this.getOrganisation();

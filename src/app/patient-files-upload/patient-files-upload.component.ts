@@ -9,7 +9,9 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class PatientFilesUploadComponent implements OnInit {
   public forms: any[] = [];
-  myFiles: string[] = [];
+   myFiles: any[] = [];
+   formData: any;
+   PID: string;
   submitButtonTitle: string;
   constructor(
     private patientService: PatientregistrationService,
@@ -17,6 +19,10 @@ export class PatientFilesUploadComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    this.route.queryParams.subscribe(params => {
+      this.PID = params['PID'];
+    });
+
     this.submitButtonTitle = 'Submit';
     this.getField();
   }
@@ -28,22 +34,31 @@ export class PatientFilesUploadComponent implements OnInit {
   }
 
   onFileChange(event: any) {  
+    let fileFormate = '';
+    let fileformat = ['csv','xls', 'xlsx','pdf','jpg','jpeg','gif'];
     for (var i = 0; i < event.target.files.length; i++) {
-      this.myFiles.push(event.target.files[i]);
-      //alert(event.target.files[i]);
+      fileFormate = event.target.files[i].name.split('.')[1];
+      if (fileformat.includes(fileFormate)) {
+        this.myFiles.push(<File>(event.target as HTMLInputElement).files[i]);
+      }
     }
   }
 
-  SubmitData(data) {
-    const formData = new FormData();
+  SubmitData(data) { 
+    debugger
+    //alert(JSON.stringify(data));
+    //alert(this.myFiles.length);   
+     this.formData = new FormData();
+    this.formData.append('PID', this.PID);  
     for (var i = 0; i < this.myFiles.length; i++) {
-      formData.append("file[]", this.myFiles[i]);
+      this.formData.append("files[]", this.myFiles[i],this.myFiles[i].name);  
     }
-    //alert(formData);
-    this.patientService.addPatientFile(formData).subscribe(response => {
+   // alert(this.formData);
+    this.patientService.addPatientFile(this.formData).subscribe(response => {
       alert(response.msg);
     });
   }
-}
+
+}   
 
   

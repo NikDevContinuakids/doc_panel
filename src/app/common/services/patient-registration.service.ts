@@ -33,9 +33,45 @@ import { ApiService } from "./api.service";
       public getUploadForm():any {
         return this.apiService.get(patientRegistrationConstants.API.getUploadForm);
       }
-      public addPatientFile(data: any):any{
-        return this.apiService.post(patientRegistrationConstants.API.addPatientFile, data);     
+      public addPatientFile(formData: any):any{
+        return this.apiService.post(patientRegistrationConstants.API.addPatientFile, formData);     
     }
-         
+    public AddCreditForm(): any {
+      return this.apiService.get(patientRegistrationConstants.API.AddCreditForm); 
+    }
+    public AddPatientCredit(data: any): any {
+      return this.apiService.post(patientRegistrationConstants.API.AddPatientCredit,data); 
+    }
+    public getCreditEditForm(data: any): any {
+      return this.apiService.post(patientRegistrationConstants.API.getCreditEditForm,data); 
+    }
+    public getPatientCredit(data:any): any {
+      return this.apiService.post(patientRegistrationConstants.API.getPatientCredit,data); 
+    }
+    public DeletePatientCredit(data: any): any {
+      return this.apiService.post(patientRegistrationConstants.API.DeletePatientCredit,data); 
+    }
+    public searchCreditForm(): any {
+      return this.apiService.get(patientRegistrationConstants.API.searchCreditForm); 
+    }
+    public searchCreditDtl(data: any): any {
+      return this.apiService.post(patientRegistrationConstants.API.searchCreditDtl, data);
+    }
+    public getConcentForm():any {
+      return this.apiService.get(patientRegistrationConstants.API.getConcentForm);
+    }
+    public addConsentForm(formData: any):any{
+      return this.apiService.post(patientRegistrationConstants.API.addConsentForm, formData);     
+  }
+  public getUploadedConsentForm(data: any): any {
+    return this.apiService.post(patientRegistrationConstants.API.getUploadedConsentForm,data); 
+  }
+  public DeleteConsentForm(data: any): any {
+    return this.apiService.post(patientRegistrationConstants.API.DeleteConsentForm,data); 
+  }
+  public AddPackageForm(): any {
+    return this.apiService.get(patientRegistrationConstants.API.AddPackageForm); 
+  }
+  
 }
 

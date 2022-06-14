@@ -14,7 +14,7 @@ export class OrganisationRegistrationComponent implements OnInit {
   OrgFormOldValue: any;
   OrgFormChangeValue = [];
   forms: any[] = [];
-
+  submitButtonTitle = 'Submit';
   constructor(
     private formBuilder: FormBuilder,
     private orgService: OrganisationService

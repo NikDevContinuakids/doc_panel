@@ -85,11 +85,24 @@ export class DynamicFormBuilderComponent {
   }
 
   bindControl(f: any) {
-    if (f.type !== "checkbox") {
-        this.fieldsCtrls[f.name] = new FormControl(
-          f.value || "",
-          this.commonFuntion.bindValidations(f.validations || [])
-        );
+    if (f.type == 'table') {
+      // this.fieldsCtrls[f.name] = new FormArray([
+      //   ...f.rowData.map(
+      //     (r, index) => {
+      //       new FormGroup(
+      //         Object.entries(r).reduce((acc, [k, v]) => {
+      //           acc[k] = new FormControl(v || "", []);
+      //           return acc;
+      //         }, {})
+      //       )
+      //     }
+      //   )
+      // ]);
+    } else if (f.type !== 'checkbox') {
+      this.fieldsCtrls[f.name] = new FormControl(
+        f.value,
+        this.commonFuntion.bindValidations(f.validations || [])
+      );
     } else {
       const opts = {};
       for (const opt of f.options) {
@@ -97,7 +110,26 @@ export class DynamicFormBuilderComponent {
       }
       this.fieldsCtrls[f.name] = new FormGroup(opts);
     }
+
+    if (f.hasOwnProperty('showToggle')) {
+      this.bindControl(f.showToggle);
+    }
   }
+  
+  // bindControl(f: any) {
+  //   if (f.type !== "checkbox") {
+  //       this.fieldsCtrls[f.name] = new FormControl(
+  //         f.value || "",
+  //         this.commonFuntion.bindValidations(f.validations || [])
+  //       );
+  //   } else {
+  //     const opts = {};
+  //     for (const opt of f.options) {
+  //       opts[opt.key] = new FormControl(opt.value);
+  //     }
+  //     this.fieldsCtrls[f.name] = new FormGroup(opts);
+  //   }
+  // }
 
   get formControls() {
     return this.form.controls;
