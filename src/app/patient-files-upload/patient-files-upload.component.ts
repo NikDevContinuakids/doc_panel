@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { PatientregistrationService } from '../common/services/patient-registration.service';
 import { ActivatedRoute } from '@angular/router';
+import { ApiService } from '../common/services/api.service';
+import { NgToastService } from 'ng-angular-popup';
 
 @Component({
   selector: 'app-patient-files-upload',
@@ -8,14 +10,17 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./patient-files-upload.component.scss']
 })
 export class PatientFilesUploadComponent implements OnInit {
+  
   public forms: any[] = [];
    myFiles: any[] = [];
    formData: any;
    PID: string;
   submitButtonTitle: string;
+  
   constructor(
     private patientService: PatientregistrationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toast: NgToastService,
   ) { }
 
   ngOnInit() {
@@ -34,6 +39,7 @@ export class PatientFilesUploadComponent implements OnInit {
   }
 
   onFileChange(event: any) {  
+    debugger;
     let fileFormate = '';
     let fileformat = ['csv','xls', 'xlsx','pdf','jpg','jpeg','gif'];
     for (var i = 0; i < event.target.files.length; i++) {
@@ -55,7 +61,12 @@ export class PatientFilesUploadComponent implements OnInit {
     }
    // alert(this.formData);
     this.patientService.addPatientFile(this.formData).subscribe(response => {
-      alert(response.msg);
+      // alert(response.msg);
+      if(response.msg){
+        this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
+      }else{
+        this.toast.error({detail:"Error Message",summary:response.err,duration:ApiService.PopupTimeout});
+      }
     });
   }
 

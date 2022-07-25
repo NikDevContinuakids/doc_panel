@@ -11,11 +11,10 @@ import { TextboxComponent } from "./atom/textbox";
 import { DynamicFormBuilderComponent } from "./dynamic-form-builder.component";
 import { DynamicSearchBuilderComponent } from "./dynamic-search-builder.component";
 import { fieldBuildercomponent } from "./field-builder.component";
-
+import { DynamichistorycardsComponent } from "./dynamic-history-cards";
 @NgModule({
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
   declarations: [
-    DynamicFormBuilderComponent,
     fieldBuildercomponent,
     TextboxComponent,
     TextareaComponent,
@@ -23,9 +22,11 @@ import { fieldBuildercomponent } from "./field-builder.component";
     CheckboxComponent,
     RadioButtonComponent,
     DropDownComponent,
-    DynamicSearchBuilderComponent
+    DynamicFormBuilderComponent,
+    DynamicSearchBuilderComponent,
+    DynamichistorycardsComponent
   ],
-  exports: [DynamicFormBuilderComponent, DynamicSearchBuilderComponent],
+  exports: [DynamicFormBuilderComponent, DynamicSearchBuilderComponent, DynamichistorycardsComponent, CommonModule],
   providers: []
 })
 

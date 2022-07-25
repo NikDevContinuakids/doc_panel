@@ -1,7 +1,7 @@
 <form (ngSubmit)="submitData($event)" [formGroup]="form" class="form-horizontal">
   <div *ngFor="let field of fields" class="mb-3">
     <label class="form-label" [attr.for]="field.label" *ngIf="!field.align">
-      {{ field.label }}
+      <b> {{ field.label }} </b>
     </label>
     <div [ngSwitch]="field.type" *ngIf="!field.align">
       <!-- Input -->
@@ -10,13 +10,21 @@
           'is-invalid': submitted && formControls[field.name].errors,
           'is-Dirty': form.get(field.name).dirty
         }" />
-<!-- <input type="text" id="datepicker" class="datepicker"> -->
+
+      <!-- <input type="text" id="datepicker" class="datepicker"> -->
       <!-- datetime-local -->
-      <input type="date" class="form-control" [id]="field.name" [name]="field.name"
-      [formControlName]="field.name" autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
+      <input type="date" class="form-control" [id]="field.name" [name]="field.name" [formControlName]="field.name"
+        autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
       'is-invalid': submitted && formControls[field.name].errors,
       'is-Dirty': form.get(field.name).dirty
-    }">
+     }">
+
+
+      <!-- <input type="checkbox"  [id]="field.name" [name]="field.name"    
+    [formControlName]="field.name" *ngSwitchCase="'chkbox'"> -->
+
+      <input type="checkbox" [id]="field.name" [name]="field.name" checked [formControlName]="field.name"
+        *ngSwitchCase="'chkboxtick'">
 
       <!-- <input [attr.type]="field.type" class="form-control" [id]="field.name" [name]="field.name"
         [formControlName]="field.name" autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
@@ -24,14 +32,15 @@
         'is-Dirty': form.get(field.name).dirty
       }" />
        -->
-      <input [formControlName]="field.name"
-      [id]="field.name" type="file" *ngSwitchCase="'file'" multiple class="form-control">
+
+      <input [formControlName]="field.name" [id]="field.name" type="file" *ngSwitchCase="'file'" multiple
+        class="form-control">
 
       <input type="time" class="form-control" *ngSwitchCase="'time'" [id]="field.name" [name]="field.name"
-      [formControlName]="field.formControlName" autocomplete="off" [ngClass]="{
+        [formControlName]="field.formControlName" autocomplete="off" [ngClass]="{
         'is-invalid': submitted && formControls[field.name].errors,
-        'is-Dirty': form.get(field.name).dirty
-    }">
+        'is-Dirty': form.get(field.name).dirty}">
+
       <!-- textbox -->
       <textarea class="form-control" [attr.rows]="field.rows" [id]="field.name" [name]="field.name"
         [formControlName]="field.formControlName" autocomplete="off" *ngSwitchCase="'textarea'" [ngClass]="{
@@ -51,31 +60,37 @@
         </option>
       </datalist>
 
+      
       <!-- checkbox -->
       <div *ngSwitchCase="'checkbox'">
-        <div *ngFor="let opt of field.options" class="form-check form-check-inline">
+        <div [formArrayName]="field.name" *ngFor="let opt of form.get(field.name).controls; let i = index" class="form-check form-check-inline">
           <label class="form-check-label">
-            <input [formControlName]="opt.key" class="form-check-input" type="checkbox" [attr.id]="opt.name"
-              [attr.value]="opt.value" [ngClass]="{
-                'is-invalid': submitted && formControls[field.name].errors,
-                'is-Dirty': form.get(field.name).dirty
-              }" />
-            {{ opt.label }}
+            <input [formControlName]="i" class="form-check-input" type="checkbox" [attr.id]="field['options'][i]['key']"
+              [attr.value]="opt.value"/>
+              {{field['options'][i]['label']}}
           </label>
         </div>
       </div>
+      
 
+
+      <!-- Multiple CheckBox -->
+      <!-- <select class="form-control" [id]="field.name" [formControlName]="field.formControlName"
+      *ngSwitchCase="'dropdown'" [ngClass]="{
+        'is-invalid': submitted && formControls[field.name].errors,
+        'is-Dirty': form.get(field.name).dirty
+      }">
+      <option *ngFor="let opt of field.options" [value]="opt.key">
+        {{ opt.label }}
+      </option>
+    </select> -->
+
+      
       <!-- radiobutton -->
       <div *ngSwitchCase="'radiobutton'">
-        <div *ngFor="let opt of field.options" class="form-check form-check-inline">
-          <label class="form-check-label">
-            <input [formControlName]="opt.key" class="form-check-input" type="radio" [attr.id]="opt.name"
-              [attr.value]="opt.value" [ngClass]="{
-                'is-invalid': submitted && formControls[field.name].errors,
-                'is-Dirty': form.get(field.name).dirty
-              }" />
-            {{ opt.label }}
-          </label>
+        <div class="form-check form-check-inline" *ngFor="let opt of field.options">
+          <input class="form-check-input" type="radio" [formControlName]="field.name" [id]="field.name" [value]="opt.key">
+          <label class="form-check-label" [attr.for]="field.name"> {{ opt.label }} </label>
         </div>
       </div>
 
@@ -109,6 +124,16 @@
             padding-top: 30px;" *ngIf="child.style">
           {{ child.label }}
         </label>
+        <!-- toggle button  -->
+        <div class="form-check form-switch float-end" *ngIf="child.showToggle">
+          <div class="row g-2">
+            <div class="col"><input class="form-check-input ms-0" type="checkbox" role="switch"
+                [id]="child.showToggle.name" [name]="child.showToggle.name"
+                [formControlName]="child.showToggle.formControlName" autocomplete="off"
+                [checked]="child.showToggle.value"> &nbsp; <label class="form-check-label"
+                [for]="child.showToggle.name"><small> {{child.showToggle.label}} </small></label></div>
+          </div>
+        </div>
         <div [ngSwitch]="child.type">
           <!-- Time -->
           <input type="time" class="form-control" *ngSwitchCase="'time'" [id]="child.name" [name]="child.name"
@@ -126,12 +151,12 @@
             }" />
 
           <!-- datetime-local -->
-          <input type="date" class="form-control" [id]="field.name" [name]="field.name"
-          [formControlName]="field.name" autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
-          'is-invalid': submitted && formControls[field.name].errors,
-          'is-Dirty': form.get(field.name).dirty
+          <input type="date" class="form-control" [id]="child.name" [name]="child.name" [formControlName]="child.formControlName"
+            autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
+          'is-invalid': submitted && formControls[child.name].errors,
+          'is-Dirty': form.get(child.name).dirty
         }">
-        
+
           <!-- <input [attr.type]="field.type" class="form-control" [id]="field.name" [name]="field.name"
             [formControlName]="field.name" autocomplete="off" *ngSwitchCase="'datetime-local'" [ngClass]="{
             'is-invalid': submitted && formControls[field.name].errors,
@@ -176,8 +201,8 @@
           <div *ngSwitchCase="'radiobutton'">
             <div *ngFor="let opt of child.options" class="form-check form-check-inline">
               <label class="form-check-label">
-                <input [formControlName]="opt.key" class="form-check-input" type="radio" [attr.id]="opt.name"
-                  [attr.value]="opt.value" [ngClass]="{
+                <input [formControlName]="child.key" class="form-check-input" type="radio" [attr.id]="child.name" [value]="opt.key"
+                  [attr.for]="child.value" [ngClass]="{
                     'is-invalid': submitted && formControls[child.name].errors,
                     'is-Dirty': form.get(child.name).dirty
                   }" />
@@ -200,48 +225,6 @@
       </div>
     </div>
 
-    <div class="row" *ngIf="!field.align && field.type == 'tableffff'">
-      <table class="table table-bordered textwrap mb-0" #Slottable>
-        <thead>
-        <tr class="table-dark">
-          <th scope="col">S. No.</th>
-          <th scope="col" *ngFor="let columnName of field.columnData">{{columnName}}</th>
-        </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let data of field.rowData; let i = index;" [id]="'table' + field.name">
-            <td>{{(i + 1)}}</td>
-            <td>{{data['Day']}}</td>
-            <!-- <td *ngFor="let slot of data['Slot']; let i = index;"> -->
-            <td>
-              <!-- <div formArrayName="{{ field.name }}">
-                <div
-                  *ngFor="let obj of getSlotFormControls(idx)['controls']; index as idx"
-                  [formGroupName]="idx">
-                  <input type="time" class="form-control"/>
-                  {{obj[idx]}}
-                </div>
-              </div> -->
-              <!-- <div class="row">
-                <div class="col-sm-6">
-                  <input type="time" class="form-control"
-                    [id]="data['Day'] + '_' + i+1"
-                    [name]="data['Day'] + '_' + i+1"
-                    placeholder="{{ obj.name }}"
-                    id="{{ obj.name }}"
-                    name="{{ obj.name }}"
-                    autocomplete="off">
-                </div>
-                <div class="col-sm-3">
-                  <button class="btn btn-sm btn-primary" (click)="addSlot(i, $event, ('#table' + field.name))"> + Add Slot </button>
-                </div>
-              </div> -->
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
 
     <div class="row" *ngIf="!field.align && field.type == 'table'">
       <table class="table table-bordered textwrap mb-0" #Slottable>
@@ -254,157 +237,220 @@
           </tr>
         </thead>
         <tbody>
-          <tr
-            *ngFor="let data of field.rowData; let i = index"
-            [id]="'table' + field.name"
-          >
+          <tr *ngFor="let data of field.rowData; let i = index" [id]="'table' + field.name">
             <td>{{ i + 1 }}</td>
             <td>{{ data["Day"] }}</td>
-            <!-- <td *ngFor="let slot of data['Slot']; let i = index;"> -->
-            <td>
-              <!-- <input
-                type="time"
-                class="form-control"
-                [id]="data['Day'] + '_' + i + 1"
-                [name]="data['Day'] + '_' + i + 1"
-                placeholder="{{ obj.name }}"
-                id="{{ obj.name }}"
-                name="{{ obj.name }}"
-                autocomplete="off"
-              /> -->
-
-
-              <div class="row">
-
-                <div class="col-sm-3">
-                  <label
-                    class="form-label"
-                    style="
-                      display: block;
-                      text-align: center;
-                      line-height: 150%;
-                      padding-top: 10px;
-                    "
-                  >
-                    From
-                  </label>
-                </div>
-
-                <div class="col-sm-3">
-                  <!-- Time -->
-                  <input
-                    type="time"
-                    class="form-control"
-                    autocomplete="off"
-                  />
-                </div>
-
-                <div class="col-sm-3">
-                  <label
-                    class="form-label"
-                    style="
-                      display: block;
-                      text-align: center;
-                      line-height: 150%;
-                      padding-top: 10px;
-                    "
-                  >
-                    To
-                  </label>
-                </div>
-
-                <div class="col-sm-3">
-                  <!-- Time -->
-                  <input
-                    type="time"
-                    class="form-control"
-                    autocomplete="off"
-                  />
+            <td *ngIf="data.type == 'multiSlot'">
+              <div formArrayName="{{ 'slots_' + data['Day'] }}">
+                <div class="row" *ngFor="let slot of form.get('slots_' + data['Day'])['controls']; let i = index"
+                  [formGroupName]="i">
+                  <div class="row">
+                    <div class="col-sm-5">
+                      <label class="form-label">
+                        From
+                      </label>
+                      <div>
+                        <input type="time" class="form-control" [id]="data['Day'] + '_From_' + i"
+                          [name]="data['Day'] + '_From_' + i" formControlName="FromSlot" [ngClass]="{
+                          'is-invalid': submitted && slot.get('FromSlot').errors,
+                          'is-Dirty': slot.get('FromSlot').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-5">
+                      <label class="form-label">
+                        To
+                      </label>
+                      <div>
+                        <input type="time" class="form-control" [id]="data['Day'] + '_To_' + i"
+                          [name]="data['Day'] + '_To_' + i" formControlName="ToSlot" [ngClass]="{
+                          'is-invalid': submitted && slot.get('ToSlot').errors,
+                          'is-Dirty': slot.get('ToSlot').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <a class="btn btn-primary float-right btn-xs mr-2"
+                        *ngIf="i == (form.get('slots_' + data['Day'])['controls'].length - 1)"
+                        (click)="addSlotFormGroup(('slots_' + data['Day']), data['Day'] , i)">
+                        <i class="bi bi-plus"></i>
+                      </a>
+                      <a class="btn btn-danger float-right btn-xs mr-2"
+                        *ngIf="(form.get('slots_' + data['Day'])['controls'].length) > 1"
+                        (click)="removeOrClearSlot(('slots_' + data['Day']), i)">
+                        <i class="bi bi-dash"></i>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-            <br/>
-
-              <div class="row">
-
-                <div class="col-sm-3">
-                  <label
-                    class="form-label"
-                    style="
-                      display: block;
-                      text-align: center;
-                      line-height: 150%;
-                      padding-top: 10px;
-                    "
-                  >
-                    From
-                  </label>
-                </div>
-
-                <div class="col-sm-3">
-                  <!-- Time -->
-                  <input
-                    type="time"
-                    class="form-control"
-                    autocomplete="off"
-                  />
-                </div>
-
-                <div class="col-sm-3">
-                  <label
-                    class="form-label"
-                    style="
-                      display: block;
-                      text-align: center;
-                      line-height: 150%;
-                      padding-top: 10px;
-                    "
-                  >
-                    To
-                  </label>
-                </div>
-
-                <div class="col-sm-3">
-                  <!-- Time -->
-                  <input
-                    type="time"
-                    class="form-control"
-                    autocomplete="off"
-                  />
-                </div>
-              </div>
-
-              <!-- <div formArrayName="{{ field.name }}">
-                <div
-                  *ngFor="let obj of getSlotFormControls(idx)['controls']; index as idx"
-                  [formGroupName]="idx">
-                  <input type="time" class="form-control"/>
-                  {{obj[idx]}}
-                </div>
-              </div> -->
-              <!-- <div class="row">
-                <div class="col-sm-6">
-                  <input type="time" class="form-control"
-                    [id]="data['Day'] + '_' + i+1"
-                    [name]="data['Day'] + '_' + i+1"
-                    placeholder="{{ obj.name }}"
-                    id="{{ obj.name }}"
-                    name="{{ obj.name }}"
-                    autocomplete="off">
-                </div>
-                <div class="col-sm-3">
-                  <button class="btn btn-sm btn-primary" (click)="addSlot(i, $event, ('#table' + field.name))"> + Add Slot </button>
-                </div>
-              </div> -->
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <!-- Package Services -->
+    <div class="row" *ngIf="!field.align && field.type == 'table1'">
+      <table>
+        <tbody>
+          <tr *ngFor="let data of field.rowData; let i = index" [id]="'table1' + field.name">
+            
+            <td *ngIf="data.type == 'multiSlot1'">
+              <div formArrayName="{{ 'slots_' + data['Day'] }}">
+                <div class="row" *ngFor="let slot of form.get('slots_' + data['Day'])['controls']; let i = index"
+                  [formGroupName]="i">
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <div>
+                        <label>Service Name</label>
+                        <input type="input" class="form-control" [id]="data['Day'] + i"
+                          [name]="data['Day'] + i" formControlName="servicename" [ngClass]="{
+                          'is-invalid': submitted && slot.get('servicename').errors,
+                          'is-Dirty': slot.get('servicename').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <div>
+                        <label>Price</label>
+                        <input type="input" class="form-control" [id]="data['Day'] + i"
+                          [name]="data['Day'] + i" formControlName="price" [ngClass]="{
+                          'is-invalid': submitted && slot.get('price').errors,
+                          'is-Dirty': slot.get('price').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <div>
+                        <label>Session</label>
+                        <input type="input" class="form-control" [id]="data['Day'] + i"
+                          [name]="data['Day'] + i" formControlName="session" [ngClass]="{
+                          'is-invalid': submitted && slot.get('session').errors,
+                          'is-Dirty': slot.get('session').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <div>
+                        <label>Total Cost</label>
+                        <input type="input" class="form-control" [id]="data['Day']  + i"
+                          [name]="data['Day'] + i" formControlName="totalcost" [ngClass]="{
+                          'is-invalid': submitted && slot.get('totalcost').errors,
+                          'is-Dirty': slot.get('totalcost').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <div>
+                        <label>Valid [month]</label>
+                        <input type="input" class="form-control" [id]="data['Day'] + i"
+                          [name]="data['Day'] + i" formControlName="validmonth" [ngClass]="{
+                          'is-invalid': submitted && slot.get('validmonth').errors,
+                          'is-Dirty': slot.get('validmonth').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-1">
+                      <a class="btn btn-primary float-right btn-xs mr-2"
+                        *ngIf="i == (form.get('slots_' + data['Day'])['controls'].length - 1)"
+                        (click)="addSlotFormGroup1(('slots_' + data['Day']), data['Day'] , i)">
+                        <i class="bi bi-plus"></i>
+                      </a>
+                      <a class="btn btn-danger float-right btn-xs mr-2"
+                        *ngIf="(form.get('slots_' + data['Day'])['controls'].length) > 1"
+                        (click)="removeOrClearSlot1(('slots_' + data['Day']), i)">
+                        <i class="bi bi-dash"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Package Payment -->
+    <div class="row" *ngIf="!field.align && field.type == 'table2'">
+      <table>
+        <thead >
+          <tr class="text-dark;">
+            <th class="col-sm-3">Payment Methods</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of field.rowData; let i = index" [id]="'table2' + field.name">
+            
+            <td *ngIf="data.type == 'multiSlot2'">
+              <div formArrayName="{{ 'slots_' + data['Day'] }}">
+                <div class="row" *ngFor="let slot of form.get('slots_' + data['Day'])['controls']; let i = index"
+                  [formGroupName]="i">
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <div>
+                        <label>Payment Mode</label>
+                        <select type="dropdown" class="form-control" [id]="data['Day'] + i"
+                          [name]="data['Day'] + i" formControlName="paymentmode" [ngClass]="{
+                          'is-invalid': submitted && slot.get('paymentmode').errors,
+                          'is-Dirty': slot.get('paymentmode').dirty
+                        }">
+                        <option value="Cash">Cash</option>
+                        <option value="Upi">Upi</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="Card">Card</option>
+                        <option value="Online">Online</option>
+                        <option value="Prepaid">Prepaid</option>
+                      </select>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div>
+                        <label>Amount</label>
+                        <input type="input" class="form-control" [id]="data['Day'] + i"
+                          [name]="data['Day'] + i" formControlName="amount" [ngClass]="{
+                          'is-invalid': submitted && slot.get('amount').errors,
+                          'is-Dirty': slot.get('amount').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div>
+                        <label>Transaction ID</label>
+                        <input type="input" class="form-control" [id]="data['Day'] + i"
+                          [name]="data['Day'] + i" formControlName="transactionid" [ngClass]="{
+                          'is-invalid': submitted && slot.get('transactionid').errors,
+                          'is-Dirty': slot.get('transactionid').dirty
+                        }">
+                      </div>
+                    </div>
+                    <div class="col-sm-1">
+                      <a class="btn btn-primary float-right btn-xs mr-2"
+                        *ngIf="i == (form.get('slots_' + data['Day'])['controls'].length - 1)"
+                        (click)="addSlotFormGroup2(('slots_' + data['Day']), data['Day'] , i)">
+                        <i class="bi bi-plus"></i>
+                      </a>
+                      <a class="btn btn-danger float-right btn-xs mr-2"
+                        *ngIf="(form.get('slots_' + data['Day'])['controls'].length) > 1"
+                        (click)="removeOrClearSlot2(('slots_' + data['Day']), i)">
+                        <i class="bi bi-dash"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+
   </div>
   <div class="col-auto">
     <button type="submit" class="btn btn-primary">{{submitButtonTitle}}</button> &nbsp;
     <button type="reset" class="btn btn-danger">Reset</button>
+
   </div>
 </form>

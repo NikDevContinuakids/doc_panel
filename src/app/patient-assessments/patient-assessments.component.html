@@ -1,0 +1,17 @@
+<div class="row mt-12">
+    <div class="col-1"></div>
+    <div class="col-10">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Patient Assessments</h5>
+                <form >
+                    <dynamic-history-cards
+                    *ngFor="let form of forms"
+                    [fields]="form">
+                  </dynamic-history-cards>
+            </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-1"></div>
+</div>

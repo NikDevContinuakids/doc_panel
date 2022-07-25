@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { HttpClientModule } from "@angular/common/http";
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule, NO_ERRORS_SCHEMA } from "@angular/core";
 import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
 import { RouterModule } from "@angular/router";
+import { DynamicFormBuilderModule } from "./dynamic-form-builder.module";
 
 @NgModule({
   declarations: [],
@@ -10,17 +12,21 @@ import { RouterModule } from "@angular/router";
     CommonModule,
     FormsModule,
     HttpClientModule,
-    RouterModule
+    RouterModule,
+    DynamicFormBuilderModule,
+    // BrowserModule,
   ],
   schemas: [
     CUSTOM_ELEMENTS_SCHEMA,
     NO_ERRORS_SCHEMA
   ],
   exports: [
+    DynamicFormBuilderModule,
     CommonModule,
     FormsModule,
     HttpClientModule,
-    RouterModule
+    RouterModule,
+    // BrowserModule
   ]
 })
 

@@ -14,6 +14,5 @@ export class SidebarComponent implements OnInit {
   constructor(private menuService: MenuService) { }
 
   ngOnInit() {
-    console.log(this.menus);
   }
 }

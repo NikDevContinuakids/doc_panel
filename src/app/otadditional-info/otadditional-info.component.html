@@ -1,0 +1,19 @@
+<div class="row mt-12">
+    <div class="col-1"></div>
+    <div class="col-10">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{title}}</h5>
+                <form >
+                    <dynamic-form-builder
+                    *ngFor="let form of forms"
+                    [fields]="form"
+                    (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle">
+                  </dynamic-form-builder>
+            </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-1"></div>
+</div>
+

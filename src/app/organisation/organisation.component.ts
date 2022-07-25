@@ -17,6 +17,7 @@ export class OrganisationComponent implements OnInit {
   orgId: number;
   columnData = [];
   rowData = [];
+  public searchflds: any[] = [];
 
   public forms: any[] = [];
 
@@ -43,20 +44,14 @@ export class OrganisationComponent implements OnInit {
     });
   }
 
- 
-
   ngOnInit(){
-    this.getOrganisation();
+    this.getSearchOrgForm();
     this.getOrgDetails();
   }
 
-  get clinicControls(){
-    return this.clinicForm.controls;
-  }
-
-  getOrganisation(){
-    this.orgService.getOrganisation().subscribe(data => {
-      this.orgData = data['result'];
+  getSearchOrgForm() {
+    this.orgService.getSearchOrgForm().subscribe(data => {
+      this.searchflds.push(data['result']);
     });
   }
 
@@ -68,11 +63,30 @@ export class OrganisationComponent implements OnInit {
     });
   }
 
-  selectedOrg(e){
-    let orgName = e.target.value;
-    let orgId = this.orgData.filter(x => x.MO_Name == orgName)[0]['MOID'];
-    this.orgId = orgId;
+  deleteOrganiationDetails(orgId: any){
+    try {
+      if(confirm("Are you sure to delete this?")) {
+        this.orgService.deleteOrganisation(orgId).subscribe(data => {
+          alert(data['msg']);
+          this.getOrgDetails();
+        });
+      }
+    } catch(e){}
   }
 
-  SubmitData(data){}
+  editOrg(clinicId: any){
+    try {
+        this.orgService.editOrg(clinicId).subscribe(data => {
+          alert(data);
+        });
+    } catch(e){}
+  }
+
+  searchData(data) {
+    this.orgService.searchOrgDtl(data).subscribe(response => {
+      this.columnData = Object.keys(response['result'][0]);
+      this.columnData.splice(0, 1);
+      this.rowData = response['result'];
+    });
+  }
 }

@@ -44,4 +44,24 @@ export class OrganisationService {
   public getAddOrgForm():any {
     return this.apiService.get(OrganisationConstants.API.getAddOrgForm);
   }
+
+  public getSearchOrgForm():any {
+    return this.apiService.get(OrganisationConstants.API.getSearchOrgForm);
+  }
+
+  public editOrganisation(request: any):any {
+    return this.apiService.get(OrganisationConstants.API.deleteOrganisation + '/' + request);
+  }
+
+  public deleteOrganisation(request: any):any {
+    return this.apiService.post(OrganisationConstants.API.deleteOrganisation , request);
+  }
+
+  public editOrg(request: any):any {
+    return this.apiService.post(OrganisationConstants.API.getEditOrgForm , request);
+  }
+
+  public searchOrgDtl(request: any):any {
+    return this.apiService.post(OrganisationConstants.API.searchOrgDtl , request);
+  }
 }

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DoctorService } from '../common/services/doctor.service';
 
 @Component({
   selector: 'app-doctor-details',
@@ -21,33 +22,44 @@ export class DoctorDetailsComponent implements OnInit {
 
   columnData = [];
   rowData = [];
+  public searchflds: any[] = [];
 
-  constructor() { }
+  constructor(private doctorService: DoctorService) { }
 
   ngOnInit(): void {
+    this.getDoctorDtls();
+    this.getSearchDoctorForm();
   }
 
-  selectedOrg(e){
-    let orgName = e.target.value;
-    let orgId = this.orgData.filter(x => x.MO_Name == orgName)[0]['MOID'];
-    this.orgId = orgId;
+  getDoctorDtls() {
+    this.doctorService.getDoctorDtls().subscribe(data => {
+      this.columnData = Object.keys(data['result'][0]);
+      this.rowData = data['result'];
+    });
   }
 
-  selectedCountry(e){
-    let countryName = e.target.value;
-    let countryId = this.countryData.filter(x => x.TD_Name == countryName)[0]['TDID'];
-    this.countryId = countryId;
+  getSearchDoctorForm(){
+    this.doctorService.getSearchDoctorForm().subscribe(data => {
+      this.searchflds.push(data['result']);
+    });
   }
 
-  selectedState(e){
-    let stateName = e.target.value;
-    let stateId = this.stateData.filter(x => x.TD_Name == stateName)[0]['TDID'];
-    this.stateId = stateId;
+  searchData(data) {
+    this.doctorService.searchDoctorDtl(data).subscribe(response => {
+      this.columnData = Object.keys(response['result'][0]);
+      this.columnData.splice(0, 1);
+      this.rowData = response['result'];
+    });
   }
 
-  selectedCity(e){
-    let cityName = e.target.value;
-    let cityId = this.cityData.filter(x => x.TD_Name == cityName)[0]['TDID'];
-    this.cityId = cityId;
+  deleteDoctorDetails(doctorId){
+    try {
+      if(confirm("Are you sure to delete this?")) {
+        this.doctorService.deleteDoctorDetails(doctorId).subscribe(data => {
+          alert(data['msg']);
+          this.getDoctorDtls();
+        });
+      }
+    } catch(e){}
   }
 }

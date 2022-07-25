@@ -54,7 +54,7 @@ export class AddConsentFormsComponent implements OnInit {
       alert(response.msg);
     });
   }
-
 }   
 
   
+ 

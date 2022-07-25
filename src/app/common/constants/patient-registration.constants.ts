@@ -21,6 +21,8 @@ export class patientRegistrationConstants {
       public static getUploadedConsentForm: string = 'getUploadedConsentForm';  
       public static DeleteConsentForm: string = 'DeleteConsentForm'; 
       public static AddPackageForm: string = 'AddPackageForm';     
+      public static DownloadUploadConsentFile: string = 'DownloadUploadConsentFile'; 
+      public static AddPatientFormAfterCheck: string = 'AddPatientFormAfterCheck';    
     }  
   } 
            

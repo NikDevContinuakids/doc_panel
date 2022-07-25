@@ -8,7 +8,7 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./patient-registration.component.scss']
 })
 
-export class PatientRegistrationComponent implements OnInit {
+export class PatientRegistrationComponent implements OnInit {  
   public forms: any[] = [];
   title: string;
   submitButtonTitle: string;
@@ -40,8 +40,6 @@ export class PatientRegistrationComponent implements OnInit {
     });
   }
 
-
-
   getFormFields() {
     this.patientService.AddPatientForm().subscribe(data => {
       this.forms.push(data['result']);
@@ -49,8 +47,29 @@ export class PatientRegistrationComponent implements OnInit {
     });
   }
 
-  SubmitData(data) {   
-    
+  OnChkChange(event: any) {
+    //alert(JSON.stringify(event));    
+    debugger;
+    if (this.ID == null || this.ID == undefined || this.ID == "") {
+    if(event==1)
+    {
+      this.forms = []; 
+      this.patientService.AddPatientFormAfterCheck().subscribe(data => {
+        this.forms.push(data['result']);
+        alert(JSON.stringify(data['result'])); 
+      });  
+    }  
+    else{  
+      this.forms = [];
+      this.patientService.AddPatientForm().subscribe(data => {
+        this.forms.push(data['result']);
+        //alert(JSON.stringify(data['result']));   
+      });
+    }
+  }
+ }
+     
+  SubmitData(data:any) {    
     if (this.ID != null && this.ID != undefined && this.ID != "") {  
       data["ID"] =this.ID;
       this.patientService.AddPatient(data).subscribe(response => {  
@@ -63,10 +82,4 @@ export class PatientRegistrationComponent implements OnInit {
       });  
     }  
   } 
-
-
-}   
-  
-   
-   
-   
+}      

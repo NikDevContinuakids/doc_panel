@@ -18,17 +18,17 @@ import { BehaviorSubject } from "rxjs";
   <div class="row">
       <div *ngFor="let field of fields" class="mb-3 col-md-2">
         <field-builder [field]="field" [form]="form"></field-builder>
-      </div>  
-</div> 
-<hr/> 
-<div class="col-12 text-end"> 
-  <button type="submit" class="btn btn-primary me-2">Search</button> 
-  <button type="Reset" class="btn btn-danger">Reset</button> 
-</div> 
-</div> 
-</div> 
-</div> 
-</form> 
+      </div>
+</div>
+<hr/>
+<div class="col-12 text-end">
+  <button type="submit" class="btn btn-primary me-2">Search</button>
+  <button type="Reset" class="btn btn-danger">Reset</button>
+</div>
+</div>
+</div>
+</div>
+</form>
   `,
 })
 
@@ -41,6 +41,7 @@ export class DynamicSearchBuilderComponent {
   constructor() { }
 
   ngOnInit() {
+    debugger;
     const fieldsCtrls = {};
     for (const f of this.fields) {
       if (f.type !== "checkbox") {
@@ -51,7 +52,7 @@ export class DynamicSearchBuilderComponent {
       } else {
         const opts = {};
         for (const opt of f.options) {
-          opts[opt.key] = new FormControl(opt.value);  
+          opts[opt.key] = new FormControl(opt.value);
         }
         fieldsCtrls[f.name] = new FormGroup(opts);
       }

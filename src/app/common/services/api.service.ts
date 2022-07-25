@@ -11,18 +11,19 @@ import { catchError, finalize } from "rxjs/operators";
 export class ApiService {
   private options;
   static API_URL: any;
+  static PopupTimeout: number;
 
   constructor(
     private httpClient: HttpClient,
     // private dbService: NgxIndexedDBService,
     private router: Router,
   ){}
- 
+
   public get(url: string): any {
     this.options = { headers: this.configHeaders() };
     return this.httpClient.get(ApiService.API_URL + url, this.options).pipe(catchError(this.handleError));
   }
- 
+
   public post(url: string, request: any): any {
     this.options = { Headers: this.configHeaders() };
     return this.httpClient.post( ApiService.API_URL + url, request, this.options).pipe(catchError(this.handleError));

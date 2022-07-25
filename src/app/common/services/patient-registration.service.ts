@@ -15,6 +15,9 @@ import { ApiService } from "./api.service";
     public AddPatientForm(): any {
         return this.apiService.get(patientRegistrationConstants.API.AddPatientForm); 
       }
+      public AddPatientFormAfterCheck(): any {
+        return this.apiService.get(patientRegistrationConstants.API.AddPatientFormAfterCheck); 
+      }
       public getPatient():any {
         return this.apiService.get(patientRegistrationConstants.API.getPatient);
       }
@@ -72,6 +75,8 @@ import { ApiService } from "./api.service";
   public AddPackageForm(): any {
     return this.apiService.get(patientRegistrationConstants.API.AddPackageForm); 
   }
-  
+  public DownloadUploadConsentFile(data: any): any {
+    return this.apiService.post(patientRegistrationConstants.API.DownloadUploadConsentFile,data); 
+  }
 }
 

@@ -33,11 +33,14 @@ import { ApiService } from "./api.service";
       public getPatientAppointmentEditForm(data: any): any {
         return this.apiService.post(patientAppointmentConstants.API.getPatientAppointmentEditForm, data);  
       }
-      public getUploadedFile(): any {
-        return this.apiService.get(patientAppointmentConstants.API.getUploadedFile);
+      public getUploadedFile(data: any): any {
+        return this.apiService.post(patientAppointmentConstants.API.getUploadedFile,data);
       }
       public DeleteUploadedFile(data: any): any {
         return this.apiService.post(patientAppointmentConstants.API.DeleteUploadedFile, data);
+      }
+      public DownloadUploadFile(data: any): any {
+        return this.apiService.post(patientAppointmentConstants.API.DownloadUploadFile, data);
       }
       
 }   

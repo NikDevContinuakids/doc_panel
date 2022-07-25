@@ -10,6 +10,7 @@ export class patientAppointmentConstants {
       public static getAppointment: string = "getAppointment"; 
       public static getUploadedFile: string = "getUploadedFile"; 
       public static DeleteUploadedFile: string = "DeleteUploadedFile"; 
+      public static DownloadUploadFile: string = "DownloadUploadFile"; 
     }    
   }    
 

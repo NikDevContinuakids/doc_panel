@@ -21,9 +21,9 @@
           <td *ngFor="let column of columnData">{{ data[column] }}</td>   
           <td>    
             <!-- <button id="btndownload" (click)="DownloadFile(data.ID)" class="btn btn-primary" data-toggle="tooltip" title="Download"> <i class="bi bi-download"></i></button> -->
-            <!-- <a id="btndownload" class="text-primary" data-toggle="tooltip" title="Download"
+            <a id="btndownload" class="text-primary" data-toggle="tooltip" title="Download"
             (click)="DownloadFile(data.ID)"><i class="bi bi-download"></i></a>   
-          &nbsp;       -->
+          &nbsp;      
           <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" 
           (click)="DeleteRow(data.ID)" style="cursor:pointer;"> <i class="bi bi-trash"></i></a>
         </td> 

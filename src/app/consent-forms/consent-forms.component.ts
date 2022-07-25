@@ -43,4 +43,18 @@ export class ConsentFormsComponent implements OnInit {
     }
   }
 
+  public DownloadFile(ID):void {
+    this.patientService.DownloadUploadConsentFile(ID).subscribe(response => {
+    this.downloadbase64(response.fbstring,response.fname,response.fext);
+    });
+  }
+
+  downloadbase64(base64String, fileName,fext) {
+    const source = `data:application/${fext};base64,${base64String}`;
+    const link = document.createElement("a");
+    link.href = source;
+    link.download = `${fileName}.${fext}`
+    link.click();
+  }
+
 }

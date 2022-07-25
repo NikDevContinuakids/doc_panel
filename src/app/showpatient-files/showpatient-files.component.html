@@ -18,12 +18,10 @@
       <tbody>
         <tr *ngFor="let data of rowData">
           <td *ngFor="let column of columnData">{{ data[column] }}</td>
-          
-
         <td>
-          <!-- <a id="btndownload" class="text-primary" data-toggle="tooltip" title="Download"
+          <a id="btndownload" class="text-primary" data-toggle="tooltip" title="Download"
           (click)="DownloadFile(data.ID)"><i class="bi bi-download"></i></a>
-          &nbsp;       -->
+          &nbsp;      
           <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete"
           (click)="DeleteRow(data.ID)"> <i class="bi bi-trash"></i></a>
           &nbsp; 

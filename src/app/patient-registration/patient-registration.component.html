@@ -4,18 +4,22 @@
         <div class="card h-100">
             <div class="card-body">
                 <h5 class="card-title">{{title}}</h5>
-                <form #userlogin="ngForm"> 
+                <form  >
                     <dynamic-form-builder
                     *ngFor="let form of forms"
                     [fields]="form"
                     (onSubmit)="SubmitData($event)"
-                    [submitButtonTitle]= "submitButtonTitle">
-                  </dynamic-form-builder>    
+                    [(ngModel)]="isChecked"
+                    (change)="OnChkChange($event.target.checked ? '1' : '0')"
+                    [submitButtonTitle]= "submitButtonTitle"
+                    >
+                  </dynamic-form-builder>
             </form>
-            </div>   
+            </div>
         </div>
-    </div>  
+    </div>
     <div class="col-1"></div>
 </div>
 
-   
+<!-- (change)="OnChkChange($event.target.checked ? '1' : '0')" -->
+
