@@ -1,0 +1,284 @@
+<!-- Start Modal -->
+<div
+  class="modal fade"
+  id="dynamicCompModal"
+  tabindex="-1"
+  aria-labelledby="dynamicCompModalLabel"
+  aria-hidden="true"
+  #dynamicCompModal
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ headerName }}
+        </h5>
+        <button
+          id="closebuttonl"
+          type="button"
+          #closebuttonl
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Modal -->
+
+<div class="row g-4 p-0">
+  <div class="col-md-3 fullheight px-0">
+    <div
+      class="nav flex-column nav-pills"
+      id="v-pills-tab"
+      role="tablist"
+      aria-orientation="vertical"
+    >
+      <button
+        *ngFor="let item of doctorMenuItem"
+        class="nav-link"
+        [attr.id]="item['MenuID']"
+        data-bs-toggle="pill"
+        [attr.data-bs-target]="'#' + item['target']"
+        [attr.type]="item['type']"
+        role="tab"
+        [attr.aria-controls]="item['target']"
+        aria-selected="false"
+      >
+        {{ item["label"] }}
+        <br *ngIf="item['Details']" />
+        <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']"
+          >{{item['Details']['Patient']}}</span
+        >
+        <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']"
+          >{{item['Details']['Gender']}}</span
+        >
+        <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']">{{item['Details']['Date']}}</span
+        >
+        <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']">
+          <strong>Reason for consult:</strong> {{item['Details']['Procedure']}}
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="col-md-9">
+    <div class="tab-content" id="v-pills-tabContent">
+      <div
+        class="tab-pane fade"
+        id="v-pills-medical-history"
+        role="tabpanel"
+        aria-labelledby="v-pills-medical-history-tab"
+        tabindex="0"
+      >
+        <div class="tab-content-new">
+          <h4>Medical History</h4>
+          <ul class="nav nav-tabs">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                id="profile-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#profile-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="profile-tab-pane"
+                aria-selected="true"
+                >Profile</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="past-consults-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#past-consults-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="profile-tab-pane"
+                aria-selected="false"
+                >Past Consults</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="medical-history-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#medical-history-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="profile-tab-pane"
+                aria-selected="false"
+                >Medical History</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="profile-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#examination-history-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="examination-history-tab-pane"
+                aria-selected="false"
+                >Examination History</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="session-progress-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#session-progress-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="session-progress-tab-pane"
+                aria-selected="false"
+                >Session Progress</a
+              >
+            </li>
+          </ul>
+
+          <div class="tab-content border" id="myTabContent">
+            <div
+              class="tab-pane fade show active"
+              id="profile-tab-pane"
+              role="tabpanel"
+              aria-labelledby="profile-tab"
+              tabindex="0"
+            >
+              <app-medical-patient-profile></app-medical-patient-profile>
+            </div>
+            <div
+              class="tab-pane fade"
+              id="past-consults-tab-pane"
+              role="tabpanel"
+              aria-labelledby="past-consults-tab"
+              tabindex="0"
+            >
+              <app-medical-past-consults></app-medical-past-consults>
+            </div>
+            <div
+              class="tab-pane fade"
+              id="medical-history-tab-pane"
+              role="tabpanel"
+              aria-labelledby="medical-history-tab"
+              tabindex="0"
+            >
+             <app-doctor-madical-history></app-doctor-madical-history>
+            </div>
+            <div
+              class="tab-pane fade"
+              id="examination-history-tab-pane"
+              role="tabpanel"
+              aria-labelledby="examination-history-tab"
+              tabindex="0">
+              <app-doctor-examination-history></app-doctor-examination-history>
+            </div>
+            <div
+              class="tab-pane fade"
+              id="session-progress-tab-pane"
+              role="tabpanel"
+              aria-labelledby="session-progress-tab"
+              tabindex="0"
+            >
+             <app-doctor-session-progress></app-doctor-session-progress>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="tab-pane fade"
+        id="v-pills-history"
+        role="tabpanel"
+        aria-labelledby="v-pills-history-tab"
+        tabindex="0"
+      >
+        <app-history (addModelHeader)="addModelHeader($event)"></app-history>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-examination"
+        role="tabpanel"
+        aria-labelledby="v-pills-examination-tab"
+        tabindex="0"
+      >
+        <app-patient-examination
+          (addModelHeader)="addModelHeader($event)"
+        ></app-patient-examination>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-assessments"
+        role="tabpanel"
+        aria-labelledby="v-pills-assessments-tab"
+        tabindex="0"
+      >
+        <app-patient-assessments
+          (addModelHeader)="addModelHeader($event)"
+        ></app-patient-assessments>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-session"
+        role="tabpanel"
+        aria-labelledby="v-pills-session-tab"
+        tabindex="0"
+      >
+        <app-add-session-note></app-add-session-note>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-files"
+        role="tabpanel"
+        aria-labelledby="v-pills-files-tab"
+        tabindex="0"
+      >
+        <app-showpatient-files></app-showpatient-files>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-diagnosis"
+        role="tabpanel"
+        aria-labelledby="v-pills-diagnosis-tab"
+        tabindex="0"
+      >
+        <app-add-provisional-diagnosis></app-add-provisional-diagnosis>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-investigations"
+        role="tabpanel"
+        aria-labelledby="v-pills-investigations-tab"
+        tabindex="0"
+      >
+        <app-patient-investigation></app-patient-investigation>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-review"
+        role="tabpanel"
+        aria-labelledby="v-pills-review-tab"
+        tabindex="0"
+      >
+        <app-patient-review></app-patient-review>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-services"
+        role="tabpanel"
+        aria-labelledby="v-pills-services-tab"
+        tabindex="0"
+      >
+        <app-doctor-patient-service></app-doctor-patient-service>
+      </div>
+    </div>
+  </div>
+</div>

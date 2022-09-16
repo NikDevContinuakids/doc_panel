@@ -1,0 +1,18 @@
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+        <thead>
+            <tr class="table-info">
+                <th scope="col" *ngFor="let columnName of columnData">
+                    {{columnName.headername}}
+                </th>
+                <th>
+                    view
+                    <button type="button" (click)="openModal('Product')" data-bs-toggle="modal"
+                        data-bs-target="#dynamicCompModal" class="btn btn-outline-primary float-end btn-sm">
+                        <i class="bi bi-plus-lg"></i>Add
+                    </button>
+                </th>
+            </tr>
+        </thead>
+    </table>
+</div>

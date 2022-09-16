@@ -1,0 +1,289 @@
+<!-- <div class="row mt-12">
+  <div class="col-1"></div>
+  <div class="col-10">
+    <div class="row">
+      <table class="table table-bordered textwrap mb-0">
+        <thead>
+          <tr class="table-dark">
+            <th scope="col" *ngFor="let columnName of columnData">
+              {{ columnName }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of rowData; let i = index">
+            <td *ngFor="let columnName of columnData; let ind = index">
+              <input
+                type="checkbox"
+                *ngIf="(data[columnName] | typeof) === 'boolean'"
+                [checked]="data[columnName]"
+              />
+              <span *ngIf="(data[columnName] | typeof) !== 'boolean'">{{
+                data[columnName]
+              }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-1"></div>
+</div> -->
+
+<form [formGroup]="form" class="form-horizontal" *ngIf="fields.length > 0">
+  <div>
+    <div *ngFor="let field of fields" class="mb-3">
+      <div class="row" *ngIf="field.align && field.type == 'row'">
+        <div
+          [ngClass]="child.className"
+          *ngFor="let child of field.childControl"
+        >
+          <label
+            class="form-label"
+            [attr.for]="child.label"
+            *ngIf="!child.style"
+          >
+            <b> {{ child.label }} </b>
+          </label>
+          <label
+            class="form-label"
+            style="
+              display: block;
+              text-align: center;
+              line-height: 150%;
+              padding-top: 30px;
+            "
+            *ngIf="child.style"
+          >
+            <b> {{ child.label }}</b>
+          </label>
+          <!-- toggle button  -->
+          <div
+            class="form-check form-switch float-end"
+            *ngIf="child.showToggle"
+          >
+            <div class="row g-2">
+              <div class="col">
+                <input
+                  class="form-check-input ms-0"
+                  type="checkbox"
+                  role="switch"
+                  [id]="child.showToggle.name"
+                  [name]="child.showToggle.name"
+                  [formControlName]="child.showToggle.formControlName"
+                  autocomplete="off"
+                  [checked]="child.showToggle.value"
+                />
+                &nbsp;
+                <label class="form-check-label" [for]="child.showToggle.name"
+                  ><small> {{ child.showToggle.label }} </small></label
+                >
+              </div>
+            </div>
+          </div>
+          <div [ngSwitch]="child.type">
+            <!-- Time -->
+            <input
+              type="time"
+              class="form-control"
+              *ngSwitchCase="'time'"
+              [id]="child.name"
+              [name]="child.name"
+              [formControlName]="child.formControlName"
+              autocomplete="off"
+              [ngClass]="{
+                'is-invalid': submitted && formControls[child.name].errors,
+                'is-Dirty': form.get(child.name).dirty
+              }"
+            />
+            <!-- min="09:00" max="18:00" value="13:30"-->
+
+            <!-- Input -->
+            <input
+              [attr.type]="field.type"
+              class="form-control"
+              [id]="child.name"
+              [name]="child.name"
+              [formControlName]="child.formControlName"
+              autocomplete="off"
+              *ngSwitchCase="'text'"
+              [ngClass]="{
+                'is-invalid': submitted && formControls[child.name].errors,
+                'is-Dirty': form.get(child.name).dirty
+              }"
+            />
+
+            <!-- datetime-local -->
+            <input
+              type="date"
+              class="form-control"
+              [id]="child.name"
+              [name]="child.name"
+              [formControlName]="child.formControlName"
+              autocomplete="off"
+              *ngSwitchCase="'datetime-local'"
+              [ngClass]="{
+                'is-invalid': submitted && formControls[child.name].errors,
+                'is-Dirty': form.get(child.name).dirty
+              }"
+            />
+
+            <!-- TextBox -->
+            <textarea
+              class="form-control"
+              [attr.rows]="child.rows"
+              [id]="child.name"
+              [name]="child.name"
+              [formControlName]="child.formControlName"
+              autocomplete="off"
+              *ngSwitchCase="'textarea'"
+              [ngClass]="{
+                'is-invalid': submitted && formControls[child.name].errors,
+                'is-Dirty': form.get(child.name).dirty
+              }"
+            ></textarea>
+
+            <!-- DataList -->
+            <input
+              class="form-control"
+              [attr.list]="child.name + 'options'"
+              [id]="child.name"
+              [name]="child.name"
+              placeholder="Type to search..."
+              [formControlName]="child.formControlName"
+              *ngSwitchCase="'datalist'"
+              [ngClass]="{
+                'is-invalid': submitted && formControls[child.name].errors,
+                'is-Dirty': form.get(child.name).dirty
+              }"
+            />
+            <datalist [id]="child.name + 'options'" *ngSwitchCase="'datalist'">
+              <option *ngFor="let item of child.options" [value]="item.Name">
+                {{ item.Name }}
+              </option>
+            </datalist>
+
+            <!-- CheckBox -->
+            <div *ngSwitchCase="'checkbox'">
+              <div
+                *ngFor="let opt of child.options"
+                class="form-check form-check-inline"
+              >
+                <label class="form-check-label">
+                  <input
+                    [formControlName]="opt.key"
+                    class="form-check-input"
+                    type="checkbox"
+                    [attr.id]="opt.name"
+                    [attr.value]="opt.value"
+                    [ngClass]="{
+                      'is-invalid':
+                        submitted && formControls[child.name].errors,
+                      'is-Dirty': form.get(child.name).dirty
+                    }"
+                  />
+                  {{ opt.label }}
+                </label>
+              </div>
+            </div>
+
+            <!-- RadioButton -->
+            <div *ngSwitchCase="'radiobutton'">
+              <div
+                *ngFor="let opt of child.options"
+                class="form-check form-check-inline"
+              >
+                <label class="form-check-label">
+                  <input
+                    [formControlName]="child.key"
+                    class="form-check-input"
+                    type="radio"
+                    [attr.id]="child.name"
+                    [value]="opt.key"
+                    [attr.for]="child.value"
+                    [ngClass]="{
+                      'is-invalid':
+                        submitted && formControls[child.name].errors,
+                      'is-Dirty': form.get(child.name).dirty
+                    }"
+                  />
+                  {{ opt.label }}
+                </label>
+              </div>
+            </div>
+
+            <!-- Dropdown -->
+            <select
+              class="form-control"
+              [id]="child.name"
+              [formControlName]="child.formControlName"
+              *ngSwitchCase="'dropdown'"
+              [ngClass]="{
+                'is-invalid': submitted && formControls[child.name].errors,
+                'is-Dirty': form.get(child.name).dirty
+              }"
+            >
+              <option *ngFor="let opt of child.options" [value]="opt.key">
+                {{ opt.label }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="row" [formGroup]="rigthsForm">
+  <div
+    class="table table-bordered"
+    *ngFor="let field of tableFields; let i = index"
+    border="0"
+    cellpadding="0"
+    cellspacing="0"
+  >
+    <table class="table table-bordered" [formArrayName]="field['name']">
+      <tr class="table-dark">
+        <th scope="col" *ngFor="let item of field['children']">
+          {{ item.label }}
+        </th>
+      </tr>
+      <tr
+        *ngFor="let group of getFormArray(field['name']).controls; let i = index" [formGroupName]="i"
+      >
+        <td *ngFor="let item of field['children']">
+          <div
+            [ngSwitch]="item['type']"
+            [form]="getFormArray(field['name']).at(i)"
+          >
+            <input
+              type="checkbox"
+              *ngSwitchCase="'checkbox'"
+              [id]="item['name']"
+              [name]="item['name']"
+              [formControlName]="item['name']"
+            />
+            <input
+              [attr.type]="item['type']"
+              *ngSwitchCase="'textbox'"
+              class="form-control"
+              [id]="item['name']"
+              [name]="item['name']"
+              [formControlName]="item['name']"
+            />
+            <span
+              *ngSwitchCase="'label'"
+              [id]="item['name']"
+              [name]="item['name']"
+            >{{ field["value"][i][item["name"]] }}</span>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<br />
+<div class="col-2">
+  <button class="btn btn-primary btn-xs" (click)="onSubmit()">Submit</button>
+</div>

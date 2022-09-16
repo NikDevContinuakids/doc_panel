@@ -9,15 +9,13 @@ import { catchError, mergeMap } from "rxjs/operators";
 
 export class DefaultInterceptor  implements HttpInterceptor {
 
-  constructor(
-    private httpClient: HttpClient
-  ) {}
+  constructor(private httpClient: HttpClient) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>>{
 
     req = req.clone({
       setHeaders: {
-        'Authorization': ''
+        'Authorization': `${localStorage.getItem('AuthToken')}`
       }
     });
 

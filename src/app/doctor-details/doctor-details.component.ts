@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { NgToastService } from 'ng-angular-popup';
+import { ApiService } from '../common/services/api.service';
 import { DoctorService } from '../common/services/doctor.service';
 
 @Component({
@@ -24,7 +26,8 @@ export class DoctorDetailsComponent implements OnInit {
   rowData = [];
   public searchflds: any[] = [];
 
-  constructor(private doctorService: DoctorService) { }
+  constructor(private doctorService: DoctorService,
+    private toast: NgToastService,) { }
 
   ngOnInit(): void {
     this.getDoctorDtls();
@@ -55,8 +58,12 @@ export class DoctorDetailsComponent implements OnInit {
   deleteDoctorDetails(doctorId){
     try {
       if(confirm("Are you sure to delete this?")) {
-        this.doctorService.deleteDoctorDetails(doctorId).subscribe(data => {
-          alert(data['msg']);
+        this.doctorService.deleteDoctorDetails(doctorId).subscribe(response => {
+          if(response.hasOwnProperty('msg')){
+            this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+          } else if(response.hasOwnProperty('err')){
+            this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+          }
           this.getDoctorDtls();
         });
       }

@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { historyService } from '../common/services/history.service';
 import { ActivatedRoute } from '@angular/router';
+import { NgToastService } from 'ng-angular-popup';
+import { ApiService } from '../common/services/api.service';
 
 @Component({
   selector: 'app-st-oroperipheral-exam',
@@ -15,7 +17,8 @@ export class STOroperipheralExamComponent implements OnInit {
   submitButtonTitle: string;
   constructor(
     private histservice: historyService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toast: NgToastService,
   ) { }
 
   ngOnInit(): void {
@@ -45,7 +48,12 @@ export class STOroperipheralExamComponent implements OnInit {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["ID"] =this.ID;
       this.histservice.submitSTOroperipheralExamForm(data).subscribe(response => {
-        alert(response.msg);
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
+        document.getElementById('closebuttonl').click();
       });
     }
     else{
@@ -56,7 +64,12 @@ export class STOroperipheralExamComponent implements OnInit {
         data["PID"] ="1";
       }
       this.histservice.submitSTOroperipheralExamForm(data).subscribe(response => {
-        alert(response.msg);
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
+        document.getElementById('closebuttonl').click();
       });
     }
   }

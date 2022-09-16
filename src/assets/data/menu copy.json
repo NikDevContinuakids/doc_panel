@@ -1,0 +1,123 @@
+{
+  "result": [
+    {
+      "ID": 20,
+      "state": "master",
+      "name": "Menu",
+      "type": "sub",
+      "icon": "bi bi-person-rolodex",
+      "level": 1,
+      "parent": 0,
+      "children": [
+        {
+          "ID": 1,
+          "state": "organisation",
+          "name": "Organisation",
+          "type": "link",
+          "icon": "bi bi-building",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 4,
+          "state": "clinic",
+          "name": "Clinic",
+          "type": "link",
+          "icon": "bi bi-hospital",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 5,
+          "state": "room",
+          "name": "Room",
+          "type": "link",
+          "icon": "bi bi-people",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 21,
+          "state": "patient",
+          "name": "Patient",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 22,
+          "state": "doctor-details",
+          "name": "Doctor",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 24,
+          "state": "patient-appointments",
+          "name": "Patient Appointment",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 26,
+          "state": "history",
+          "name": "History",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 27,
+          "state": "patient-examination",
+          "name": "Examination",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 28,
+          "state": "patient-assessments",
+          "name": "Assessments",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 29,
+          "state": "Patient-sessionnote",
+          "name": "Session Notes",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 29,
+          "state": "doctor-appointment",
+          "name": "Doctor Appointment",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 30,
+          "state": "dashboard",
+          "name": "Dashboard",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        }
+      ]
+    }
+  ]
+}

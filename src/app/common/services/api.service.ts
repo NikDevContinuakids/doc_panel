@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpEvent, HttpHeaders } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
-import { Observable, observable, throwError } from "rxjs";
+import { Observable, observable, Subject, throwError } from "rxjs";
 import { catchError, finalize } from "rxjs/operators";
 
 @Injectable({
@@ -12,6 +12,7 @@ export class ApiService {
   private options;
   static API_URL: any;
   static PopupTimeout: number;
+  static broadcastSubject =  new Subject();
 
   constructor(
     private httpClient: HttpClient,

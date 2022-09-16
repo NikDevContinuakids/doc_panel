@@ -1,0 +1,31 @@
+.tablenew {
+  text-align: left;
+  position: relative;
+  border-collapse: collapse;
+  max-height: 80vh;
+}
+.tablenew th, .tablenew td {
+  padding: 0.25rem;
+}
+.sticky-col {
+  position: -webkit-sticky;
+  position: sticky;
+  background-color: #fff !important;
+  left: 0px;
+  z-index: 1;
+}
+.tablenew th {
+  font-size: 12px;
+  color: #000;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 2 !important;
+}
+.tablenew th:first-child {
+  left: 0px;
+  z-index: 3 !important;
+}
+.tablenew td {
+  font-size: 11px;
+}

@@ -17,8 +17,8 @@ export class PHQ9AssessmentComponent implements OnInit {
   submitButtonTitle: string;
   ID: string;
   PID: string;
-  
-  
+
+
   constructor(
     private patientAssessmentservice: PatientAssessmentsService,
     private route: ActivatedRoute,
@@ -41,8 +41,8 @@ export class PHQ9AssessmentComponent implements OnInit {
     })
   }
   EditData(ID){
-      //   this.histservice.getRoomEditForm(ID).subscribe(response => { 
-    //   this.forms.push(response['result']);  
+      //   this.histservice.getRoomEditForm(ID).subscribe(response => {
+    //   this.forms.push(response['result']);
     // });
   }
 
@@ -55,7 +55,6 @@ export class PHQ9AssessmentComponent implements OnInit {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["PID"] = this.ID;
       this.patientAssessmentservice.submitPHQAssessmentForm(data).subscribe(response => {
-        // alert(response.msg);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{
@@ -71,7 +70,6 @@ export class PHQ9AssessmentComponent implements OnInit {
         data["PID"] = "1";
       }
       this.patientAssessmentservice.submitPHQAssessmentForm(data).subscribe(response => {
-        // alert(response.msg);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{

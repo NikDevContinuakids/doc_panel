@@ -2,12 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { PatientregistrationService } from '../common/services/patient-registration.service';
 import { ActivatedRoute } from '@angular/router';
+import { NgToastService } from 'ng-angular-popup';
+import { ApiService } from '../common/services/api.service';
 @Component({
   selector: 'app-consent-forms',
   templateUrl: './consent-forms.component.html',
-  styleUrls: ['./consent-forms.component.scss']  
-})  
-export class ConsentFormsComponent implements OnInit {  
+  styleUrls: ['./consent-forms.component.scss']
+})
+export class ConsentFormsComponent implements OnInit {
   public searchflds: any[] = [];
   public form: FormGroup;
   columnData = [];
@@ -15,7 +17,8 @@ export class ConsentFormsComponent implements OnInit {
   PID: string;
   constructor(
     private patientService: PatientregistrationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toast: NgToastService,
   ) { }
 
   ngOnInit() {
@@ -37,7 +40,11 @@ export class ConsentFormsComponent implements OnInit {
   DeleteRow(ID) {
     if (confirm("Are you sure to delete this?")) {
       this.patientService.DeleteConsentForm(ID).subscribe(response => {
-        alert(response.msg);
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
         this.getConsentDetails(this.PID);
       });
     }

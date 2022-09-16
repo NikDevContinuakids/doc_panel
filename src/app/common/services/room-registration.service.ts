@@ -17,7 +17,7 @@ import { ApiService } from "./api.service";
       }
       public getClinic():any {
         return this.apiService.get(RoomRegistrationConstants.API.getClinic);
-      } 
+      }
     public getFloor(): any {
         return this.apiService.get(RoomRegistrationConstants.API.getFloor);
       }

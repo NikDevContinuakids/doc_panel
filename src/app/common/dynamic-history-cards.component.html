@@ -1,0 +1,15 @@
+  <div class="row g-4 card-01-design mb-5 mt-2">
+    <div class="col-sm-6 col-md-4" *ngFor="let field of fields">
+      <a (click)="addModelHeader(field.label)" data-bs-toggle="modal" data-bs-target="#dynamicCompModal">
+        <div class="card h-100">
+          <div class="card-body">
+            <small>{{ field.label }}</small><br />
+            <div>
+              <h5 class="card-title"><i [class]="field.className"></i></h5>
+            </div>
+            <small class="text-muted">Add details</small>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>

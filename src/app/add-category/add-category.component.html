@@ -1,0 +1,9 @@
+<dynamic-form-builder *ngFor="let form of forms" [fields]="form" (change)="onFileChange($event)"
+(onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle" ></dynamic-form-builder>
+
+<!-- <form #userlogin="ngForm">
+    <dynamic-form-builder *ngFor="let form of forms" #dynamic  [fields]="form" >
+    </dynamic-form-builder>
+
+</form> -->
+

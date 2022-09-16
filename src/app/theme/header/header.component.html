@@ -1,4 +1,4 @@
-<header class="d-flex flex-wrap justify-content-center">
+<header class="d-flex flex-wrap justify-content-center headerbackground shadow-sm sticky-top py-0">
   <span
     class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none logo"
   >
@@ -101,77 +101,144 @@
               href="#"
               class="list-group-item list-group-item-action d-flex gap-3 py-3 border-0"
               aria-current="true"
+              *ngFor="let items of notifications"
             >
-              <img
-                src="https://github.com/twbs.png"
-                alt="twbs"
-                width="32"
-                height="32"
-                class="rounded-circle flex-shrink-0"
-              />
+              <span alt="twbs" width="32" height="32" class="rounded-circle flex-shrink-0">
+                <i class="bi bi-broadcast"></i>
+              </span>
               <div class="d-flex gap-2 w-100 justify-content-between">
                 <div>
-                  <h6 class="mb-0">List group item heading</h6>
+                  <h6 class="mb-0">{{items.Title}}</h6>
                   <p class="mb-0 opacity-75">
-                    Some placeholder content in a paragraph.
+                    {{items.Message}}
                   </p>
                 </div>
-                <small class="opacity-50 text-nowrap">now</small>
-              </div>
-            </a>
-            <a
-              href="#"
-              class="list-group-item list-group-item-action d-flex gap-3 py-3 border-0"
-              aria-current="true"
-            >
-              <img
-                src="https://github.com/twbs.png"
-                alt="twbs"
-                width="32"
-                height="32"
-                class="rounded-circle flex-shrink-0"
-              />
-              <div class="d-flex gap-2 w-100 justify-content-between">
-                <div>
-                  <h6 class="mb-0">Another title here</h6>
-                  <p class="mb-0 opacity-75">
-                    Some placeholder content in a paragraph that goes a little
-                    longer so it wraps to a new line.
-                  </p>
-                </div>
-                <small class="opacity-50 text-nowrap">3d</small>
-              </div>
-            </a>
-            <a
-              href="#"
-              class="list-group-item list-group-item-action d-flex gap-3 py-3 border-0"
-              aria-current="true"
-            >
-              <img
-                src="https://github.com/twbs.png"
-                alt="twbs"
-                width="32"
-                height="32"
-                class="rounded-circle flex-shrink-0"
-              />
-              <div class="d-flex gap-2 w-100 justify-content-between">
-                <div>
-                  <h6 class="mb-0">Third heading</h6>
-                  <p class="mb-0 opacity-75">
-                    Some placeholder content in a paragraph.
-                  </p>
-                </div>
-                <small class="opacity-50 text-nowrap">1w</small>
+                <small class="opacity-50 text-nowrap">{{items.Time}}</small>
               </div>
             </a>
           </div>
-          <hr class="dropdown-divider" />
-          <div class="text-start px-3 py-2">
+          <!-- <hr class="dropdown-divider" /> -->
+          <!-- <div class="text-start px-3 py-2">
             <button type="button" class="btn btn-warning me-2">Report</button>
             <button type="button" class="btn btn-light">Reset</button>
-          </div>
+          </div> -->
         </div>
       </div>
     </li>
+    <li class="nav-item">
+      <a id="mobilemenuicon" class="nav-link" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+        <i class="bi bi-list"></i>
+      </a>
+    </li>
   </ul>
 </header>
+
+
+<div class="offcanvas offcanvas-end" style=" background-color: #5710b2;" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-body">
+    <div>
+      <div class="weblinks p-4 pe-0 text-white">
+        <button type="button" class="btn-close text-white float-end" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <!-- <ul class="list-unstyled pe-2">
+          <li class="gap-3">
+          <button class="btn btn-toggle rounded collapsed text-white" data-bs-toggle="collapse" data-bs-target="#family-collapse" aria-expanded="false">
+            <i class="bi bi-people"></i> <span>Family</span>
+          </button>
+          <div class="collapse ms-4" id="family-collapse">
+            <ol class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+            <li><a href="#">Overview</a></li>
+            <li><a href="#">Updates</a></li>
+            <li><a href="#">Reports</a></li>
+            </ol>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-heart-pulse"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Care Team</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-calendar4-event"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Appointment</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-card-checklist"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Assessments</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-bandaid"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Vaccination</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-fingerprint"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Milestones</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-align-end"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Height</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-align-top"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Weight</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-headphones"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Head Size</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-life-preserver"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Services</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-journal-text"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Conditions</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-file-code"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Development</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-hospital"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Clinic</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-person-rolodex"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Contact</a></h5>
+          </div>
+          </li>
+          <li class="d-flex gap-3">
+          <i class="bi bi-geo-alt"></i>
+          <div class="name">
+            <h5 class="mb-0"><a href="#">Locations</a></h5>
+          </div>
+          </li>
+        </ul> -->
+        <app-sidebar></app-sidebar>
+      </div>
+    </div>
+  </div>
+</div>

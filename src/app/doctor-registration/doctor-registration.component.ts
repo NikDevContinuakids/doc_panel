@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { NgToastService } from 'ng-angular-popup';
+import { ApiService } from '../common/services/api.service';
 import { DoctorService } from '../common/services/doctor.service';
 
 @Component({
@@ -16,7 +18,8 @@ export class DoctorRegistrationComponent implements OnInit {
   status: boolean = true;
 
   constructor( private doctorService: DoctorService,
-              private route: ActivatedRoute,) {}
+              private route: ActivatedRoute,
+              private toast: NgToastService,) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
@@ -38,320 +41,6 @@ export class DoctorRegistrationComponent implements OnInit {
     this.doctorService.getFormfields().subscribe(data => {
       this.forms.push(data['result']);
     });
-
-    // this.forms.push(
-    //   [
-    //     {
-    //       type: 'row',
-    //       name: '',
-    //       label: '',
-    //       value: '',
-    //       validations: [],
-    //       align: '1h',
-    //       formControlName:'',
-    //       multiline: false,
-    //       childControl: [
-    //         {
-    //           type: 'text',
-    //           name: 'FirstName',
-    //           label: 'First Name',
-    //           value: '',
-    //           validations: [
-    //             {
-    //               name: 'required',
-    //               pattern: '',
-    //               message: 'Name Required',
-    //             },
-    //           ],
-    //           align: null,
-    //           formControlName:'FirstName',
-    //           multiline: false,
-    //           className: 'col-sm-6',
-    //         },
-    //         {
-    //           type: 'text',
-    //           name: 'LastName',
-    //           label: 'Last Name',
-    //           value: '',
-    //           validations: [
-    //             {
-    //               name: 'required',
-    //               pattern: '',
-    //               message: 'Name Required',
-    //             },
-    //           ],
-    //           align: null,
-    //           formControlName:'LastName',
-    //           multiline: false,
-    //           className: 'col-sm-6'
-    //         }
-    //       ]
-    //     },
-    //     // {
-    //     //   type: 'text',
-    //     //   name: 'fullName',
-    //     //   label: 'Full Name',
-    //     //   value: '',
-    //     //   validations: [
-    //     //     {
-    //     //       name: 'required',
-    //     //       pattern: '',
-    //     //       message: 'Name Required',
-    //     //     },
-    //     //   ],
-    //     //   align: null,
-    //     //   formControlName:'fullName',
-    //     //   multiline: false
-    //     // },
-    //     // {
-    //     //   type: 'radiobutton',
-    //     //   name: 'status',
-    //     //   label: 'Status',
-    //     //   value: '',
-    //     //   validations: [
-    //     //     {
-    //     //       name: 'required',
-    //     //       pattern: '',
-    //     //       message: 'Name Required',
-    //     //     },
-    //     //   ],
-    //     //   formControlName:'status',
-    //     //   className: 'col-sm-3',
-    //     //   options: [
-    //     //     {
-    //     //       "key": 1,
-    //     //       "label": "Active"
-    //     //     },
-    //     //     {
-    //     //       "key": 2,
-    //     //       "label": "Inactive"
-    //     //     }
-    //     //   ],
-    //     //   multiline: false
-    //     // },
-    //     {
-    //       type: 'text',
-    //       name: 'consultfeeinr',
-    //       label: 'Online Consult Fee (INR)',
-    //       value: '',
-    //       validations: [
-    //         {
-    //           name: 'required',
-    //           pattern: '',
-    //           message: 'Name Required',
-    //         },
-    //       ],
-    //       align: null,
-    //       formControlName:'consultfeeinr',
-    //       multiline: false
-    //     },
-    //     {
-    //       type: 'text',
-    //       name: 'consultfeeusd',
-    //       label: 'Online Consult Fee (USD)',
-    //       value: '',
-    //       validations: [
-    //         {
-    //           name: 'required',
-    //           pattern: '',
-    //           message: 'Name Required',
-    //         },
-    //       ],
-    //       align: null,
-    //       formControlName:'consultfeeusd',
-    //       multiline: false
-    //     },
-    //     {
-    //       type: 'text',
-    //       name: 'visitfeeinr',
-    //       label: 'Clinic Visit Fee (INR)',
-    //       value: '',
-    //       validations: [
-    //         {
-    //           name: 'required',
-    //           pattern: '',
-    //           message: 'Name Required',
-    //         },
-    //       ],
-    //       align: null,
-    //       formControlName:'visitfeeinr',
-    //       multiline: false
-    //     },
-    //     {
-    //       type: 'text',
-    //       name: 'visitfeeusd',
-    //       label: 'Clinic Visit Fee (USD)',
-    //       value: '',
-    //       validations: [
-    //         {
-    //           name: 'required',
-    //           pattern: '',
-    //           message: 'Name Required',
-    //         },
-    //       ],
-    //       align: null,
-    //       formControlName:'visitfeeusd',
-    //       multiline: false
-    //     }
-    //   ]
-    // );
-
-    // this.forms.push(
-    //   [
-    //     {
-    //       type: 'row',
-    //       name: '',
-    //       label: '',
-    //       value: '',
-    //       validations: [],
-    //       align: '1h',
-    //       formControlName:'',
-    //       multiline: false,
-    //       childControl: [
-    //         {
-    //           type: 'text',
-    //           name: 'FirstName',
-    //           label: 'First Name',
-    //           value: '',
-    //           validations: [
-    //             {
-    //               name: 'required',
-    //               pattern: '',
-    //               message: 'Name Required',
-    //             },
-    //           ],
-    //           align: null,
-    //           formControlName:'FirstName',
-    //           multiline: false,
-    //           className: 'col-sm-6',
-    //         },
-    //         {
-    //           type: 'text',
-    //           name: 'LastName',
-    //           label: 'Last Name',
-    //           value: '',
-    //           validations: [
-    //             {
-    //               name: 'required',
-    //               pattern: '',
-    //               message: 'Name Required',
-    //             },
-    //           ],
-    //           align: null,
-    //           formControlName:'LastName',
-    //           multiline: false,
-    //           className: 'col-sm-6'
-    //         }
-    //       ]
-    //     },
-    //     // {
-    //     //   type: 'text',
-    //     //   name: 'fullName',
-    //     //   label: 'Full Name',
-    //     //   value: '',
-    //     //   validations: [
-    //     //     {
-    //     //       name: 'required',
-    //     //       pattern: '',
-    //     //       message: 'Name Required',
-    //     //     },
-    //     //   ],
-    //     //   align: null,
-    //     //   formControlName:'fullName',
-    //     //   multiline: false
-    //     // },
-    //     // {
-    //     //   type: 'radiobutton',
-    //     //   name: 'status',
-    //     //   label: 'Status',
-    //     //   value: '',
-    //     //   validations: [
-    //     //     {
-    //     //       name: 'required',
-    //     //       pattern: '',
-    //     //       message: 'Name Required',
-    //     //     },
-    //     //   ],
-    //     //   formControlName:'status',
-    //     //   className: 'col-sm-3',
-    //     //   options: [
-    //     //     {
-    //     //       "key": 1,
-    //     //       "label": "Active"
-    //     //     },
-    //     //     {
-    //     //       "key": 2,
-    //     //       "label": "Inactive"
-    //     //     }
-    //     //   ],
-    //     //   multiline: false
-    //     // },
-    //     {
-    //       type: 'text',
-    //       name: 'consultfeeinr',
-    //       label: 'Online Consult Fee (INR)',
-    //       value: '',
-    //       validations: [
-    //         {
-    //           name: 'required',
-    //           pattern: '',
-    //           message: 'Name Required',
-    //         },
-    //       ],
-    //       align: null,
-    //       formControlName:'consultfeeinr',
-    //       multiline: false
-    //     },
-    //     {
-    //       type: 'text',
-    //       name: 'consultfeeusd',
-    //       label: 'Online Consult Fee (USD)',
-    //       value: '',
-    //       validations: [
-    //         {
-    //           name: 'required',
-    //           pattern: '',
-    //           message: 'Name Required',
-    //         },
-    //       ],
-    //       align: null,
-    //       formControlName:'consultfeeusd',
-    //       multiline: false
-    //     },
-    //     {
-    //       type: 'text',
-    //       name: 'visitfeeinr',
-    //       label: 'Clinic Visit Fee (INR)',
-    //       value: '',
-    //       validations: [
-    //         {
-    //           name: 'required',
-    //           pattern: '',
-    //           message: 'Name Required',
-    //         },
-    //       ],
-    //       align: null,
-    //       formControlName:'visitfeeinr',
-    //       multiline: false
-    //     },
-    //     {
-    //       type: 'text',
-    //       name: 'visitfeeusd',
-    //       label: 'Clinic Visit Fee (USD)',
-    //       value: '',
-    //       validations: [
-    //         {
-    //           name: 'required',
-    //           pattern: '',
-    //           message: 'Name Required',
-    //         },
-    //       ],
-    //       align: null,
-    //       formControlName:'visitfeeusd',
-    //       multiline: false
-    //     }
-    //   ]
-    // );
   }
 
   SubmitData(data) {
@@ -359,8 +48,12 @@ export class DoctorRegistrationComponent implements OnInit {
       data['ID'] = this.id;
 
     data['status'] = this.status;
-    this.doctorService.submitData(data).subscribe(data => {
-      alert(data.msg);
+    this.doctorService.submitData(data).subscribe(response => {
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }
     });
   }
 

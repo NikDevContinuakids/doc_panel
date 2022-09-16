@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { PatientregistrationService } from '../common/services/patient-registration.service';
 import { ActivatedRoute } from '@angular/router';
+import { NgToastService } from 'ng-angular-popup';
+import { ApiService } from '../common/services/api.service';
 @Component({
   selector: 'app-patient-credit',
   templateUrl: './patient-credit.component.html',
@@ -15,7 +17,8 @@ export class PatientCreditComponent implements OnInit {
   PID: string;
   constructor(
     private patientService: PatientregistrationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toast: NgToastService,
   ) { }
 
   ngOnInit() {
@@ -37,7 +40,6 @@ export class PatientCreditComponent implements OnInit {
   getSearchField() {
     this.patientService.searchCreditForm().subscribe(data => {
       this.searchflds.push(data['result']);
-      //alert(JSON.stringify(data['result']));  
     });
   }
 
@@ -55,7 +57,11 @@ export class PatientCreditComponent implements OnInit {
   DeleteRow(ID) {
     if (confirm("Are you sure to delete this?")) {
       this.patientService.DeletePatientCredit(ID).subscribe(response => {
-        alert(response.msg);
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
         this.getPatientCredit(this.PID);
       });
     }

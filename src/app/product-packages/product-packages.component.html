@@ -1,0 +1,73 @@
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="viewModal"
+  tabindex="-1"
+  aria-labelledby="viewModalLabel"
+  aria-hidden="true"
+  #viewModal
+>
+  <div class="modal-dialog modal-xs modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ headerName }}
+        </h5>
+        <button
+          type="button"
+          #closebuttonl
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body" *ngIf="viewData.length > 0">
+        <span>{{viewData[0]['name']}}</span> <br/>
+        <span>{{viewData[0]['type']}}</span> <br/>
+        <span>{{viewData[0]['price']}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div>
+  <button type="button" (click)="openModal('Add Package')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"
+    class="btn btn-outline-primary float-end btn-sm">
+    <i class="bi bi-plus-lg"></i>Add
+  </button>
+</div>
+<div class="card" >
+  
+  <div class="list-group w-auto" *ngFor="let item of form; let i=index">
+    <a class="list-group-item list-group-item-action d-flex gap-3 py-3" aria-current="true">
+      <div class="d-flex gap-2 w-100 justify-content-between">
+        <div>
+          <h6 class="mb-0">{{item.name}}</h6>
+          <p class="mb-0 opacity-75"> {{item.type}} </p>
+          <!-- <p class="mb-0 opacity-75"> Consult # {{item.consultId}} ({{item.status}}) </p> -->
+          <p class="mb-0 opacity-75"> {{item.price}} </p>
+        </div>
+        <small class="text-nowrap">
+          <!-- <a class="bg-info px-2 py-2 text-white" (click)="addModelHeader(field.label, item.consultId, item.patientId)"
+          data-bs-toggle="modal" data-bs-target="#dynamicCompModal">{{item.date}}</a> -->
+          <button (click)="openModals(item['Id'])"
+            class="bg-info px-4 py-1 text-white btn-outline-info" ID="item.Id" data-bs-toggle="modal"
+            data-bs-target="#viewModal">
+            View
+          </button>
+          <button (click)="openModal('Edit Package')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"
+            class="bg-danger ms-2 px-4 py-1 text-white btn-outline-danger">Edit</button>
+        </small>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+
+<!-- <app-product-package-view [hello]="selectedName"></app-product-package-view>
+
+
+Selected Name: {{ selectedName }} <br />
+Selected Type: {{ selectedType }} -->

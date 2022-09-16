@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { historyService } from '../common/services/history.service';
 import { ActivatedRoute } from '@angular/router';
 
@@ -9,6 +9,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 
 export class PatientExaminationComponent  implements OnInit {
+  @Output() addModelHeader = new EventEmitter();
   public forms: any[] = [];
   constructor(
     private histservice: historyService,
@@ -24,7 +25,9 @@ export class PatientExaminationComponent  implements OnInit {
       this.forms.push(data['result']);
     });
   }
- 
-}   
 
- 
+  openModal(headerName){
+    this.addModelHeader.emit(headerName);
+  }
+}
+

@@ -1,0 +1,17 @@
+<div class="mb-2">
+    <input hidden type="file" #uploader (change)="uploadFile($event)" [(ngModel)]="user" />
+
+    <button (click)="uploader.click()" class="btn btn-outline-primary btn-sm" >
+        <i class="bi bi-plus"></i> Add
+    </button>
+    &nbsp;
+    <button type="submit" class="btn btn-outline-primary btn-sm">
+
+        <i class="bi bi-save mr-1"></i> Save
+    </button>
+    &nbsp;
+    <button type="submit" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-save mr-1"></i> SIZE < 1 MB AND ASPECT RATIO 1:1(H:W) 
+    </button>
+    <input type="text" value="{{user}}" placeholder="Photos not avilable." class="form-control m-2" readonly> 
+</div>

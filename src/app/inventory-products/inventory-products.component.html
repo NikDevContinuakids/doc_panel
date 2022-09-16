@@ -1,0 +1,45 @@
+
+
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0" >
+      <thead>
+        <tr class="table-info">
+            <th scope="col" *ngFor="let columnName of columnData">
+                {{columnName.headername}}
+            </th>
+            <th>
+                Action
+            </th>
+           </tr>
+      </thead>
+      <tbody>
+          <tr *ngFor="let rowName of rowData">
+            <td>
+                {{rowName.Name}}
+            </td>
+            <td>
+                {{rowName.uType}}
+            </td>
+            <td>
+                {{rowName.qtyAvailable}}
+            </td>
+            <td>
+                {{rowName.qtyConsume}}
+            </td>
+            <td>
+                {{rowName.loyality}}
+            </td>
+            <td class="d-flex justify-content-start">
+                <a id="deduct" class="text-dark" (click)="openModal('Add Quantity')"  data-bs-toggle="modal" data-bs-target="#dynamicCompModal" title="Add"
+                 > <h4><i class="bi bi-plus-square"></i></h4></a>
+                &nbsp;     
+                <a id="deduct" class="text-dark" (click)="openModal('Deduct Quantity')"  data-bs-toggle="modal" data-bs-target="#dynamicCompModal" title="Deduct"
+                > <h4><i class="bi bi-dash-square"></i></h4></a> 
+               
+              </td>
+
+
+          </tr>
+      </tbody>
+    </table>
+</div>

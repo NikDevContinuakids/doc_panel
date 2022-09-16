@@ -1,4 +1,6 @@
 import { Injectable } from "@angular/core";
+import { ClinicConstants } from "../constants/clinic.constants";
+import { ApiService } from "./api.service";
 
 export interface Tag {
   color: string; // Background Color
@@ -29,6 +31,8 @@ export interface Menu {
 export class MenuService {
   private menu: Menu[] = [];
 
+  constructor(private apiService: ApiService){}
+
   getAll(): Menu[] {
     return this.menu;
   }
@@ -36,5 +40,9 @@ export class MenuService {
   set(menu: Menu[]): Menu[]{
     this.menu = this.menu.concat(menu);
     return this.menu;
+  }
+
+  public getBroadcastNotify(): any {
+    return this.apiService.get(ClinicConstants.API.getBroadcastNotify);
   }
 }

@@ -13,20 +13,17 @@ export class PatientSessionnoteComponent implements OnInit {
   title:string;
   constructor(
     private SessionnotesService: SessionNoteService,
-    
+
     ) { }
 
   ngOnInit() {
-    
     this.title = 'Session Note';
     this.getFormFields();
-
   }
+
   getFormFields() {
     this.SessionnotesService.getSessionNoteFormbox().subscribe(data => {
       this.forms.push(data['result']);
-      // alert(JSON.stringify(data['result'])); 
     });
   }
-
 }

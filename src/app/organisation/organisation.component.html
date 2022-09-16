@@ -5,10 +5,9 @@
 
 <div class="col-12">
 <h4>Organisation Details
-  <button type="button" class="btn btn-outline-primary float-end btn-sm" [routerLink]="['/organisation-registration']"><i class="bi bi-plus-lg"></i> Add</button>
+  <button type="button" class="btn btn-outline-primary float-end btn-sm" [routerLink]="['/master/organisation-registration']"><i class="bi bi-plus-lg"></i> Add</button>
   <br class="clear" />
 </h4>
-<br/>
 <div class="table-responsive">
 <table class="table table-bordered textwrap mb-0">
   <thead>
@@ -24,11 +23,11 @@
       </td>
       <td>
         <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"
-        [routerLink]="['/organisation-registration']" [queryParams]="{ID: data.ID}">
+        [routerLink]="['/master/organisation-registration']" [queryParams]="{ID: data.ID}">
           <i class="bi bi-pencil-square"></i>
         </a>
         &nbsp;
-        <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteOrganiationDetails(data.ID)"> <i class="bi bi-trash"></i></a>
+        <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteOrganisationDetails(data.ID)"> <i class="bi bi-trash"></i></a>
         &nbsp;
       </td>
     </tr>

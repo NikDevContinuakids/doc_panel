@@ -1,0 +1,56 @@
+
+
+<div>
+    <div class="row">
+        <div class=" d-flex justify-content-between bg-info p-1">
+            <i></i>
+
+            <h4>
+                <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)"
+                 [submitButtonTitle]="submitButtonTitle">
+                </dynamic-form-builder>
+            </h4>
+            <div>
+                <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('Add Inventory')"
+                    data-bs-toggle="modal" data-bs-target="#dynamicCompModal">
+                    <i class="bi bi-plus-lg"></i>Add
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- <div class="tab-content-new">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" id="products-tab" data-bs-toggle="tab" data-bs-target="#products-tab-pane"
+                    type="button" role="tab" aria-controls="products-tab-pane" aria-selected="true">PRODUCTS</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="consumables-tab" data-bs-toggle="tab" data-bs-target="#consumables-tab-pane"
+                    type="button" role="tab" aria-controls="consumables-tab-pane" aria-selected="false">CONSUMABLES</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="equipments-tab" data-bs-toggle="tab" data-bs-target="#equipments-tab-pane"
+                    type="button" role="tab" aria-controls="equipments-tab-pane" aria-selected="false">EQUIPMENTS</a>
+            </li>
+        </ul>
+        <div class="tab-content border" id="myTabContent">
+            <div class="tab-pane fade show active" id="products-tab-pane" role="tabpanel" aria-labelledby="products-tab"
+                tabindex="0">
+
+
+                <app-inventory-products  (addModelHeader)="addModelHeader($event)"></app-inventory-products>
+            </div>
+            <div class="tab-pane fade show" id="consumables-tab-pane" role="tabpanel" aria-labelledby="consumables-tab"
+                tabindex="0">
+            </div>
+            <div class="tab-pane fade show" id="equipments-tab-pane" role="tabpanel" aria-labelledby="equipments-tab"
+                tabindex="0">
+            </div>
+        </div>
+    </div> -->
+</div>
+<!-- <app-add-inventory-quantity></app-add-inventory-quantity>
+<app-deduct-inventory-quantity></app-deduct-inventory-quantity> -->

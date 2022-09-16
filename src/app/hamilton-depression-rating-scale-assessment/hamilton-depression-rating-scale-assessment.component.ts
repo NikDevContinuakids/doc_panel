@@ -11,13 +11,13 @@ import { PatientAssessmentsService } from '../common/services/patient-assessment
   styleUrls: ['./hamilton-depression-rating-scale-assessment.component.scss']
 })
 export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit {
- 
+
   public forms: any[] = [];
   ID:string;
   PID:string;
   title: string;
   submitButtonTitle: string;
-  
+
   constructor(
     private patientAssessmentservice: PatientAssessmentsService,
     private route: ActivatedRoute,
@@ -37,16 +37,16 @@ export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit 
         this.title = 'Hamilton Depression Rating Scale';
         this.submitButtonTitle = 'Submit';
         }
-      })   
+      })
   }
 
   EditData(ID){
-    //   this.histservice.getRoomEditForm(ID).subscribe(response => { 
-  //   this.forms.push(response['result']);  
+    //   this.histservice.getRoomEditForm(ID).subscribe(response => {
+  //   this.forms.push(response['result']);
   // });
 }
 
- 
+
   getFormFields(){
     this.patientAssessmentservice.getAddHRDSAssessmentForm().subscribe(data =>{
       this.forms.push(data['result']);
@@ -56,7 +56,6 @@ export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit 
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["PID"] = this.ID;
       this.patientAssessmentservice.submitHRDSAssessmentForm(data).subscribe(response => {
-        // alert(response.msg);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{
@@ -72,7 +71,6 @@ export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit 
         data["PID"] = "1";
       }
       this.patientAssessmentservice.submitHRDSAssessmentForm(data).subscribe(response => {
-        // alert(response.msg);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{

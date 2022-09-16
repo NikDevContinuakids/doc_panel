@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { NgToastService } from 'ng-angular-popup';
+import { ApiService } from '../common/services/api.service';
 import { OrganisationService } from '../common/services/organisation.service';
 
 @Component({
@@ -38,7 +40,8 @@ export class OrganisationComponent implements OnInit {
     }
   ];
 
-  constructor(private orgService: OrganisationService){
+  constructor(private orgService: OrganisationService,
+    private toast: NgToastService,){
     this.form = new FormGroup({
       fields: new FormControl(JSON.stringify(this.fields)),
     });
@@ -63,11 +66,15 @@ export class OrganisationComponent implements OnInit {
     });
   }
 
-  deleteOrganiationDetails(orgId: any){
+  deleteOrganisationDetails(orgId: any){
     try {
       if(confirm("Are you sure to delete this?")) {
-        this.orgService.deleteOrganisation(orgId).subscribe(data => {
-          alert(data['msg']);
+        this.orgService.deleteOrganisation(orgId).subscribe(response => {
+          if(response.hasOwnProperty('msg')){
+            this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+          } else if(response.hasOwnProperty('err')){
+            this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+          }
           this.getOrgDetails();
         });
       }
@@ -77,7 +84,6 @@ export class OrganisationComponent implements OnInit {
   editOrg(clinicId: any){
     try {
         this.orgService.editOrg(clinicId).subscribe(data => {
-          alert(data);
         });
     } catch(e){}
   }

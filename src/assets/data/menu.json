@@ -3,7 +3,7 @@
     {
       "ID": 20,
       "state": "master",
-      "name": "Menu",
+      "name": "Master",
       "type": "sub",
       "icon": "bi bi-person-rolodex",
       "level": 1,
@@ -98,8 +98,35 @@
           "icon": "bi bi-person-rolodex",
           "level": 2,
           "parent": 20
+        },
+        {
+          "ID": 29,
+          "state": "doctor-appointment",
+          "name": "Doctor Appointment",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
+        },
+        {
+          "ID": 30,
+          "state": "dashboard",
+          "name": "Dashboard",
+          "type": "link",
+          "icon": "bi bi-person-rolodex",
+          "level": 2,
+          "parent": 20
         }
       ]
+    },
+    {
+      "ID": 20,
+      "state": "transaction",
+      "name": "Transaction",
+      "type": "link",
+      "icon": "bi bi-activity",
+      "level": 1,
+      "parent": 0
     }
   ]
 }

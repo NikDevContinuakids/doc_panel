@@ -56,7 +56,6 @@ export class PatientReviewComponent implements OnInit {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["PID"] = this.ID;
       this._patientreviewService.submitPatientReview(data).subscribe(response => {
-        // alert(response.msg);
         if (response.msg) {
           this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
         } else {
@@ -72,7 +71,6 @@ export class PatientReviewComponent implements OnInit {
         data["PID"] = "1";
       }
       this._patientreviewService.submitPatientReview(data).subscribe(response => {
-        // alert(response.msg);
         if (response.msg) {
           this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
         } else {

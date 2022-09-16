@@ -1,18 +1,29 @@
-<div class="row mt-12">
-    <div class="col-1"></div>
-    <div class="col-10">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">History</h5>
-                <form >
-                    <dynamic-history-cards
-                    *ngFor="let form of forms"
-                    [fields]="form">
-                  </dynamic-history-cards>
-            </form>
-            </div>
-        </div>
+<!-- <div class="row mt-12">
+  <div class="col-1"></div>
+  <div class="col-10">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">History</h5>
+        <dynamic-history-cards
+          *ngFor="let form of forms"
+          [fields]="form"
+          (openModals)="openModal($event)"
+        >
+        </dynamic-history-cards>
+      </div>
     </div>
-    <div class="col-1"></div>
-</div>
+  </div>
+  <div class="col-1"></div>
+</div> -->
 
+<div class="row mt-12">
+  <div class="col-12">
+    <h5>History</h5>
+    <dynamic-history-cards
+      *ngFor="let form of forms"
+      [fields]="form"
+      (openModals)="openModal($event)"
+    >
+    </dynamic-history-cards>
+  </div>
+</div>

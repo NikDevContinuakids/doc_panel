@@ -1,0 +1,64 @@
+<!-- Start Modal -->
+<div
+  class="modal fade"
+  id="AddRightsModal"
+  tabindex="-1"
+  aria-labelledby="AddRightsModalLabel"
+  aria-hidden="true"
+  #AddRightsModal
+>
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ headerName }}
+        </h5>
+        <button
+          type="button"
+          #closebutton
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <app-user-right (closePoup)="closePoup()"></app-user-right>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Modal -->
+
+<div class="row">
+  <div class="col-12">
+    <h4>User Rights Details
+      <button type="button" class="btn btn-outline-primary float-end btn-sm"
+      data-bs-toggle="modal" data-bs-target="#AddRightsModal"
+      (click)="addModelHeader('User Rights')"><i class="bi bi-plus-lg"></i> Add</button>
+      <br class="clear" />
+    </h4>
+  </div>
+
+  <div class="table table-bordered" border="0" cellpadding="0" cellspacing="0">
+    <table class="table table-bordered">
+      <tr class="table-dark">
+        <th scope="col">S. No.</th>
+        <th scope="col" *ngFor="let column of columnData">{{column}}</th>
+        <th scope="col">View Rights Details</th>
+      </tr>
+      <tr *ngFor="let row of rowData; let i = index;">
+        <td>{{(i+1)}}</td>
+        <td *ngFor="let column of columnData"> {{row[column]}}</td>
+        <td>
+          <a title="Edit Policy" class="text-primary">
+            <i class="bi bi-pencil-square"></i>
+          </a>&nbsp;
+          <a title="Delete Policy"  class="text-danger" (click)="deletePolicy(row['PolicyId'])">
+            <i class="bi bi-trash-fill"></i>
+          </a>&nbsp;
+          <a title="View Rigths" class="text-primary"><i class="bi bi-eye-fill"></i></a>&nbsp;
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>

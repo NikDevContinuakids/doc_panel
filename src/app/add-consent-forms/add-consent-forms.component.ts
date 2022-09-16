@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { PatientregistrationService } from '../common/services/patient-registration.service';
 import { ActivatedRoute } from '@angular/router';
- 
+import { ApiService } from '../common/services/api.service';
+import { NgToastService } from 'ng-angular-popup';
+
 @Component({
   selector: 'app-add-consent-forms',
   templateUrl: './add-consent-forms.component.html',
@@ -15,7 +17,8 @@ export class AddConsentFormsComponent implements OnInit {
   submitButtonTitle: string;
   constructor(
     private patientService: PatientregistrationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toast: NgToastService,
   ) { }
 
   ngOnInit() {
@@ -33,7 +36,7 @@ export class AddConsentFormsComponent implements OnInit {
     });
   }
 
-  onFileChange(event: any) {  
+  onFileChange(event: any) {
     let fileFormate = '';
     let fileformat = ['pdf'];
     for (var i = 0; i < event.target.files.length; i++) {
@@ -44,17 +47,20 @@ export class AddConsentFormsComponent implements OnInit {
     }
   }
 
-  SubmitData(data) { 
+  SubmitData(data) {
      this.formData = new FormData();
-    this.formData.append('PID', this.ID);  
+    this.formData.append('PID', this.ID);
     for (var i = 0; i < this.myFiles.length; i++) {
-      this.formData.append("files[]", this.myFiles[i],this.myFiles[i].name);  
+      this.formData.append("files[]", this.myFiles[i],this.myFiles[i].name);
     }
     this.patientService.addConsentForm(this.formData).subscribe(response => {
-      alert(response.msg);
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }
     });
   }
-}   
+}
 
-  
- 
+

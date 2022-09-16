@@ -18,15 +18,14 @@ export class StartupService {
     this.options = { headers: this.configHeaders() };
 
     return new Promise<void> ((resolve, reject) => {
-      // this.http.get('http://127.0.0.1:5000/getMenuItems', this.options).pipe(
-      this.http.get('assets/data/menu.json', this.options).pipe(
+      this.http.get('http://127.0.0.1:5000/getMenuItems', this.options).pipe(
+      // this.http.get('assets/data/menu.json', this.options).pipe(
         catchError(res => {
           resolve();
           return res;
         })
       ).subscribe(
         (res: any) => {
-          // this.menuService.set(res.menu);
           this.menuService.set(res['result']);
         },
         () => {},

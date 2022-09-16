@@ -1,7 +1,10 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { Component, EventEmitter, Input, Output, ViewChild } from "@angular/core";
 import { FormArray, FormControl, FormGroup, Validators } from "@angular/forms";
+import { NgToastService } from "ng-angular-popup";
 import { BehaviorSubject } from "rxjs";
 import { CommonFuntion } from "./commonFunction";
+import { ApiService } from "./services/api.service";
+import { DoctorService } from "./services/doctor.service";
 
 @Component({
   selector: "dynamic-form-builder",
@@ -24,8 +27,8 @@ import { CommonFuntion } from "./commonFunction";
 // (ngSubmit)="onSubmit.emit(this.form)"
 
 export class DynamicFormBuilderComponent {
-  @Output() onSubmit = new EventEmitter(); //going
-  @Input() fields: any[] = [];             //coming
+  @Output() onSubmit = new EventEmitter(); // going
+  @Input() fields: any[] = [];             // coming
   @Input() submitButtonTitle: string;
   form: FormGroup;
   submitted = false;
@@ -33,7 +36,9 @@ export class DynamicFormBuilderComponent {
   meridian = true;
   time = { hour: 13, minute: 30 };
 
-  constructor(private commonFuntion: CommonFuntion) { }
+  constructor(private commonFuntion: CommonFuntion,
+    private obj_doctorService: DoctorService,
+    private toast: NgToastService,) { }
 
   fieldsCtrls = {};
   ngOnInit() {
@@ -43,6 +48,9 @@ export class DynamicFormBuilderComponent {
         for (const cf of f.childControl) {
           this.bindControl(cf);
         }
+      }
+      if (f.hasOwnProperty('childControls')) {
+        this.bindControls(f.childControls, f.name);
       }
       else {
         this.bindControl(f);
@@ -61,27 +69,8 @@ export class DynamicFormBuilderComponent {
       // }
     }
 
+    Object.keys(this.fieldsCtrls).map(x => { if(!x){ delete this.fieldsCtrls[x]; }});
     this.form = new FormGroup(this.fieldsCtrls);
-
-    this.events.subscribe((data) => {
-      // const filterData = this.objDynamicService.getDataUsingId(data);
-      // if (filterData) {
-      // this.SubmitText = 'Update';
-      // this.EditId = filterData[0].id;
-      this.form.patchValue({
-        // firstName: filterData[0].firstName,
-        // lastName: filterData[0].lastName,
-        // email: filterData[0].email,
-        // address: filterData[0].address,
-        // city: filterData[0].city,
-        // pincode: filterData[0].pincode,
-        // picture: filterData[0].picture,
-        // country: filterData[0].country,
-        // gender: filterData[0].gender,
-        // hobby: filterData[0].hobby
-      });
-      // }
-    });
   }
 
   private checkboxListCtrls(optionData, selectedData): FormArray {
@@ -89,6 +78,27 @@ export class DynamicFormBuilderComponent {
       return new FormControl(false);
     });
     return new FormArray(arr);
+  }
+
+  bindControls(childControls: any, formControlName: string) {
+    let obj = {};
+    childControls.forEach((row, index) => {
+      obj[row.type + '_' + index] = new FormControl('', Validators.required);
+    });
+    this.fieldsCtrls[formControlName] = new FormArray([new FormGroup(obj)])
+  }
+
+  public addFormGroup(arrayName) {
+    const ctrls = this.form.get(arrayName) as FormArray;
+    ctrls.push(this.createFormGroup(Object.keys(ctrls['controls'][0]['controls'])));
+  }
+
+  private createFormGroup(childControls): FormGroup {
+    let obj = {};
+    childControls.forEach((row, index) => {
+      obj[row] = new FormControl('', Validators.required);
+    });
+    return new FormGroup(obj)
   }
 
   bindControl(f: any) {
@@ -126,7 +136,6 @@ export class DynamicFormBuilderComponent {
       this.bindControl(f.showToggle);
     }
   }
-
 
   // bindControl(f: any) {
   //   if (f.type == 'table') {
@@ -251,9 +260,6 @@ export class DynamicFormBuilderComponent {
     }
   }
 
-  
-
-
   // bindControl(f: any) {
   //   if (f.type !== "checkbox") {
   //       this.fieldsCtrls[f.name] = new FormControl(
@@ -325,10 +331,6 @@ export class DynamicFormBuilderComponent {
     // }
   }
 
-
-
-
-
   validateAllFormFields(formGroup: FormGroup) {
     Object.keys(formGroup.controls).forEach(field => {
       const control = formGroup.get(field);
@@ -338,5 +340,65 @@ export class DynamicFormBuilderComponent {
 
   ngDistroy() {
     this.events.unsubscribe();
+  }
+
+  AppointmentDetails: any;
+  getAppointmentDetails(event, key) {
+    if(event.hasOwnProperty(key)) {
+      this.obj_doctorService.getAllAppointmentDetail({id: event[key]}).subscribe(response => {
+        this.AppointmentDetails = response['result'][0];
+      })
+    }
+  }
+
+  getData(data, key) {
+    if(data.hasOwnProperty(key))
+      return data[key]
+    else return ''
+  }
+
+  @ViewChild('closebutton') closebutton;
+  closePoup(){
+    this.closebutton.nativeElement.click();
+  }
+
+  cancelAppointment(Id: number){
+    this.obj_doctorService.cancelAppointment(Id).subscribe(response => {
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }
+    });
+  }
+
+  checkInAppointment(Id: number){
+    this.obj_doctorService.checkInAppointment(Id).subscribe(response => {
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }
+    });
+  }
+
+  checkOutAppointment(Id: number){
+    this.obj_doctorService.checkOutAppointment(Id).subscribe(response => {
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }
+    });
+  }
+
+  copyAppointment(Id: number){
+    this.obj_doctorService.copyAppointment(Id).subscribe(response => {
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }
+    });
   }
 }

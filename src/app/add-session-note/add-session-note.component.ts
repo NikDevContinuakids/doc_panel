@@ -24,38 +24,36 @@ export class AddSessionNoteComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => { 
-      this.ID = params['ID']; 
-      this.PID = params['PID']; 
-      if (this.ID != null && this.ID != undefined && this.ID != "") { 
-        this.EditData(this.ID); 
-        this.title = 'Edit Add Session Note'; 
-        this.submitButtonTitle = 'Update'; 
-      } 
-      else { 
-        this.getFormFields(); 
-        this.title = 'Add Session Note'; 
-        this.submitButtonTitle = 'Submit'; 
-      } 
+    this.route.queryParams.subscribe(params => {
+      this.ID = params['ID'];
+      this.PID = params['PID'];
+      if (this.ID != null && this.ID != undefined && this.ID != "") {
+        this.EditData(this.ID);
+        this.title = 'Edit Add Session Note';
+        this.submitButtonTitle = 'Update';
+      }
+      else {
+        this.getFormFields();
+        this.title = 'Add Session Note';
+        this.submitButtonTitle = 'Submit';
+      }
     })
   }
 
   EditData(ID) {
-     //   this.histservice.getRoomEditForm(ID).subscribe(response => { 
-    //   this.forms.push(response['result']);  
+     //   this.histservice.getRoomEditForm(ID).subscribe(response => {
+    //   this.forms.push(response['result']);
     // });
   }
   getFormFields() {
     this.SessionnotesService.getAddSessionNotesForm().subscribe(data => {
       this.forms.push(data['result']);
-      // alert(JSON.stringify(data['result'])); 
     });
   }
   SubmitData(data) {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["PID"] = this.ID;
       this.SessionnotesService.submitSessionNotesForm(data).subscribe(response => {
-        // alert(response.msg);
         if (response.msg) {
           this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
         } else {
@@ -71,7 +69,6 @@ export class AddSessionNoteComponent implements OnInit {
         data["PID"] = "1";
       }
       this.SessionnotesService.submitSessionNotesForm(data).subscribe(response => {
-        // alert(response.msg);
         if (response.msg) {
           this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
         } else {

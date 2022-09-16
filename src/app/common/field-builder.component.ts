@@ -12,6 +12,7 @@ import { Component, Input } from "@angular/core";
         <checkboxCon *ngSwitchCase="'checkbox'" [field]="field" [form]="form"></checkboxCon>
         <radiobuttonCon *ngSwitchCase="'radiobutton'" [field]="field" [form]="form"></radiobuttonCon>
         <dropdown *ngSwitchCase="'dropdown'" [field]="field" [form]="form"></dropdown>
+        <date-com *ngSwitchCase="'datetime-local'" [field]="field" [form]="form"></date-com>
       </div>
 
       <div class="row" *ngIf="field.align && field.type == 'row'">
@@ -24,6 +25,7 @@ import { Component, Input } from "@angular/core";
             <checkboxCon *ngSwitchCase="'checkbox'" [field]="child" [form]="form"></checkboxCon>
             <radiobuttonCon *ngSwitchCase="'radiobutton'" [field]="child" [form]="form"></radiobuttonCon>
             <dropdown *ngSwitchCase="'dropdown'" [field]="child" [form]="form"></dropdown>
+            <date-com *ngSwitchCase="'datetime-local'" [field]="child" [form]="form"></date-com>
           </div>
         </div>
       </div>

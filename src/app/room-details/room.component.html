@@ -1,0 +1,57 @@
+<dynamic-search-builder
+  *ngFor="let flds of searchflds"
+  [fields]="flds"
+  (onSubmit)="searchData($event)"
+>
+</dynamic-search-builder>
+
+<div class="col-12">
+  <h4>
+    Room Details
+    <button
+      type="button"
+      class="btn btn-outline-primary float-end btn-sm"
+      routerLink="/master/room-registration">
+      <i class="bi bi-plus-lg"></i> Add
+    </button>
+    <br class="clear"/>
+  </h4>
+  <div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-dark">
+          <th scope="col" *ngFor="let columnName of columnData">
+            {{ columnName }}
+          </th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData">
+          <td *ngFor="let columnName of columnData">{{ data[columnName] }}</td>
+          <td>
+            <a
+              id="btnedit"
+              class="text-primary"
+              data-toggle="tooltip"
+              title="Edit"
+              [routerLink]="['/master/room-registration']"
+              [queryParams]="{ ID: data.ID }"
+            >
+              <i class="bi bi-pencil-square"></i>
+            </a>&nbsp;
+            <a
+              id="btndelete"
+              class="text-danger"
+              data-toggle="tooltip"
+              title="Delete"
+              (click)="deleteRoom(data.ID)"
+            >
+              <i class="bi bi-trash"></i
+            ></a>&nbsp;
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

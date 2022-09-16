@@ -9,5 +9,6 @@ export class ClinicConstants {
     public static getEditClinicForm: string = "EditClinicForm";
     public static getClinicDtls: string = "getClinicDtls";
     public static searchOrgDtl: string = "getSearchedClinic";
+    public static getBroadcastNotify: string = "getBroadcastNotify";
   }
 }

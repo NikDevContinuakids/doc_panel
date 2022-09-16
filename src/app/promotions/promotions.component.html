@@ -1,0 +1,22 @@
+<h3 class="d-flex justify-content-center bg-light">
+    PROMOTIONS
+</h3>
+<table class="table table-bordered textwrap mb-0">
+    <thead>
+        <tr class="table-info">
+            <th scope="col" *ngFor="let columnName of columnData">
+                {{columnName.headername}}
+            </th>
+            <th>
+                <button type="button" (click)="openModal('Promotion')" data-bs-toggle="modal"
+                    data-bs-target="#dynamicCompModal" class="btn btn-outline-primary float-end btn-sm">
+                    <i class="bi bi-plus-lg"></i>Add
+
+                </button>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+
+    </tbody>
+</table>

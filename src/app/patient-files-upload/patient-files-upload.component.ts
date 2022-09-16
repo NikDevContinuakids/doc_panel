@@ -10,13 +10,13 @@ import { NgToastService } from 'ng-angular-popup';
   styleUrls: ['./patient-files-upload.component.scss']
 })
 export class PatientFilesUploadComponent implements OnInit {
-  
+
   public forms: any[] = [];
    myFiles: any[] = [];
    formData: any;
    PID: string;
   submitButtonTitle: string;
-  
+
   constructor(
     private patientService: PatientregistrationService,
     private route: ActivatedRoute,
@@ -38,8 +38,7 @@ export class PatientFilesUploadComponent implements OnInit {
     });
   }
 
-  onFileChange(event: any) {  
-    debugger;
+  onFileChange(event: any) {
     let fileFormate = '';
     let fileformat = ['csv','xls', 'xlsx','pdf','jpg','jpeg','gif'];
     for (var i = 0; i < event.target.files.length; i++) {
@@ -50,26 +49,20 @@ export class PatientFilesUploadComponent implements OnInit {
     }
   }
 
-  SubmitData(data) { 
-    debugger
-    //alert(JSON.stringify(data));
-    //alert(this.myFiles.length);   
+  SubmitData(data) {
      this.formData = new FormData();
-    this.formData.append('PID', this.PID);  
+    this.formData.append('PID', this.PID);
     for (var i = 0; i < this.myFiles.length; i++) {
-      this.formData.append("files[]", this.myFiles[i],this.myFiles[i].name);  
+      this.formData.append("files[]", this.myFiles[i],this.myFiles[i].name);
     }
-   // alert(this.formData);
     this.patientService.addPatientFile(this.formData).subscribe(response => {
-      // alert(response.msg);
       if(response.msg){
         this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
-      }else{
+      } else{
         this.toast.error({detail:"Error Message",summary:response.err,duration:ApiService.PopupTimeout});
       }
     });
   }
+}
 
-}   
 
-  

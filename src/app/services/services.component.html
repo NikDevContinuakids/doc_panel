@@ -1,0 +1,48 @@
+<div class="table-responsive">
+
+    <button type="button" (click)="openModal('Service')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"
+        class="btn btn-outline-primary float-end btn-sm">
+        <i class="bi bi-plus-lg"></i>Add
+    </button>
+    <table class="table table-bordered textwrap mb-0">
+        <thead>
+            <tr class="table-info">
+                <th scope="col" *ngFor="let columnName of columnData">
+                    {{columnName.headername}}
+                </th>
+                <th>
+                    view
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let rowName of rowData">
+                <!-- <td *ngFor="let columnName of columnData">
+                    {{rowName[columnName]}}
+                </td> -->
+                <td>
+                    {{rowName.rowName}}
+                </td>
+                <td>
+                    {{rowName.rowName}}
+                </td>
+                <td>
+                    {{rowName.rowName}}
+                </td>
+                <td>
+                    {{rowName.rowName}}
+                </td>
+                <td>
+                    {{rowName.rowName}}
+                </td>
+                <td>
+                    {{rowName.rowName}}
+                </td>
+                <td>
+                    <a id="btnView" class="text-primary" data-toggle="tooltip" title="View" [routerLink]="[]"><i
+                            class="bi bi-eye-fill"></i></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

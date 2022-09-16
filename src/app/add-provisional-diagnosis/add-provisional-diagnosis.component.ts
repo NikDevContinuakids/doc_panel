@@ -21,23 +21,23 @@ export class AddProvisionalDiagnosisComponent implements OnInit {
      private ProvisionalDiagnosisServies:ProvisionalDiagnosisService,
      private toast: NgToastService,
      private route: ActivatedRoute,
-     
+
      ) { }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => { 
-      this.ID = params['ID']; 
-      this.PID = params['PID']; 
-      if (this.ID != null && this.ID != undefined && this.ID != "") { 
-        this.EditData(this.ID); 
-        this.title = 'Edit Add Provisional Diagnosis'; 
-        this.submitButtonTitle = 'Update'; 
-      } 
-      else { 
-        this.getFormFields(); 
-        this.title = 'Add Provisional Diagnosis'; 
-        this.submitButtonTitle = 'Submit'; 
-      } 
+    this.route.queryParams.subscribe(params => {
+      this.ID = params['ID'];
+      this.PID = params['PID'];
+      if (this.ID != null && this.ID != undefined && this.ID != "") {
+        this.EditData(this.ID);
+        this.title = 'Edit Add Provisional Diagnosis';
+        this.submitButtonTitle = 'Update';
+      }
+      else {
+        this.getFormFields();
+        this.title = 'Add Provisional Diagnosis';
+        this.submitButtonTitle = 'Submit';
+      }
     })
   }
   EditData(ID){
@@ -48,12 +48,11 @@ export class AddProvisionalDiagnosisComponent implements OnInit {
       this.forms.push(data['result']);
     })
   }
-  
+
   SubmitData(data) {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["PID"] = this.ID;
       this.ProvisionalDiagnosisServies.submitProvisionalDiagnosis(data).subscribe(response => {
-        // alert(response.msg);
         if (response.msg) {
           this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
         } else {
@@ -69,7 +68,6 @@ export class AddProvisionalDiagnosisComponent implements OnInit {
         data["PID"] = "1";
       }
       this.ProvisionalDiagnosisServies.submitProvisionalDiagnosis(data).subscribe(response => {
-        // alert(response.msg);
         if (response.msg) {
           this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
         } else {

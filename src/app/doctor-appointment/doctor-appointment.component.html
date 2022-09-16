@@ -1,0 +1,77 @@
+<!-- <div class="d-flex justify-content-start p-2 border border-3">
+  <div class="dropdown mx-2">
+    <button
+      class="btn btn-white dropdown-toggle"
+      type="button"
+      id="dropdownMenuButton1"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+    >
+      All Appointments
+    </button>
+    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+      <li><a class="dropdown-item" href="">Action</a></li>
+      <li><a class="dropdown-item" href="">Another action</a></li>
+      <li><a class="dropdown-item" href="">Something else here</a></li>
+    </ul>
+  </div>
+  <div class="dropdown mx-2">
+    <div>
+      <div class="input-group date" id="datepicker">
+        <input type="date" class="form-control" />
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="input-group">
+      <select class="form-control">
+        <option value="1">Continua Kids</option>
+      </select>
+    </div>
+  </div>
+</div> -->
+
+<dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds"
+(onSubmit)="searchData($event)">
+</dynamic-search-builder>
+
+
+<div *ngFor="let fields of formData" class="mb-3">
+  <div *ngFor="let field of fields" class="mb-3">
+    <div class="col-md-12 mt-2" style="height:77vh; overflow:auto;" *ngIf="!field.align && field.type == 'DataTable'">
+      <table class="table table-sm table-striped table-bordered tablenew">
+        <thead>
+          <tr class="table-warning">
+            <th scope="col" *ngFor="let columnName of field.columnData">
+              {{ columnName }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of field.rowData; let i = index"
+              [id]="field.name">
+            <td
+            *ngFor="let columnName of field.columnData; let ind = index"
+            [ngClass]="ind == 0 ? 'sticky-col' : ''">
+            <span
+                *ngIf="ind == 0"
+                [ngClass]="ind > 0 ? 'badge bg-success' : ''"
+                >{{ data[columnName] }}
+              </span>
+
+              <span
+                style="cursor: pointer; font-size: smaller;"
+                *ngIf="ind > 0 && getData(data[columnName], 'Appoint')"
+                [ngClass]="ind > 0 ? 'badge bg-success' : ''"
+                (click)="getAppointmentDetails(data[columnName], 'Appoint_ID')"
+                data-bs-toggle="modal"
+                data-bs-target="#exampleModal"
+                >{{ getData(data[columnName], 'Appoint') }}
+              </span>
+          </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

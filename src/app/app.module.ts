@@ -1,14 +1,12 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { OrganisationRegistrationComponent } from './organisation-registration/organisation-registration.component';
 import { ThemeModule } from './theme/theme.module';
 import { CoreModule } from './common/core.module';
 import { SharedModule } from './common/shared.module';
-
 import { StartupService } from './common/services/startup.service';
 import { FamilyComponent } from './family/family.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -21,8 +19,8 @@ import { FamilyService } from './common/services/family.service';
 import { ClinicService } from './common/services/clinic.service';
 // import { ClinicComponent } from './clinic-module/clinic-details/clinic.component';
 import { OrganisationComponent } from './organisation/organisation.component';
-// import { RoomComponent } from './room/room.component';
-// import { RoomRegistrationComponent } from './room-registration/room-registration.component';
+import { RoomComponent } from './room-details/room.component';
+import { RoomRegistrationComponent } from './room-registration/room-registration.component';
 import { CommonFuntion } from './common/commonFunction';
 import { DynamicFormBuilderModule } from './common/dynamic-form-builder.module';
 import { TextboxComponent } from './common/atom/textbox';
@@ -132,6 +130,53 @@ import { DynamicFormBuilderComponent } from './common/dynamic-form-builder.compo
 import { DynamicSearchBuilderComponent } from './common/dynamic-search-builder.component';
 import { DynamichistorycardsComponent } from './common/dynamic-history-cards';
 import { AppointmentsDetailsComponent } from './appointments-details/appointments-details.component';
+import { DoctorAppointmentComponent } from './doctor-appointment/doctor-appointment.component';
+import { RoleDashboardComponent } from './dashboard/role-dashboard.component';
+import { DoctorAppointmentDashboardComponent } from './doctor-appointment-dashboard/doctor-appointment-dashboard.component';
+import { MedicalPatientProfileComponent } from './medical-patient-profile/medical-patient-profile.component';
+import { PatientService } from './common/services/patient.service';
+import { MedicalPastConsultsComponent } from './medical-past-consults/medical-past-consults.component';
+import { UserRightComponent } from './user-right/user-right.component';
+import { TypeofPipe } from './common/pipe/typeOf';
+import { DoctorMadicalHistoryComponent } from './doctor-madical-history/doctor-madical-history.component';
+import { DoctorExaminationHistoryComponent } from './doctor-examination-history/doctor-examination-history.component';
+import { DoctorSessionProgressComponent } from './doctor-session-progress/doctor-session-progress.component';
+import { AddUserComponent } from './add-user/add-user.component';
+import { UserDetailsComponent } from './user-details/user-details.component';
+import { UserRightsDetailsComponent } from './user-rights-details/user-rights-details.component';
+import { ProductAndServiceComponent } from './product-and-service/product-and-service.component';
+import { CategoriesComponent } from './categories/categories.component';
+import { ServicesComponent } from './services/services.component';
+import { AddCategoryComponent } from './add-category/add-category.component';
+import { AddServiceComponent } from './add-service/add-service.component';
+import { AboutComponent } from './about/about.component';
+import { PreTreatmentComponent } from './pre-treatment/pre-treatment.component';
+import { ImagesComponent } from './images/images.component';
+import { PostTreatmentComponent } from './post-treatment/post-treatment.component';
+import { VideosComponent } from './videos/videos.component';
+import { ProductsComponent } from './products/products.component';
+import { AddProductComponent } from './add-product/add-product.component';
+import { ProductAboutComponent } from './product-about/product-about.component';
+import { PromotionsComponent } from './promotions/promotions.component';
+import { AddPromotionComponent } from './add-promotion/add-promotion.component';
+import { ProductPackagesComponent } from './product-packages/product-packages.component';
+import { AddProductPackageComponent } from './add-product-package/add-product-package.component';
+import { ProductPackageEditComponent } from './product-package-edit/product-package-edit.component';
+import { ProductPackageViewComponent } from './product-package-view/product-package-view.component';
+import { AddInventoryQuantityComponent } from './add-inventory-quantity/add-inventory-quantity.component';
+import { DeductInventoryQuantityComponent } from './deduct-inventory-quantity/deduct-inventory-quantity.component';
+import { InventoryConsumablesComponent } from './inventory-consumables/inventory-consumables.component';
+import { InventoryEquipmentsComponent } from './inventory-equipments/inventory-equipments.component';
+import { InventoryProductsComponent } from './inventory-products/inventory-products.component';
+import { AddInventoryComponent } from './add-inventory/add-inventory.component';
+import { InventoryComponent } from './inventory/inventory.component';
+import { DoctorAllAppointmentsComponent } from './doctor-all-appointments/doctor-all-appointments.component';
+import { CrmDetailsComponent } from './crm-details/crm-details.component';
+import { CRMService } from './common/services/crm.service';
+import { PatientInvestigationComponent } from './patient-investigation/patient-investigation.component';
+import { DoctorPatientServiceComponent } from './doctor-patient-service/doctor-patient-service.component';
+import { AddDoctorPatientServiceComponent } from './add-doctor-patient-service/add-doctor-patient-service.component';
+import { LocalStorageService } from './common/services/localStorage.service';
 // bind Menu Item
 export function StartupServiceFactory(startupService: StartupService) {
   return () => startupService.load();
@@ -155,11 +200,9 @@ export function getApiRoot(http: HttpClient) {
     AppComponent,
     OrganisationRegistrationComponent,
     FamilyComponent,
-    // ClinicRegistrationComponent,
-    // ClinicComponent,
     OrganisationComponent,
-    // RoomComponent,
-    // RoomRegistrationComponent,
+    RoomComponent,
+    RoomRegistrationComponent,
     PatientRegistrationComponent,
     PatientComponent,
     DoctorDetailsComponent,
@@ -257,7 +300,53 @@ export function getApiRoot(http: HttpClient) {
     // DynamicFormBuilderComponent,
     // DynamicSearchBuilderComponent,
     // DynamichistorycardsComponent,
-    AppointmentsDetailsComponent
+    AppointmentsDetailsComponent,
+    DoctorAppointmentComponent,
+    RoleDashboardComponent,
+    DoctorAppointmentDashboardComponent,
+    MedicalPatientProfileComponent,
+    MedicalPastConsultsComponent,
+    UserRightComponent,
+    TypeofPipe,
+    DoctorMadicalHistoryComponent,
+    DoctorExaminationHistoryComponent,
+    DoctorSessionProgressComponent,
+    AddUserComponent,
+    UserDetailsComponent,
+    UserRightsDetailsComponent,
+    ProductAndServiceComponent,
+    CategoriesComponent,
+    ServicesComponent,
+    AddCategoryComponent,
+    AddServiceComponent,
+    AboutComponent,
+    PreTreatmentComponent,
+    PostTreatmentComponent,
+    ImagesComponent,
+    VideosComponent,
+    ProductsComponent,
+    AddProductComponent,
+    ProductAboutComponent,
+    PromotionsComponent,
+    AddPromotionComponent,
+    ProductPackagesComponent,
+    AddProductPackageComponent,
+    ProductPackageViewComponent,
+    ProductPackageEditComponent,
+    InventoryProductsComponent,
+    AddInventoryComponent,
+    HistoryComponent,
+    DeductInventoryQuantityComponent,
+    AddInventoryQuantityComponent,
+    InventoryConsumablesComponent,
+    InventoryEquipmentsComponent,
+    InventoryComponent,
+    DoctorAllAppointmentsComponent,
+    CrmDetailsComponent,
+    PatientInvestigationComponent,
+    PatientReviewComponent,
+    DoctorPatientServiceComponent,
+    AddDoctorPatientServiceComponent
   ],
   imports: [
     BrowserModule,
@@ -271,7 +360,7 @@ export function getApiRoot(http: HttpClient) {
     FormsModule,
     ReactiveFormsModule,
     BrowserAnimationsModule,
-    NgToastModule
+    NgToastModule,
   ],
   schemas: [
     CUSTOM_ELEMENTS_SCHEMA,
@@ -300,7 +389,10 @@ export function getApiRoot(http: HttpClient) {
     HttpClient,
     PatientAssessmentsService,
     PatientReviewService,
-    PatientUploadFilesService
+    PatientUploadFilesService,
+    PatientService,
+    CRMService,
+    LocalStorageService
   ],
   exports:[SharedModule],
   bootstrap: [AppComponent]

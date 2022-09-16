@@ -76,9 +76,6 @@ export class HistoryConstants {
       public static getSpecialEdassessmentthreefouryearsForm: string = 'getSpecialEdassessmentthreefouryearsForm';
       public static getSpecialEdassessmentthreeyearsForm: string = 'getSpecialEdassessmentthreeyearsForm';
       public static getSTOroperipheralExamForm: string = 'getSTOroperipheralExamForm';
-      
-
-      
       public static submitSTOroperipheralExamForm: string = 'submitSTOroperipheralExamForm';
       public static submitCognitivePrerequitesForm: string = 'submitCognitivePrerequitesForm';
       public static submitSTArticulationVoiceForm: string = 'submitSTArticulationVoiceForm';
@@ -110,7 +107,6 @@ export class HistoryConstants {
       public static submitReceptiveLanguageAssessmentForm: string = 'submitReceptiveLanguageAssessmentForm';
       public static submitExpressiveLanguageAssessmentForm: string = 'submitExpressiveLanguageAssessmentForm';
       public static submitStutteringAssessmentForm: string = 'submitStutteringAssessmentForm';
-
       public static submitOTHandFunctionsForm:string = 'submitOTHandFunctionsForm';
       public static submitOTNonEquilibriumCoordinationForm:string = 'submitOTNonEquilibriumCoordinationForm';
       public static submitPTMusculoskeletalSystemForm:string = 'submitPTMusculoskeletalSystemForm';
@@ -128,18 +124,21 @@ export class HistoryConstants {
       public static submitSTNonVerbalCommunicationForm:string = 'submitSTNonVerbalCommunicationForm';
       public static submitPTSensorySystemForm:string = 'submitPTSensorySystemForm';
       public static submitPTMovementStrategiesForm:string = 'submitPTMovementStrategiesForm';
-      
+      public static getcards:string = 'getAddAdminPage';
+      public static AddServiceCategoryForm:string = 'AddServiceCategoryForm';
+      public static submitServiceCategoryForm:string = 'submitServiceCategoryForm';
+      public static AddServicesForm:string = 'AddServicesForm';
+      public static changeCategoryStatus:string = 'ActivateServiceCategory';
+      public static AddServicePackageForms:string = 'AddServicePackageForms';
+      public static submitServicePackageForms:string = 'submitServicePackageForms';
+      public static getServicePackage:string = 'getServicePackage';
+      public static AddPromotionsForms:string = 'AddPromotionsForms';
+      public static getServiceCategory:string = 'getServiceCategory';
+      public static deleteServiceCategory:string = 'deleteServiceCategory';
+      public static submitStutteringHistoryForm:string = 'submitstutteringhistoryForm';
+  }
+}
 
-
-
-
-
-
-
-
-  }  
-}  
-  
 
 
 

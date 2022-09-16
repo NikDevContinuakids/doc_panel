@@ -4,9 +4,8 @@
         <div class="card h-100">
             <div class="card-body">
                 <h5 class="card-title">{{title}}</h5>
-                <!-- <form >  -->
                 <form>
-                    <dynamic-form-builder
+                  <dynamic-form-builder
                     *ngFor="let form of forms"
                     [fields]="form"  (change)="onFileChange($event)"
                     (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle">

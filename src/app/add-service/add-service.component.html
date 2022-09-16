@@ -1,0 +1,52 @@
+<div class="tab-content-new">
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link active" id="about-tab" data-bs-toggle="tab"
+                data-bs-target="#about-tab-pane" type="button" role="tab"
+                aria-controls="about-tab-pane" aria-selected="true">ABOUT</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="pre-tab" data-bs-toggle="tab"
+                data-bs-target="#pre-tab-pane" type="button" role="tab"
+                aria-controls="pre-tab-pane" aria-selected="false">PRE-TREATMENT</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="post-tab" data-bs-toggle="tab"
+                data-bs-target="#post-tab-pane" type="button" role="tab"
+                aria-controls="post-tab-pane" aria-selected="false">POST-TREATMENT</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="images-tab" data-bs-toggle="tab"
+                data-bs-target="#images-tab-pane" type="button" role="tab"
+                aria-controls="images-tab-pane" aria-selected="false">IMAGES</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="videos-tab" data-bs-toggle="tab"
+                data-bs-target="#videos-tab-pane" type="button" role="tab"
+                aria-controls="videos-tab-pane" aria-selected="false">VIDEOS</a>
+        </li>
+    </ul>
+    <div class="tab-content border" id="myTabContent">
+        <div class="tab-pane fade show active" id="about-tab-pane" role="tabpanel"
+            aria-labelledby="about-tab" tabindex="0">
+
+            <app-about></app-about>            
+        </div>
+        <div class="tab-pane fade show" id="pre-tab-pane" role="tabpanel"
+            aria-labelledby="pre-tab" tabindex="0">
+            <app-pre-treatment></app-pre-treatment>
+        </div>
+        <div class="tab-pane fade show" id="post-tab-pane" role="tabpanel"
+            aria-labelledby="post-tab" tabindex="0">
+            <app-post-treatment></app-post-treatment>
+        </div>
+        <div class="tab-pane fade show" id="images-tab-pane" role="tabpanel"
+            aria-labelledby="images-tab" tabindex="0">
+            <app-images></app-images>
+        </div>
+        <div class="tab-pane fade show" id="videos-tab-pane" role="tabpanel"
+            aria-labelledby="videos-tab" tabindex="0">
+            <app-videos></app-videos>
+        </div>
+    </div>
+</div>             

@@ -1,0 +1,46 @@
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="getModal"
+  tabindex="-1"
+  aria-labelledby="viewModalLabel"
+  aria-hidden="true"
+  #getModal
+>
+  <div class="modal-dialog modal-xs modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          LAB TEST
+        </h5>
+        <button
+          type="button"
+          #closebuttonl
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <dynamic-form-builder
+            *ngFor="let form of forms"
+            [fields]="form"
+            (onSubmit)="SubmitData($event)"
+            (change)="onFileChange($event)"
+            [submitButtonTitle] = "submitButtonTitle"
+          >
+          </dynamic-form-builder>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end modal -->
+
+<div class="row mt-12 px-50">
+  <h5 class="card-title">Investigation</h5>
+  <br class="clear"/>
+
+  <a type="button" class="btn-outline-primary float-end"
+  data-bs-toggle="modal" data-bs-target="#getModal"><i class="bi bi-plus-lg"></i>
+  Add LAB TEST</a>
+</div>

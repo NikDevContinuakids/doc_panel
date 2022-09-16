@@ -1,37 +1,93 @@
-<dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds" (onSubmit)="searchData($event)">
-</dynamic-search-builder> 
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="dynamicCModal"
+  tabindex="-1"
+  aria-labelledby="viewModalLabel"
+  aria-hidden="true"
+  #viewModal
+>
+  <div class="modal-dialog modal-xs modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ headerName }}
+        </h5>
+        <button
+          type="button"
+          #closebuttonl
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <!-- <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner> -->
+        <app-patient-files-upload></app-patient-files-upload>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end modal -->
+
+<dynamic-search-builder
+  *ngFor="let flds of searchflds"
+  [fields]="flds"
+  (onSubmit)="searchData($event)"
+>
+</dynamic-search-builder>
 <div class="col-12">
-  <h4>Patient Files
-    <button type="button" class="btn btn-outline-primary float-end btn-sm" [queryParams]="{PID:PID}"  [routerLink]="['/patient-files-upload']"><i
-        class="bi bi-plus-lg"></i> Add</button>
+  <h4>
+    Patient Files
+    <!-- <button type="button" class="btn btn-outline-primary float-end btn-sm" [queryParams]="{PID:PID}"
+    [routerLink]="['/patient/patient-files-upload']"><i
+        class="bi bi-plus-lg"></i> Add</button> -->
+    <a
+      type="button"
+      data-bs-toggle="modal"
+      data-bs-target="#dynamicCModal"
+      class="btn btn-outline-primary float-end btn-sm"
+      ><i class="bi bi-plus-lg"></i> Add</a
+    >
     <br class="clear" />
-  </h4> 
-  <br /> 
+  </h4>
+  <br />
   <div class="table-responsive">
     <table class="table table-bordered textwrap mb-0">
       <thead>
         <tr class="table-dark">
-          <th scope="col" *ngFor="let columnName of columnData">{{columnName}}</th>
+          <th scope="col" *ngFor="let columnName of columnData">
+            {{ columnName }}
+          </th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let data of rowData">
           <td *ngFor="let column of columnData">{{ data[column] }}</td>
-        <td>
-          <a id="btndownload" class="text-primary" data-toggle="tooltip" title="Download"
-          (click)="DownloadFile(data.ID)"><i class="bi bi-download"></i></a>
-          &nbsp;      
-          <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete"
-          (click)="DeleteRow(data.ID)"> <i class="bi bi-trash"></i></a>
-          &nbsp; 
-        </td>
-        </tr>  
-      </tbody> 
-    </table> 
-  </div> 
-</div> 
-
-
-
- 
+          <td>
+            <a
+              id="btndownload"
+              class="text-primary"
+              data-toggle="tooltip"
+              title="Download"
+              (click)="DownloadFile(data.ID)"
+              ><i class="bi bi-download"></i
+            ></a>
+            &nbsp;
+            <a
+              id="btndelete"
+              class="text-danger"
+              data-toggle="tooltip"
+              title="Delete"
+              (click)="DeleteRow(data.ID)"
+            >
+              <i class="bi bi-trash"></i
+            ></a>
+            &nbsp;
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -16,7 +16,7 @@
     <button
       type="button"
       class="btn btn-outline-primary float-end btn-sm mx-2"
-      [routerLink]="['/doctor-registration']"
+      [routerLink]="['/master/doctor-registration']"
     >
       <i class="bi bi-plus-lg"></i> Add Doctor Details
     </button>
@@ -24,13 +24,12 @@
     <button
       type="button"
       class="btn btn-outline-primary btn-sm float-end"
-      [routerLink]="['/appointments-details']"
+      [routerLink]="['/doctor/doctor-appointment-dashboard']"
     >
       <i class="bi bi-calendar-check"></i> All Appointments
     </button>
     <br class="clear" />
   </h4>
-  <br />
   <div class="table-responsive">
     <table class="table table-bordered textwrap mb-0">
       <thead>
@@ -50,7 +49,7 @@
               class="text-primary"
               data-toggle="tooltip"
               title="Edit Doctor Details"
-              [routerLink]="['/doctor-registration']"
+              [routerLink]="['/master/doctor-registration']"
               [queryParams]="{ID: data.ID}"
             >
               <i class="bi bi-pencil-square"></i>
@@ -61,7 +60,7 @@
               class="text-success"
               data-toggle="tooltip"
               title="Add Doctor Practice Details"
-              [routerLink]="['/doctor-practice-details']"
+              [routerLink]="['/master/doctor-practice-details']"
               [queryParams]="{ID: data.ID}"
             >
               <i class="bi bi-plus-circle"></i>

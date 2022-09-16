@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { PatientregistrationService } from '../common/services/patient-registration.service';
 import { ActivatedRoute } from '@angular/router';
+import { ApiService } from '../common/services/api.service';
+import { NgToastService } from 'ng-angular-popup';
 
 @Component({
   selector: 'app-add-credit',
@@ -12,11 +14,13 @@ export class AddCreditComponent implements OnInit {
   public forms: any[] = [];
   title: string;
   submitButtonTitle: string;
-  ID: string; 
-  PID: string; 
+  ID: string;
+  PID: string;
   constructor(
     private patientService: PatientregistrationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toast: NgToastService,
+
   ) {}
 
   ngOnInit() {
@@ -37,31 +41,37 @@ export class AddCreditComponent implements OnInit {
   }
 
   EditData(ID) {
-      this.patientService.getCreditEditForm(ID).subscribe(response => { 
-      this.forms.push(response['result']);  
+      this.patientService.getCreditEditForm(ID).subscribe(response => {
+      this.forms.push(response['result']);
     });
   }
-     
+
   getFormFields() {
     this.patientService.AddCreditForm().subscribe(data => {
       this.forms.push(data['result']);
-      //alert(JSON.stringify(data['result']));       
     });
   }
-     
-  SubmitData(data) {   
-    if (this.ID != null && this.ID != undefined && this.ID != "") {  
+
+  SubmitData(data) {
+    if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["ID"] =this.ID;
-      this.patientService.AddPatientCredit(data).subscribe(response => {  
-        alert(response.msg);       
-      });     
-    }  
-    else{  
+      this.patientService.AddPatientCredit(data).subscribe(response => {
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
+      });
+    }
+    else{
       data["PID"] =this.PID;
-      this.patientService.AddPatientCredit(data).subscribe(response => {  
-        alert(response.msg);       
-      });  
-    }      
-  } 
-}   
-  
+      this.patientService.AddPatientCredit(data).subscribe(response => {
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
+      });
+    }
+  }
+}

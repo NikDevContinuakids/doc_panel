@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { historyService } from '../common/services/history.service';
 import { ActivatedRoute } from '@angular/router';
+import { ApiService } from '../common/services/api.service';
+import { NgToastService } from 'ng-angular-popup';
 @Component({
   selector: 'app-visitreason',
   templateUrl: './visitreason.component.html',
-  styleUrls: ['./visitreason.component.scss']
+  styleUrls: ['./visitreason.component.scss'],
 })
 export class VisitreasonComponent implements OnInit {
   public forms: any[] = [];
@@ -14,58 +16,63 @@ export class VisitreasonComponent implements OnInit {
   submitButtonTitle: string;
   constructor(
     private histservice: historyService,
-    private route: ActivatedRoute
-  ) { }
+    private route: ActivatedRoute,
+    private toast: NgToastService,
+  ) {}
 
   ngOnInit() {
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.subscribe((params) => {
       this.ID = params['ID'];
       this.PID = params['PID'];
-      if (this.ID != null && this.ID != undefined && this.ID != "") {
+      if (this.ID != null && this.ID != undefined && this.ID != '') {
         this.EditData(this.ID);
         this.title = 'Edit Reason';
         this.submitButtonTitle = 'Update';
-      }
-      else {
+      } else {
         this.getFormFields();
         this.title = 'Add Reason';
         this.submitButtonTitle = 'Submit';
       }
-    })
+    });
   }
 
   EditData(ID) {
-    //   this.histservice.getRoomEditForm(ID).subscribe(response => { 
-    //   this.forms.push(response['result']);  
+    // this.histservice.getRoomEditForm(ID).subscribe((response) => {
+    //   this.forms.push(response['result']);
     // });
   }
 
   getFormFields() {
-    this.histservice.getVisitReasonForm().subscribe(data => {
+    this.histservice.getVisitReasonForm().subscribe((data) => {
       this.forms.push(data['result']);
-      //alert(JSON.stringify(data['result'])); 
     });
   }
 
   SubmitData(data) {
-    if (this.ID != null && this.ID != undefined && this.ID != "") {
-      data["ID"] = this.ID;
-      this.histservice.submitVisitReasonForm(data).subscribe(response => {
-        alert(response.msg);
+    if (this.ID != null && this.ID != undefined && this.ID != '') {
+      data['ID'] = this.ID;
+      this.histservice.submitVisitReasonForm(data).subscribe((response) => {
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
+        document.getElementById('closebuttonl').click();
       });
-    }
-    else {
-      if (this.PID != null && this.PID != undefined && this.PID != "") {
-        data["PID"] = this.PID;
+    } else {
+      if (this.PID != null && this.PID != undefined && this.PID != '') {
+        data['PID'] = this.PID;
+      } else {
+        data['PID'] = '1';
       }
-      else {
-        data["PID"] = "1";
-      }
-      this.histservice.submitVisitReasonForm(data).subscribe(response => {
-        alert(response.msg);
+      this.histservice.submitVisitReasonForm(data).subscribe((response) => {
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
+        document.getElementById('closebuttonl').click();
       });
-
     }
   }
 }
-

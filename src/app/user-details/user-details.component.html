@@ -1,0 +1,69 @@
+<dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds"
+(onSubmit)="searchData($event)">
+</dynamic-search-builder>
+
+
+<div class="col-12">
+  <h4>User Details
+    <button type="button" class="btn btn-outline-primary float-end btn-sm"
+    [routerLink]="['/CRM/add-user']"><i class="bi bi-plus-lg"></i> Add</button>
+    <br class="clear"/>
+  </h4>
+  <br/>
+  <div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-dark">
+          <th scope="col" *ngFor="let columnName of columnData">
+            {{ columnName }}
+          </th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let data of rowData; let i = index"
+        >
+        <td
+        *ngFor="let columnName of columnData; let ind = index"
+      >
+      <span>{{data[columnName]}}</span>
+      </td>
+      <td>
+        <a
+          id="btnedit"
+          class="text-primary"
+          data-toggle="tooltip"
+          title="Edit"
+          [routerLink]="['/CRM/add-user']"
+          [queryParams]="{ ID: data['Id'] }"
+        >
+          <i class="bi bi-pencil-square"></i>
+        </a>
+        &nbsp;
+        <a
+          id="btndelete"
+          class="text-danger"
+          data-toggle="tooltip"
+          title="Delete"
+          (click)="deleteUserDetails(data['Id'])"
+        >
+          <i class="bi bi-trash"></i></a>
+        &nbsp;
+        <a
+          id="btnActive"
+          [ngClass]="data['Status'] ? 'text-danger' : 'text-success'"
+          data-toggle="tooltip"
+          title="Active"
+          (click)="changeUserStatus(data['Id'])"
+        >
+        <i class="bi bi-check-circle" *ngIf="!data['Status']"></i>
+        <i class="bi bi-x-circle" *ngIf="data['Status']"></i>
+      </a>
+        &nbsp;
+      </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </div>

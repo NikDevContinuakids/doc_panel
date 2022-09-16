@@ -1,52 +1,66 @@
-import { Component, DebugElement, EventEmitter, Input, Output } from "@angular/core";
-import { FormControl, FormGroup, Validators } from "@angular/forms";
-import { BehaviorSubject } from "rxjs";
+import {
+  Component,
+  DebugElement,
+  EventEmitter,
+  Input,
+  Output,
+} from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { BehaviorSubject } from 'rxjs';
 
 @Component({
-  selector: "dynamic-search-builder",
+  selector: 'dynamic-search-builder',
   template: `
     <form
       (ngSubmit)="searchData($event)"
       [formGroup]="form"
-      class="form-horizontal">
+      class="form-horizontal"
+    >
       <div class="col-12">
-      <div class="card mb-4 rounded-3 shadow-sm p-0">
-      <div class="card-header py-3 bg-light">
-      <h6 class="my-0 fw-normal arrowicons" data-bs-toggle="collapse" data-bs-target="#collapseSearchbox" aria-expanded="true" aria-controls="collapseSearchbox">Search</h6>
+        <div class="card mb-4 rounded-3 shadow-sm p-0">
+          <div class="card-header py-3 bg-light">
+            <h6
+              class="my-0 fw-normal arrowicons"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapseSearchbox"
+              aria-expanded="false"
+              aria-controls="collapseSearchbox"
+            >
+              Search
+            </h6>
+          </div>
+          <div class="card-body collapse" id="collapseSearchbox">
+            <div class="row">
+              <div *ngFor="let field of fields" class="mb-3 col-md-2">
+                <field-builder [field]="field" [form]="form"></field-builder>
+              </div>
+            </div>
+            <hr />
+            <div class="col-12 text-end">
+              <button type="submit" class="btn btn-primary me-2">Search</button>
+              <button type="Reset" class="btn btn-danger">Reset</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card-body collapse show" id="collapseSearchbox">
-  <div class="row">
-      <div *ngFor="let field of fields" class="mb-3 col-md-2">
-        <field-builder [field]="field" [form]="form"></field-builder>
-      </div>
-</div>
-<hr/>
-<div class="col-12 text-end">
-  <button type="submit" class="btn btn-primary me-2">Search</button>
-  <button type="Reset" class="btn btn-danger">Reset</button>
-</div>
-</div>
-</div>
-</div>
-</form>
+    </form>
   `,
 })
-
 export class DynamicSearchBuilderComponent {
   @Output() onSubmit = new EventEmitter();
   @Input() fields: any[] = [];
   form: FormGroup;
   @Input() events = new BehaviorSubject(0);
 
-  constructor() { }
+  constructor() {}
 
   ngOnInit() {
     debugger;
     const fieldsCtrls = {};
     for (const f of this.fields) {
-      if (f.type !== "checkbox") {
+      if (f.type !== 'checkbox') {
         fieldsCtrls[f.name] = new FormControl(
-          f.value || "",
+          f.value || '',
           this.bindValidations(f.validations || [])
         );
       } else {
@@ -60,15 +74,14 @@ export class DynamicSearchBuilderComponent {
 
     this.form = new FormGroup(fieldsCtrls);
     this.events.subscribe((data) => {
-      this.form.patchValue({
-      });
+      this.form.patchValue({});
     });
   }
 
   bindValidations(validations: any) {
     if (validations.length > 0) {
       const validList = [];
-      validations.forEach(valid => {
+      validations.forEach((valid) => {
         validList.push(valid.validator);
       });
       return Validators.compose(validList);
@@ -87,7 +100,7 @@ export class DynamicSearchBuilderComponent {
   }
 
   validateAllFormFields(formGroup: FormGroup) {
-    Object.keys(formGroup.controls).forEach(field => {
+    Object.keys(formGroup.controls).forEach((field) => {
       const control = formGroup.get(field);
       control.markAsTouched({ onlySelf: true });
     });
@@ -96,7 +109,4 @@ export class DynamicSearchBuilderComponent {
   ngDistroy() {
     this.events.unsubscribe();
   }
-
 }
-
-

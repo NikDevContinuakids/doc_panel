@@ -1,0 +1,152 @@
+<!-- Modal -->
+<div class="modal fade" id="dynamicCompModal" tabindex="-1" aria-labelledby="dynamicCompModalLabel" aria-hidden="true"
+    #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Broadcast
+                </h5>
+                <button type="button" #closebuttonl class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-5">
+                <dynamic-form-builder
+                  *ngFor="let form of forms"
+                  [fields]="form"
+                  (onSubmit)="SubmitData($event)"
+                  [submitButtonTitle] = "submitButtonTitle"
+                >
+                </dynamic-form-builder>
+              </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+
+
+<div class="row g-4">
+  <div class="col-md-3 fullheight px-0">
+    <div
+    class="nav flex-column nav-pills"
+    id="v-pills-tab"
+    role="tablist"
+    aria-orientation="vertical"
+  >
+    <button
+      *ngFor="let item of MenuItem"
+      class="nav-link"
+      [attr.id]="item['MenuID']"
+      data-bs-toggle="pill"
+      [attr.data-bs-target]="'#' + item['target']"
+      [attr.type]="item['type']"
+      role="tab"
+      [attr.aria-controls]="item['target']"
+      aria-selected="false"
+    >
+      {{ item["label"] }}
+    </button>
+  </div>
+  </div>
+
+  <div class="col-md-9">
+    <div class="tab-content" id="v-pills-tabContent">
+      <div
+        class="tab-pane fade"
+        id="v-pills-dashboard"
+        role="tabpanel"
+        aria-labelledby="v-pills-dashboard-tab"
+        tabindex="0"
+      >
+        <h4>Dashboard</h4>
+        <div class="row g-4 card-01-design mb-5 mt-2">
+          <div class="col-sm-6 col-md-4" *ngFor="let field of fields">
+            <!-- (click)="addModelHeader(field.label)" -->
+            <a data-bs-toggle="modal">
+              <div class="card h-100">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <h2>
+                        <small>{{ field.label }}</small><br />
+                        <small class="text-muted">{{field.linkTitle}}</small>
+                      </h2>
+
+                    </div>
+                    <div class="col-md-6">
+                      <h5 class="card-title"><i class="text-right" [ngClass]="field.className"></i></h5>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="v-pills-broadcast"
+        role="tabpanel"
+        aria-labelledby="v-pills-broadcast-tab"
+        tabindex="0"
+      >
+        <div class="col-12">
+          <h4>
+            Broadcast Details
+            <button
+              type="button"
+              class="btn btn-outline-primary float-end btn-sm"
+              data-bs-toggle="modal"
+              data-bs-target="#dynamicCompModal"
+            >
+              <i class="bi bi-plus-lg"></i> Add
+            </button>
+            <br class="clear"/>
+          </h4>
+          <div class="table-responsive">
+            <table class="table table-bordered textwrap mb-0">
+              <thead>
+                <tr class="table-dark">
+                  <th scope="col" *ngFor="let columnName of columnData">
+                    {{ columnName }}
+                  </th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let data of rowData">
+                  <td *ngFor="let columnName of columnData">{{ data[columnName] }}</td>
+                  <td>
+                    <a
+                      id="btnedit"
+                      class="text-primary"
+                      data-toggle="tooltip"
+                      title="Edit"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dynamicCompModal"
+                      (click)="getEditBroadcastForm(data.Id)"
+                    >
+                      <i class="bi bi-pencil-square"></i>
+                    </a>&nbsp;
+                    <a
+                      id="btndelete"
+                      class="text-danger"
+                      data-toggle="tooltip"
+                      title="Delete"
+                      (click)="deleteBroadcast(data.Id)"
+                    >
+                      <i class="bi bi-trash"></i
+                    ></a>&nbsp;
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

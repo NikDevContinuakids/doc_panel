@@ -1,0 +1,64 @@
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+        <thead>
+            <!-- <thead *ngFor="let form of forms" [fields]="form"> -->
+            <dynamic-form-builder *ngFor="let form of forms" [fields]="form">
+            </dynamic-form-builder>
+            <!-- <tr class="table-info">
+                <th scope="col" *ngFor="let columnName of columnData">
+                    {{columnName.headername}}</th>
+                <th>
+                    <button>
+                        <a (click)="openModal('Category')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"><i class="bi bi-plus-circle"></i></a>
+                    </button>
+                </th>
+            </tr> -->
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>
+
+
+<div class="table-responsive">
+    <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('Category')"  data-bs-toggle="modal" data-bs-target="#dynamicCompModal">
+            <i class="bi bi-plus-lg"></i>Add
+    </button>
+    <table class="table table-bordered textwrap mb-0">
+        <thead>
+            <tr class="table-dark">
+                <th *ngFor="let columns of columnData;">
+                    {{columns}}
+                </th>
+                <th>
+                    Action
+                </th>
+                <!-- <th *ngFor="let columns of columnData; let i = index;">{{columns}}
+                    <button *ngIf="i == (columnData.length - 1)" class="float-end">
+                        <a (click)="openModal('Category')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"><i class="bi bi-plus-circle"></i></a>
+                    </button>
+                </th> -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let rows of rowData; ">
+                <td *ngFor="let columns of columnData; let ind = index;">{{rows[columns]}}</td>
+                <td>
+                    <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"
+                        [routerLink]="['/ProductAndService/add-category']">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                &nbsp;
+                <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteOrganiationDetails(rows['Id'])"> <i class="bi bi-trash"></i></a>
+                &nbsp;
+                <a id="btnActive" *ngIf="rows['Active']" class="text-danger" data-toggle="tooltip" title="Active" (click)="changeUserStatus(rows['Id'])"><i
+                        class="bi bi-x-circle"></i></a>
+                &nbsp;
+                <a id="btnInActive" *ngIf="!rows['Active']" class="text-success" data-toggle="tooltip" title="Inactive" (click)="changeUserStatus(rows['Id'])"><i
+                        class="bi bi-check-circle"></i></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

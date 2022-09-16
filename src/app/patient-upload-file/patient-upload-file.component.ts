@@ -18,7 +18,7 @@ export class PatientUploadFileComponent implements OnInit {
   PID: string;
   myFiles: any[] = [];
   formData: any;
-  
+
   constructor(
     private PatientUploadFilesboxService: PatientUploadFilesService,
     private route: ActivatedRoute,
@@ -43,7 +43,6 @@ export class PatientUploadFileComponent implements OnInit {
   }
 
   onFileChange(event: any) {
-    debugger;
     let fileFormate = '';
     let fileformat = ['csv', 'xls', 'xlsx', 'pdf', 'jpg', 'jpeg', 'gif'];
     for (var i = 0; i < event.target.files.length; i++) {
@@ -55,17 +54,12 @@ export class PatientUploadFileComponent implements OnInit {
   }
 
   SubmitData(data) {
-    debugger;
-    //alert(JSON.stringify(data));
-    //alert(this.myFiles.length);   
     this.formData = new FormData();
     this.formData.append('PID', this.PID);
     for (var i = 0; i < this.myFiles.length; i++) {
       this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
     }
-    // alert(this.formData);
     this.PatientUploadFilesboxService.submitPatientUploadFiles(this.formData).subscribe(response => {
-      // alert(response.msg);
       if (response.msg) {
         this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
       } else {

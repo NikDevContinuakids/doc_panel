@@ -17,6 +17,10 @@ export class DoctorService {
     return this.apiService.post(DoctorConstants.API.submitData, request);
   }
 
+  public submitDoctorPatientServiceData(request: any): any {
+    return this.apiService.post(DoctorConstants.API.submitDoctorPatientServiceData, request);
+  }
+
   public editDoctorDetails(request: any): any {
     return this.apiService.post(DoctorConstants.API.editDoctorDetails, request);
   }
@@ -43,5 +47,45 @@ export class DoctorService {
 
   public getSearchDoctorForm(): any {
     return this.apiService.get(DoctorConstants.API.getSearchDoctorForm);
+  }
+
+  public getAllAppointment(): any {
+    return this.apiService.get(DoctorConstants.API.getAllAppointment);
+  }
+  public getSearchAllAppointment(): any {
+    return this.apiService.get(DoctorConstants.API.getSearchAllAppointment);
+  }
+
+  public getAllAppointmentDetail(request: any): any {
+    return this.apiService.post(DoctorConstants.API.getAllAppointmentDetail, request);
+  }
+
+  public cancelAppointment(request: any): any {
+    return this.apiService.post(DoctorConstants.API.cancelAppointment, request);
+  }
+  public checkInAppointment(request: any): any {
+    return this.apiService.post(DoctorConstants.API.checkInAppointment, request);
+  }
+  public checkOutAppointment(request: any): any {
+    return this.apiService.post(DoctorConstants.API.checkOutAppointment, request);
+  }
+  public copyAppointment(request: any): any {
+    return this.apiService.post(DoctorConstants.API.copyAppointment, request);
+  }
+  public getDoctorMenu(): any {
+    return this.apiService.get(DoctorConstants.API.getDoctorMenu);
+
+  }
+  public getDoctorPatientServiceField(): any {
+    return this.apiService.get(DoctorConstants.API.getDoctorPatientServiceField);
+  }
+  public getServices(): any {
+    return this.apiService.get(DoctorConstants.API.getServices);
+  }
+  public deleteServices(request: any): any {
+    return this.apiService.post(DoctorConstants.API.deleteServices, request);
+  }
+  public editService(request: any): any {
+    return this.apiService.post(DoctorConstants.API.getDoctorPatientServiceField, request);
   }
 }

@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgToastService } from 'ng-angular-popup';
+import { ApiService } from '../common/services/api.service';
 import { OrganisationService } from '../common/services/organisation.service';
 
 @Component({
@@ -22,7 +24,7 @@ export class OrganisationRegistrationComponent implements OnInit {
   constructor(
     private orgService: OrganisationService,
     private route: ActivatedRoute,
-    private router: Router
+    private toast: NgToastService,
   ){}
 
   ngOnInit() {
@@ -189,7 +191,11 @@ export class OrganisationRegistrationComponent implements OnInit {
       data['ID'] = this.id;
 
     this.orgService.submitData(data).subscribe(response => {
-      alert(response.msg);
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }
       // this.router.navigateByUrl('/organisation');
     });
   }

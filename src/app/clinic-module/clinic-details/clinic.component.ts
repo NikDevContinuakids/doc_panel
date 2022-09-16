@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { OrganisationService } from '../../common/services/organisation.service';
 import { ClinicService } from '../../common/services/clinic.service';
+import { ApiService } from 'src/app/common/services/api.service';
+import { NgToastService } from 'ng-angular-popup';
 
 @Component({
   selector: 'app-clinic',
@@ -24,7 +26,8 @@ export class ClinicComponent implements OnInit {
   public searchflds: any[] = [];
 
   constructor(private orgService: OrganisationService,
-    private clinicService: ClinicService) { }
+    private clinicService: ClinicService,
+    private toast: NgToastService,) { }
 
   ngOnInit() {
     this.getClinicDtls();
@@ -48,8 +51,12 @@ export class ClinicComponent implements OnInit {
   deleteClinic(clinicId: any){
     try {
       if(confirm("Are you sure to delete this?")) {
-        this.clinicService.deleteClinic(clinicId).subscribe(data => {
-          alert(data['msg']);
+        this.clinicService.deleteClinic(clinicId).subscribe(response => {
+          if(response.hasOwnProperty('msg')){
+            this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+          } else if(response.hasOwnProperty('err')){
+            this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+          }
           this.getClinicDtls();
         });
       }

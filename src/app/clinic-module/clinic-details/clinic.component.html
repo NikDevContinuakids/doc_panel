@@ -1,8 +1,7 @@
 <dynamic-search-builder
   *ngFor="let flds of searchflds"
   [fields]="flds"
-  (onSubmit)="searchData($event)"
->
+  (onSubmit)="searchData($event)">
 </dynamic-search-builder>
 
 <div class="col-12">
@@ -11,13 +10,12 @@
     <button
       type="button"
       class="btn btn-outline-primary float-end btn-sm"
-      routerLink="/clinic/clinic-registration"
+      routerLink="/master/clinic-registration"
     >
       <i class="bi bi-plus-lg"></i> Add
     </button>
-    <br class="clear" />
+    <br class="clear"/>
   </h4>
-  <br />
   <div class="table-responsive">
     <table class="table table-bordered textwrap mb-0">
       <thead>
@@ -37,12 +35,11 @@
               class="text-primary"
               data-toggle="tooltip"
               title="Edit"
-              [routerLink]="['/clinic/clinic-registration']"
+              [routerLink]="['/master/clinic-registration']"
               [queryParams]="{ ID: data.ID }"
             >
-              <i class="bi bi-pencil-square"></i
-            ></a>
-            &nbsp;
+              <i class="bi bi-pencil-square"></i>
+            </a>&nbsp;
             <a
               id="btndelete"
               class="text-danger"
@@ -51,8 +48,7 @@
               (click)="deleteClinic(data.ID)"
             >
               <i class="bi bi-trash"></i
-            ></a>
-            &nbsp;
+            ></a>&nbsp;
           </td>
         </tr>
       </tbody>

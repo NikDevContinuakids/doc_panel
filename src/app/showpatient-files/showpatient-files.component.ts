@@ -1,7 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { PatientAppointmentService } from '../common/services/PatientAppointments.service';
 import { ActivatedRoute } from '@angular/router';
+import { AdBannerComponent } from '../common/dynamic-contents-files/ad-banner.component';
+import { AdService } from '../common/dynamic-contents-files/ad.service';
+import { AdItem } from '../common/dynamic-contents-files/ad-item';
 
 @Component({
   selector: 'app-showpatient-files',
@@ -11,14 +14,19 @@ import { ActivatedRoute } from '@angular/router';
 
 export class ShowpatientFilesComponent implements OnInit {
   public searchflds: any[] = [];
+  ads: AdItem[] = [];
   public form: FormGroup;
   columnData = [];
   rowData = [];
   PID: string;
   blob: any;
+  headerName = '';
+  @ViewChild(AdBannerComponent) AdBannerCom: AdBannerComponent;
+
   constructor(
     private appointmentService: PatientAppointmentService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private adService: AdService
   ) { }
 
   ngOnInit() {
@@ -26,13 +34,16 @@ export class ShowpatientFilesComponent implements OnInit {
       this.PID = params['PID'];
     });
     this.getPatientFiles(this.PID);
+    this.ads = this.adService.getAds();
   }
 
   getPatientFiles(PID) {
     this.appointmentService.getUploadedFile(PID).subscribe(data => {
-      this.columnData = Object.keys(data['result'][0]);
-      this.columnData.splice(0, 1);
-      this.rowData = data['result'];
+      if(data['result'].length > 0) {
+        this.columnData = Object.keys(data['result'][0]);
+        this.columnData.splice(0, 1);
+        this.rowData = data['result'];
+      }
     });
   }
 
@@ -58,7 +69,11 @@ export class ShowpatientFilesComponent implements OnInit {
     link.download = `${fileName}.${fext}`
     link.click();
   }
-  
+
+  addModelHeader(headerName) {
+    this.headerName = headerName;
+    this.AdBannerCom.loadComponent(headerName);
+  }
 }
 
 

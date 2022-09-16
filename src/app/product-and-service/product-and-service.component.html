@@ -1,0 +1,222 @@
+<!-- <div class="row g-4 p-0">
+    <div class="col-md-3 fullheight px-0">
+        <div>
+            <button
+                *ngFor="let item of products"
+            >
+            {{ item.label }}
+
+            </button>
+        </div>
+    </div>
+</div> -->
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="dynamicCompModal" tabindex="-1" aria-labelledby="dynamicCompModalLabel" aria-hidden="true"
+    #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ headerName }}
+                </h5>
+                <button type="button" #closebuttonl class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+<div class="row g-4">
+    <div class="col-md-3 fullheight px-0">
+        <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <button *ngFor="let item of products" class="nav-link" [attr.id]="item['MenuID']" data-bs-toggle="pill"
+                [attr.data-bs-target]="'#' + item['target']" [attr.type]="item['type']" role="tab"
+                [attr.aria-controls]="item['target']" aria-selected="false">
+                {{item.label}}
+            </button>
+            <!-- <button class="nav-link" id="v-pills-medical-history-tab" data-bs-toggle="pill"
+                data-bs-target="#v-pills-medical-history" type="button" role="tab"
+                aria-controls="v-pills-medical-history" aria-selected="false">
+                Consult Info </button>
+            <button class="nav-link" id="v-pills-history-tab" data-bs-toggle="pill" data-bs-target="#v-pills-history"
+                type="button" role="tab" aria-controls="v-pills-history" aria-selected="false">History</button>
+            <button class="nav-link" id="v-pills-examination-tab" data-bs-toggle="pill"
+                data-bs-target="#v-pills-examination" type="button" role="tab" aria-controls="v-pills-examination"
+                aria-selected="false">Examination</button>
+            <button class="nav-link" id="v-pills-assessments-tab" data-bs-toggle="pill"
+                data-bs-target="#v-pills-assessments" type="button" role="tab" aria-controls="v-pills-assessments"
+                aria-selected="false">Assessments</button>
+            <button class="nav-link" id="v-pills-session-tab" data-bs-toggle="pill" data-bs-target="#v-pills-session"
+                type="button" role="tab" aria-controls="v-pills-session" aria-selected="false">Session Notes</button>
+            <button class="nav-link" id="v-pills-files-tab" data-bs-toggle="pill" data-bs-target="#v-pills-files"
+                type="button" role="tab" aria-controls="v-pills-files" aria-selected="false">Files</button>
+            <button class="nav-link" id="v-pills-diagnosis-tab" data-bs-toggle="pill"
+                data-bs-target="#v-pills-diagnosis" type="button" role="tab" aria-controls="v-pills-diagnosis"
+                aria-selected="false">Provisional Diagnosis</button> -->
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="tab-content" id="v-pills-tabContent">
+            <!-- <div class="tab-pane fade" role="tabpanel" tabindex="0">
+                <div class="tab-content-new">
+                    <div class="tab-content border" id="myTabContent">
+                        <div class="tab-pane fade show active" id="profile-tab-pane" role="tabpanel"
+                            aria-labelledby="profile-tab" tabindex="0">
+
+                            <div class="list-group w-auto">
+                                <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3"
+                                    aria-current="true">
+                                    <div class="d-flex gap-2 w-100 justify-content-between">
+                                        <div>
+                                            <h6 class="mb-0">List group item heading</h6>
+                                            <p class="mb-0 opacity-75">Some placeholder content in a paragraph.</p>
+                                        </div>
+                                        <small class="text-nowrap"><span class="bg-info px-2 py-2 text-white">09 August
+                                                2022</span></small>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="past-consults-tab-pane" role="tabpanel"
+                            aria-labelledby="past-consults-tab" tabindex="0">Past Consults</div>
+                    </div>
+                </div>
+            </div> -->
+            <div class="tab-pane fade" id="v-pills-services" role="tabpanel" aria-labelledby="v-pills-services-tab"
+                tabindex="0">
+                <div class="tab-content-new">
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="categories-tab" data-bs-toggle="tab"
+                                data-bs-target="#categories-tab-pane" type="button" role="tab"
+                                aria-controls="categories-tab-pane" aria-selected="true">CATEGORIES</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="services-tab" data-bs-toggle="tab"
+                                data-bs-target="#services-tab-pane" type="button" role="tab"
+                                aria-controls="services-tab-pane" aria-selected="false">SERVICES</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content border" id="myTabContent">
+                        <div class="tab-pane fade show active" id="categories-tab-pane" role="tabpanel"
+                            aria-labelledby="categories-tab" tabindex="0">
+                            <!-- <app-add-category></app-add-category> -->
+                            <app-categories (addModelHeader)="addModelHeader($event)"></app-categories>
+                        </div>
+                        <div class="tab-pane fade show" id="services-tab-pane" role="tabpanel"
+                            aria-labelledby="services-tab" tabindex="0">
+                            <app-services (addModelHeader)="addModelHeader($event)"></app-services>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="v-pills-products" role="tabpanel" aria-labelledby="v-pills-products-tab"
+                tabindex="0">
+                <div class="tab-content-new">
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="productCategories-tab" data-bs-toggle="tab"
+                                data-bs-target="#productCategories-tab-pane" type="button" role="tab"
+                                aria-controls="productCategories-tab-pane" aria-selected="true">CATEGORIES</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="products-tab" data-bs-toggle="tab"
+                                data-bs-target="#products-tab-pane" type="button" role="tab"
+                                aria-controls="products-tab-pane" aria-selected="false">PRODUCTS</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content border" id="myTabContent">
+                        <div class="tab-pane fade show active" id="productCategories-tab-pane" role="tabpanel"
+                            aria-labelledby="productCategories-tab" tabindex="0">
+                            <!-- <app-add-category></app-add-category> -->
+                            <app-categories (addModelHeader)="addModelHeader($event)"></app-categories>
+                        </div>
+                        <div class="tab-pane fade show" id="products-tab-pane" role="tabpanel"
+                            aria-labelledby="products-tab" tabindex="0">
+                            <app-products (addModelHeader)="addModelHeader($event)"></app-products>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="v-pills-promotions" role="tabpanel" aria-labelledby="v-pills-promotions-tab"
+                tabindex="0">
+                <app-promotions (addModelHeader)="addModelHeader($event)"></app-promotions>
+            </div>
+            <!-- <div class="tab-pane fade" id="v-pills-promotions" role="tabpanel" aria-labelledby="v-pills-promotions-tab"
+                tabindex="0">
+                <div class="tab-content-new">
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="promotions-tab" data-bs-toggle="tab"
+                                data-bs-target="#promotions-tab-pane" type="button" role="tab"
+                                aria-controls="promotions-tab-pane" aria-selected="true">PROMOTIONS</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content border" id="myTabContent">
+                        <div class="tab-pane fade show active" id="promotions-tab-pane" role="tabpanel"
+                            aria-labelledby="promotions-tab" tabindex="0">                            
+                            <app-promotions (addModelHeader)="addModelHeader($event)"></app-promotions>
+                        </div>
+                    </div>
+                </div>     
+                <div
+                class="tab-pane fade"
+                id="v-pills-history"
+                role="tabpanel"
+                aria-labelledby="v-pills-history-tab"
+                tabindex="0"
+              >
+                <app-history (addModelHeader)="addModelHeader($event)"></app-history>
+              </div>
+            </div> -->
+            <div class="tab-pane fade" id="v-pills-packages" role="tabpanel" aria-labelledby="v-pills-packages-tab"
+                tabindex="0">
+                <app-product-packages (addModelHeader)="addModelHeader($event)"></app-product-packages>
+            </div>
+            <div class="tab-pane fade" id="v-pills-inventory" role="tabpanel" aria-labelledby="v-pills-inventory-tab"
+                tabindex="0">
+                <!-- <h3 class="d-flex justify-content-center bg-secondary">Hello World</h3> -->
+                <app-inventory (addModelHeader)="addModelHeader($event)"></app-inventory>
+                <div class="tab-content-new">
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="productInventory-tab" data-bs-toggle="tab"
+                                data-bs-target="#productInventory-tab-pane" type="button" role="tab"
+                                aria-controls="productInventory-tab-pane" aria-selected="true">PRODUCTS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="consumables-tab" data-bs-toggle="tab"
+                                data-bs-target="#consumables-tab-pane" type="button" role="tab"
+                                aria-controls="consumables-tab-pane" aria-selected="false">CONSUMABLES</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="equipments-tab" data-bs-toggle="tab" data-bs-target="#equipments-tab-pane" type="button" role="tab"
+                            aria-controls="equipments-tab-pane" aria-selected="false">EQUIPMENTS</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content border" id="myTabContent">         
+                        <div class="tab-pane fade show active" id="productInventory-tab-pane" role="tabpanel"
+                            aria-labelledby="productInventory-tab" tabindex="0">
+                            <app-inventory-products (addModelHeader)="addModelHeader($event)"></app-inventory-products>
+                        </div>
+                        <div class="tab-pane fade show" id="consumables-tab-pane" role="tabpanel"
+                            aria-labelledby="consumables-tab" tabindex="0">
+                            <app-inventory-consumables (addModelHeader)="addModelHeader($event)"></app-inventory-consumables>
+                        </div>
+                        <div class="tab-pane fade show" id="equipments-tab-pane" role="tabpanel"
+                            aria-labelledby="equipments-tab" tabindex="0">
+                            <app-inventory-equipments (addModelHeader)="addModelHeader($event)"></app-inventory-equipments>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

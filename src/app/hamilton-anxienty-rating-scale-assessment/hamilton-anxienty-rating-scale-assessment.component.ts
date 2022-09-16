@@ -16,7 +16,7 @@ export class HamiltonAnxientyRatingScaleAssessmentComponent implements OnInit {
   PID: string;
   title: string;
   submitButtonTitle: string;
-  
+
   constructor(
     private patientAssessmentservice: PatientAssessmentsService,
     private route: ActivatedRoute,
@@ -40,8 +40,8 @@ export class HamiltonAnxientyRatingScaleAssessmentComponent implements OnInit {
   }
 
   EditData(ID) {
-      //   this.histservice.getRoomEditForm(ID).subscribe(response => { 
-      //   this.forms.push(response['result']);  
+      //   this.histservice.getRoomEditForm(ID).subscribe(response => {
+      //   this.forms.push(response['result']);
       // });
   }
   getFormFields() {
@@ -53,7 +53,6 @@ export class HamiltonAnxientyRatingScaleAssessmentComponent implements OnInit {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["PID"] = this.ID;
       this.patientAssessmentservice.submitHARSAssessmentForm(data).subscribe(response => {
-        // alert(response.msg);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{
@@ -69,7 +68,6 @@ export class HamiltonAnxientyRatingScaleAssessmentComponent implements OnInit {
         data["PID"] = "1";
       }
       this.patientAssessmentservice.submitHARSAssessmentForm(data).subscribe(response => {
-        // alert(response.msg);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{

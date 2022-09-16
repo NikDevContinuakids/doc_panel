@@ -1,0 +1,98 @@
+<div class="row g-4">
+  <div class="col-md-4 fullheight px-0">
+    <div class="row g-2 m-1 mt-0 mb-2">
+      <div class="col-md-6 col-6">
+        <div class="newdropdownmaindiv">
+          <button
+            class="btn btn-secondary dropdown-toggle dropdown-toggle-new"
+            type="button"
+            id="dropdownMenu2"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            All Appointments
+          </button>
+          <ul
+            class="dropdown-menu dropdown-menu-new"
+            aria-labelledby="dropdownMenu2"
+          >
+            <li>
+              <button class="dropdown-item active" type="button">
+                All Appointments
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button">
+                Dr. Himani Narula
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button">Dr. Pooja</button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button">Dr. Aarti</button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button">Dr. Reetu</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-6">
+        <input
+          type="text"
+          id="datepicker"
+          class="form-control"
+          placeholder="Select Date"
+        />
+      </div>
+    </div>
+
+    <div class="card cardlinks" *ngFor="let item of patientData">
+      <div class="row g-2 m-0">
+        <div class="col-md-2 col-2">
+          <a [routerLink]="['/doctor/doctor-appointments-details']" [queryParams]="{queryParams: getStringifyObject(item.consultId, item.patientId, 'add')}"
+            ><img
+              [src]="'assets/styles/images/user-icon.png'"
+              class="img-fluid mt-4"
+              [attr.alt]="item.patientName"
+          /></a>
+        </div>
+        <div class="col-md-7 col-7">
+          <a [routerLink]="['/doctor/doctor-appointments-details']" [queryParams]="{queryParams: getStringifyObject(item.consultId, item.patientId, 'add')}">
+            <div class="card-body p-1 mb-0 pb-0">
+              <h5 class="card-title mb-0">{{ item.patientName }}</h5>
+              <p class="card-text mb-1">
+                <small class="text-muted">{{ item.reasonForVisit }}</small>
+              </p>
+              <p class="card-text mb-0">
+                Status: {{ item.status }} <br />
+                <strong>{{ item.doctorName }}</strong>
+              </p>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-3 col-3">
+          <p class="card-text mt-1 text-end">
+            <a href="#" title="Consult ID"
+              ><small class="text-primary">ID: {{ item.consultId }}</small></a
+            >
+          </p>
+          <div class="mt-2 text-end">
+            <a href="#" title="Edit" [routerLink]="['/doctor/doctor-appointments-details']" [queryParams]="{queryParams: getStringifyObject(item.consultId, item.patientId, 'edit')}"
+              ><i class="bi bi-pencil text-primary me-2"></i
+            ></a>
+            <a href="#" title="Delete"
+              ><i class="bi bi-x-circle-fill text-danger me-2"></i
+            ></a>
+          </div>
+        </div>
+        <div class="col-md-12 col-12 text-end">
+          <small>{{ item.visitTimeFrom }} -{{ item.visitTimeTo }}</small> &nbsp;
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8"></div>
+</div>

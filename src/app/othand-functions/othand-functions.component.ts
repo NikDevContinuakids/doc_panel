@@ -50,7 +50,6 @@ export class OTHandFunctionsComponent implements OnInit {
   getFormFields() {
     this.histservice.getOTHandFunctionsForm().subscribe(data => {
       this.forms.push(data['result']);
-      //alert(JSON.stringify(data['result']));
     });
   }
 
@@ -58,13 +57,12 @@ export class OTHandFunctionsComponent implements OnInit {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["ID"] = this.ID;
       this.histservice.submitOTHandFunctionsForm(data).subscribe(response => {
-        // alert(response.err);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:10000});
         }else{
           this.toast.error({detail:"Error Message",summary:response.err,duration:10000});
         }
-
+        document.getElementById('closebuttonl').click();
 
 
         // if(response.err){
@@ -90,29 +88,12 @@ export class OTHandFunctionsComponent implements OnInit {
         data["PID"] = "1";
       }
       this.histservice.submitOTHandFunctionsForm(data).subscribe(response => {
-        // alert(response.err);
-
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{
           this.toast.error({detail:"Error Message",summary:response.err,duration:ApiService.PopupTimeout});
         }
-
-
-        // if(response.err){
-        //   document.getElementById("popup").innerHTML = `
-        // <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        //  <strong>Error</strong>
-        //  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        // </div>
-        // `;
-        // }else
-        // document.getElementById("popup").innerHTML = `
-        // <div class="alert alert-success alert-dismissible fade show" role="alert">
-        //  <strong>Success</strong>
-        //  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        // </div>
-        // `;
+        document.getElementById('closebuttonl').click();
       });
 
     }

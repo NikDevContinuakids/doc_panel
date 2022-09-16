@@ -1,0 +1,68 @@
+<!-- Modal -->
+<div class="modal fade" id="dynamicAddServiceModal" tabindex="-1" aria-labelledby="dynamicCompModalLabel" aria-hidden="true"
+    #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                  Add Service
+                </h5>
+                <button type="button" #closebuttonl class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+             <div class="modal-body">
+             <dynamic-form-builder
+              *ngFor="let form of forms"
+              [fields]="form"
+              [submitButtonTitle]="submitButtonTitle"
+              (onSubmit)="SubmitData($event)"
+            >
+            </dynamic-form-builder>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+
+<div class="col-12">
+  <h4>Service Details
+    <a
+    type="button"
+    data-bs-toggle="modal"
+    data-bs-target="#dynamicAddServiceModal"
+    class="btn btn-outline-primary float-end btn-sm"
+    #addButton
+    ><i class="bi bi-plus-lg"></i> Add</a
+  >
+    <br class="clear" />
+  </h4>
+  <div class="table-responsive" *ngIf="rowData.length > 0">
+  <table class="table table-bordered textwrap mb-0">
+    <thead>
+    <tr class="table-dark">
+      <th scope="col">S. No.</th>
+      <th scope="col" *ngFor="let columnName of columnData">{{columnName}}</th>
+      <th scope="col">Action</th>
+    </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of rowData; let i = index;">
+        <td>{{(i+1)}}</td>
+        <td *ngFor="let columnName of columnData">
+          {{data[columnName]}}
+        </td>
+        <td>
+          <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"
+          (click)="editService(data.ID)">
+            <i class="bi bi-pencil-square"></i>
+          </a>
+          &nbsp;
+          <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteService(data.ID)"> <i class="bi bi-trash"></i></a>
+          &nbsp;
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  </div>
+

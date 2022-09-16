@@ -16,7 +16,7 @@ export class CKASAssessmentComponent implements OnInit {
   submitButtonTitle: string;
   ID: string;
   PID: string;
-  
+
   constructor(
     private patientAssessmentservice: PatientAssessmentsService,
     private route: ActivatedRoute,
@@ -24,25 +24,25 @@ export class CKASAssessmentComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => { 
-      this.ID = params['ID']; 
-      this.PID = params['PID']; 
-      if (this.ID != null && this.ID != undefined && this.ID != "") { 
-        this.EditData(this.ID); 
-        this.title = 'Edit CK Autism Screening'; 
-        this.submitButtonTitle = 'Update'; 
-      } 
-      else { 
+    this.route.queryParams.subscribe(params => {
+      this.ID = params['ID'];
+      this.PID = params['PID'];
+      if (this.ID != null && this.ID != undefined && this.ID != "") {
+        this.EditData(this.ID);
+        this.title = 'Edit CK Autism Screening';
+        this.submitButtonTitle = 'Update';
+      }
+      else {
         this.getFormFields();
         this.title = 'CK Autism Screening';
         this.submitButtonTitle = 'Submit';
-      } 
-    }) 
+      }
+    })
   }
 
   EditData(ID){
-      //   this.histservice.getRoomEditForm(ID).subscribe(response => { 
-    //   this.forms.push(response['result']);  
+      //   this.histservice.getRoomEditForm(ID).subscribe(response => {
+    //   this.forms.push(response['result']);
     // });
   }
 
@@ -57,7 +57,6 @@ export class CKASAssessmentComponent implements OnInit {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["PID"] = this.ID;
       this.patientAssessmentservice.submitCKASAssessmentForm(data).subscribe(response => {
-        // alert(response.msg);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{
@@ -73,7 +72,6 @@ export class CKASAssessmentComponent implements OnInit {
         data["PID"] = "1";
       }
       this.patientAssessmentservice.submitCKASAssessmentForm(data).subscribe(response => {
-        // alert(response.msg);
         if(response.msg){
           this.toast.success({detail:"Success",summary:response.msg,duration:ApiService.PopupTimeout});
         }else{
