@@ -1,4 +1,8 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { AdBannerComponent } from '../common/dynamic-contents-files/ad-banner.component';
+import { AdItem } from '../common/dynamic-contents-files/ad-item';
+import { AdService } from '../common/dynamic-contents-files/ad.service';
+import { ApiService } from '../common/services/api.service';
 import { historyService } from '../common/services/history.service';
 
 @Component({
@@ -8,17 +12,32 @@ import { historyService } from '../common/services/history.service';
 })
 export class ProductPackagesComponent implements OnInit {
   @Output() addModelHeader = new EventEmitter();
+  @ViewChild(AdBannerComponent) AdBannerCom: AdBannerComponent;
+  ads: AdItem[] = [];
+  @ViewChild('closebutton') closebutton;
+
+
   public consult: any[] = [];
   form: any[] = [];
   selectedName: any;
   selectedType: any;
   headerName: string;
 
-  constructor(private histService: historyService) { }
+  constructor(private histService: historyService,
+    private api: ApiService,
+    private adService: AdService
+    ) { }
 
   ngOnInit(): void {
+    this.ads = this.adService.getAds();
     this.getDetails();
-
+    if (this.api.subscription4==undefined) {    
+      this.api.subscription4 = this.api.    
+      invokeFirstComponentFunctionn.subscribe(() => {    
+        this.closePoup();
+        this.getDetails();  
+      });    
+    }   
   }
 
   showData = this.form.values()
@@ -42,7 +61,18 @@ export class ProductPackagesComponent implements OnInit {
     this.headerName = 'View Details'; 
   }
 
-  openModal(headerName) {
-    this.addModelHeader.emit(headerName);
+  // openModal(headerName) {
+  //   this.addModelHeader.emit(headerName);
+  // }
+  openModal(headerName, id) {
+    ApiService.packageEdit.next(id);
+    this.headerName = headerName;
+    this.AdBannerCom.loadComponent(headerName);
+  }
+
+  closePoup() {
+    if (this.closebutton) {
+      this.closebutton.nativeElement.click();
+    }
   }
 }

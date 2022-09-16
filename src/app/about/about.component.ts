@@ -1,283 +1,139 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AdService } from '../common/dynamic-contents-files/ad.service';
+import { ApiService } from '../common/services/api.service';
 import { historyService } from '../common/services/history.service';
-
+import { ServicesComponent } from '../services/services.component';
 @Component({
   selector: 'app-about',
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.scss']
 })
 export class AboutComponent implements OnInit {
+  // @ViewChild('closebutton') closebutton;
+  @Input() childProperty: string;
+
   public forms: any[] = [];
   public form: FormGroup;
   submitButtonTitle: string;
-  id: any;
-  constructor(    private histservice: historyService
-    
+  formData: any;
+  Id: string;
+  title: string;
+
+  myFiles: any[] = [];
+  PID: string;
+    constructor(    private histservice: historyService,private adService: AdService, 
+          private route: ActivatedRoute,
+          private api: ApiService,
+    private router: Router
     ) { }
     columnData :any[] = [];
     rowData :any[] = [];
 
   ngOnInit(): void {
-    this.getFormFields();
-    this.submitButtonTitle = 'Submit';
+    // let myCompOneObj = new ServicesComponent  ( histservice:AdService, ActivatedRoute, historyService);
 
-
-    // this.forms.push([
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": "", 
-    //     "align": "1h", 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "file", 
-    //         "name": "fileCtrl", 
-    //         "formControlName": "fileCtrl", 
-    //         "label": "", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-6"
-    //       }
-    //     ]
-    //   }, 
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": "", 
-    //     "align": "1h", 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "text", 
-    //         "name": "fee", 
-    //         "formControlName": "fee", 
-    //         "label": "Fee", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-4"
-    //       }, 
-    //       {
-    //         "type": "text", 
-    //         "name": "duration", 
-    //         "formControlName": "duration", 
-    //         "label": "Duration", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-4"
-    //       }, 
-    //       {
-    //         "type": "text", 
-    //         "name": "bonus", 
-    //         "formControlName": "bonus", 
-    //         "label": "Loyality Bonus", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-4"
-    //       }
-    //     ]
-    //   }, 
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": "", 
-    //     "align": null, 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "text", 
-    //         "name": "suitedFor", 
-    //         "formControlName": "suitedFor", 
-    //         "label": "Best Suited For", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-12"
-    //       }
-    //     ]
-    //   }, 
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": "", 
-    //     "align": null, 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "text", 
-    //         "name": "categories", 
-    //         "formControlName": "categories", 
-    //         "label": "Categories", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-12"
-    //       }
-    //     ]
-    //   }, 
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": "", 
-    //     "align": null, 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "text", 
-    //         "name": "serviceOptions", 
-    //         "formControlName": "serviceOptions", 
-    //         "label": "Service Options", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-12"
-    //       }
-    //     ]
-    //   }
-    // ])
-
-    // this.forms.push([
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": " ", 
-    //     "align": "1h", 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "file", 
-    //         "name": "fileCtrl", 
-    //         "formControlName": "fileCtrl", 
-    //         "label": " ", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-6"
-    //       }
-    //     ]
-    //   },
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": " ", 
-    //     "align": "2h", 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "text", 
-    //         "name": "fee", 
-    //         "formControlName": "fee", 
-    //         "label": "Fee", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-4"
-    //       },
-    //       {
-    //         "type": "text", 
-    //         "name": "duration", 
-    //         "formControlName": "duration", 
-    //         "label": "Duration", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-4"
-    //       },
-    //       {
-    //         "type": "text", 
-    //         "name": "bonus", 
-    //         "formControlName": "bonus", 
-    //         "label": "Loyality Bonus", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-4"
-    //       }
-    //     ]
-    //   },  
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": "", 
-    //     "align": "1h", 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "text", 
-    //         "name": "suitedFor", 
-    //         "formControlName": "suitedFor", 
-    //         "label": "Best Suited For", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-6"
-    //       }
-    //     ]
-    //   },
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": "", 
-    //     "align": "1h", 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "text", 
-    //         "name": "categories", 
-    //         "formControlName": "categories", 
-    //         "label": "Categories", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-6"
-    //       }
-    //     ]
-    //   },
-    //   {
-    //     "type": "row", 
-    //     "name": "", 
-    //     "formControlName": "", 
-    //     "label": "", 
-    //     "align": "1h", 
-    //     "value": "", 
-    //     "className": "", 
-    //     "childControl": [
-    //       {
-    //         "type": "text", 
-    //         "name": "serviceOptions", 
-    //         "formControlName": "serviceOptions", 
-    //         "label": "Service Options", 
-    //         "align": null, 
-    //         "value": "", 
-    //         "className": "col-sm-6"
-    //       }
-    //     ]
-    //   }
-    // ])
-  }
-  getFormFields() {
-    this.histservice.AddServicesForm().subscribe(data => {
-      this.forms.push(data['result']);
+    ApiService.serviceEdit.subscribe((data: string) => {
+      this.Id = data;
+      this.router.navigate(
+        ['.'],
+        {
+          relativeTo: this.route,
+          queryParams: { Id: data },
+          queryParamsHandling: 'merge'
+        });
     });
+
+   if(!this.Id){
+     this.getFormFields();
+     this.title='Add Service';
+     this.submitButtonTitle = 'Submit';
+   } else {
+    this.title = 'Edit Service';
+    this.submitButtonTitle = 'Update';
+    this.EditData(this.Id);
+   }
+
+
+    
+  }
+EditData(Id){
+  this.histservice.EditServicesForm(Id).subscribe(data => {
+    if (data.hasOwnProperty('result')) {
+      this.forms = [];
+      this.forms.push(data['result']);
+    }
+
+    // alert(JSON.stringify(data['result'])); 
+  });
+}
+
+getFormFields() {
+  this.histservice.AddServicesForm().subscribe(data => {
+    if (data.hasOwnProperty('result')) {
+      this.forms = [];
+      this.forms.push(data['result']);
+    } else if (data.hasOwnProperty('err')) {
+
+    }
+    // alert(JSON.stringify(data['result'])); 
+  });
+}
+
+  onFileChange(event: any) {
+
+    if (event.target.files) {
+      let fileFormate = '';
+      let fileformat = ['csv', 'xls', 'xlsx', 'pdf', 'jpg', 'jpeg', 'gif','png'];
+      for (var i = 0; i < event.target.files.length; i++) {
+        // fileFormate = event.target.files[i].name.split('.')[1];
+        let lastIndex = event.target.files[i].name.lastIndexOf('.');
+        fileFormate = event.target.files[i].name.substring((lastIndex + 1), event.target.files[i].name.length);
+        if (fileformat.includes(fileFormate)) {
+          this.myFiles.push(<File>(event.target as HTMLInputElement).files[i]);
+        }
+      }
+    }
   }
 
   SubmitData(data) {
-    if(this.submitButtonTitle == 'Update')
-      data['ID'] = this.id;
+    debugger;
+    this.formData = new FormData();
+    let obj = {
+      'fee': data.fee,
+      'duration': data.duration,
+      'bonus': data.bonus,
+      'suitedFor':data.suitedFor,
+      'categories':data.categories,
+      'serviceOptions':data.serviceOptions,
+      'Branch':data.Branch,
+      'ID':''
+    }
+    if (this.Id)  
+    obj["ID"] =this.Id;
 
-    this.histservice.AddServicesForm().subscribe(response => {
+    this.formData.append('data', JSON.stringify(obj));
+    if(this.myFiles.length > 0){ 
+    for (var i = 0; i < this.myFiles.length; i++) {
+      this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
+    }
+  } else {
+    this.forms;
+    this.formData.append("files[]", '','');
+  }
+    this.histservice.submitServicesForm(this.formData).subscribe(response => {
       alert(response.msg);
-      // this.router.navigateByUrl('/organisation');
+      this.api.onFirstComponentButtonClick();
+    // ApiService.sendClickEvent();
+    //   let myCompOneObj = new ServicesComponent();
+    //   this.data = myCompOneObj.myFunctionOne();
+      // this.childProperty;
+      // this.getFormFields();
+
+      // if (this.closebutton) {
+      //   this.closebutton.nativeElement.click();
+      // }
     });
   }
 

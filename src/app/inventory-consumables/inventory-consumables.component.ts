@@ -1,4 +1,9 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { AdBannerComponent } from '../common/dynamic-contents-files/ad-banner.component';
+import { AdItem } from '../common/dynamic-contents-files/ad-item';
+import { AdService } from '../common/dynamic-contents-files/ad.service';
+import { ApiService } from '../common/services/api.service';
+import { historyService } from '../common/services/history.service';
 
 @Component({
   selector: 'app-inventory-consumables',
@@ -7,71 +12,54 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 })
 export class InventoryConsumablesComponent implements OnInit {
   @Output() addModelHeader = new EventEmitter();
+  @ViewChild(AdBannerComponent) AdBannerCom: AdBannerComponent;
+  @ViewChild('closebutton') closebutton;
+  ads: AdItem[] = [];
   columnData:any[]=[];
   rowData:any[]=[];
+  headerName: string;
 
-  constructor() { }
+  constructor( private histservice: historyService,
+    private api: ApiService,
+    private adService: AdService
+    ) { }
 
   ngOnInit(): void {
-    this.columnData=[
-      {
-        "headername":"Name"
-      },
-      {
-        "headername":"Unit Type"
-      },
-      {
-        "headername":"Qty. Available"
-      },
-      {
-        "headername":"Qty. Consume"
-      },
-      {
-        "headername":"Loyality %"
-      }
-    ]
-
-    this.rowData=[
-      {
-        "Name":"Mindfull Syrup",
-        "uType":"Bottle",
-        "qtyAvailable":0,
-        "qtyConsume":5,
-        "loyality":0
-      },
-      {
-        "Name":"Syrup2",
-        "uType":"Bottle2",
-        "qtyAvailable":0,
-        "qtyConsume":5,
-        "loyality":0
-      },
-      {
-        "Name":"Syrup3",
-        "uType":"Bottle3",
-        "qtyAvailable":0,
-        "qtyConsume":5,
-        "loyality":0
-      },
-      {
-        "Name":"Syrup4",
-        "uType":"Bottle4",
-        "qtyAvailable":0,
-        "qtyConsume":5,
-        "loyality":0
-      },
-      {
-        "Name":"Syrup5",
-        "uType":"Bottle5",
-        "qtyAvailable":0,
-        "qtyConsume":5,
-        "loyality":0
-      }
-    ]
+    this.ads = this.adService.getAds();
+    this.getTableFields();
+    if (this.api.subsVar==undefined) {    
+      this.api.subsVar = this.api.    
+      invokeFirstComponentFunction.subscribe(() => {    
+        this.closePoup();
+        this.getTableFields();  
+      });    
+    }   
   }
 
-  openModal(headerName){
-    this.addModelHeader.emit(headerName);
+  getTableFields() {
+    this.histservice.getInventoryConsumableDtls().subscribe(data => {
+      this.columnData = Object.keys(data['result'][0]);
+      this.columnData.splice(0,1);
+      this.rowData = data['result'];
+    });
+  }
+
+  openModal(headerName, id) {
+    ApiService.deductQuantity.next(id);
+    this.headerName = headerName;
+    this.AdBannerCom.loadComponent(headerName);
+  }
+
+  openModals(headerName, id) {
+    ApiService.addQuantity.next(id);
+    this.headerName = headerName;
+    this.AdBannerCom.loadComponent(headerName);
+  }
+
+  closePoup() {
+    if (this.closebutton) {
+      this.closebutton.nativeElement.click();
+    }
   }
 
 }

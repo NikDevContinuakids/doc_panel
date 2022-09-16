@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { historyService } from '../common/services/history.service';
 
 @Component({
   selector: 'app-post-treatment',
@@ -9,58 +10,59 @@ import { AbstractControl, FormArray, FormBuilder, FormGroup } from '@angular/for
 export class PostTreatmentComponent implements OnInit {
   public forms: any[] = [];
   public form: FormGroup;
-  constructor( private fb: FormBuilder) {
+  ID: string; 
+  PID: string; 
+  constructor(private histservice: historyService,
+  private fb: FormBuilder) {
     this.form = this.fb.group({
       name: [],
-      phones: this.fb.array([
+      PostTreatment: this.fb.array([
       this.fb.control(null)
       ])
     })
    }
 
   ngOnInit(): void {
-    this.forms.push([
-      {
-        "type": "row", 
-        "name": "", 
-        "formControlName": "phone", 
-        "label": " ", 
-        "align": "1h", 
-        "value": "", 
-        "className": "", 
-        "childControl": [
-          {
-            "type": "text", 
-            "name": "phone", 
-            "formControlName": "phone", 
-            "label": " ", 
-            "align": null, 
-            "value": "", 
-            "className": "col-sm-12"
-          }
-        ]
-      }
-    ])
+    this.getFormFields();
   }
 
-  addPhone(): void {
+  getFormFields() {
+    this.histservice.AddservicePostTreatmentForm().subscribe(data => {
+      this.forms.push(data['result']);
+      // alert(JSON.stringify(data['result'])); 
+    });
+  }
+
+  addForm(): void {
     debugger;
-    (this.form.get('phones') as FormArray).push(
+    (this.form.get('PostTreatment') as FormArray).push(
       this.fb.control(null)
     );
   }
 
-  removePhone(index) {
-    (this.form.get('phones') as FormArray).removeAt(index);
+  removeForm(index) {
+    (this.form.get('PostTreatment') as FormArray).removeAt(index);
   }
-  getPhonesFormControls(): AbstractControl[] {
+  getPostTreatmentFormControls(): AbstractControl[] {
     debugger;
-    return (<FormArray> this.form.get('phones')).controls
+    return (<FormArray> this.form.get('PostTreatment')).controls
   }
 
-  send(values) {
+  send(data) {
     debugger;
-    alert(this.form.value);
+    // alert(this.form.value);
+    if (this.ID != null && this.ID != undefined && this.ID != "") {  
+      data["ID"] =this.ID;
+      this.histservice.submitservicePostTreatment(data).subscribe(response => {  
+        alert(response.msg);       
+      });     
+    }  
+    else{  
+      data["PID"] =this.PID;
+      this.histservice.submitservicePostTreatment(data).subscribe(response => {  
+        alert(response.msg);       
+      });  
+    }      
   }
 
 }

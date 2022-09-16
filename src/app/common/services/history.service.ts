@@ -640,24 +640,33 @@ export class historyService {
     return this.apiService.get(HistoryConstants.API.AddServiceCategoryForm);
   }
 
-  public submitServiceCategoryForm(formData:any):any{
-    return this.apiService.post(HistoryConstants.API.submitServiceCategoryForm,formData)
+  public submitServiceCategoryForm(formData: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitServiceCategoryForm,
+      formData
+    );
   }
 
   public AddServicesForm(): any {
     return this.apiService.get(HistoryConstants.API.AddServicesForm);
   }
 
-  public changeCategoryStatus(request:any):any{
-    return this.apiService.post(HistoryConstants.API.changeCategoryStatus,request)
+  public changeCategoryStatus(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.changeCategoryStatus,
+      request
+    );
   }
 
   public AddServicePackageForms(): any {
     return this.apiService.get(HistoryConstants.API.AddServicePackageForms);
   }
 
-  public submitServicePackageForms(data:any):any{
-    return this.apiService.post(HistoryConstants.API.submitServicePackageForms,data)
+  public submitServicePackageForms(data: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitServicePackageForms,
+      data
+    );
   }
 
   public getServicePackage(): any {
@@ -672,13 +681,190 @@ export class historyService {
     return this.apiService.get(HistoryConstants.API.getServiceCategory);
   }
 
-  public deleteServiceCategory(request:any):any{
-    return this.apiService.post(HistoryConstants.API.deleteServiceCategory,request)
+  public deleteServiceCategory(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.deleteServiceCategory,
+      request
+    );
   }
 
   public submitStutteringHistoryForm(data: any): any {
     return this.apiService.post(
       HistoryConstants.API.submitStutteringHistoryForm,
+      data
+    );
+  }
+  public submitServicePackageVideo(data: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitServicePackageVideo,
+      data
+    );
+  }
+  public submitServicesForm(data: any): any {
+    return this.apiService.post(HistoryConstants.API.submitServicesForm, data);
+  }
+
+  public EditServicesForm(request: any): any {
+    return this.apiService.post(HistoryConstants.API.AddServicesForm, request);
+  }
+  public EditServicePackageForms(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.AddServicePackageForms,
+      request
+    );
+  }
+  public EditServiceCategoryForm(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.AddServiceCategoryForm,
+      request
+    );
+  }
+  public AddproductCatalogCategoryForm(): any {
+    return this.apiService.get(
+      HistoryConstants.API.AddproductCatalogCategoryForm
+    );
+  }
+  public getproductCatalogCategory(): any {
+    return this.apiService.get(HistoryConstants.API.getproductCatalogCategory);
+  }
+  public deleteproductCatalogCategory(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.deleteproductCatalogCategory,
+      request
+    );
+  }
+  public ActivateproductCatalogCategory(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.ActivateproductCatalogCategory,
+      request
+    );
+  }
+  public submitproductCatalogCategoryForm(formData: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitproductCatalogCategoryForm,
+      formData
+    );
+  }
+  public submitproductCatalogForm(formData: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitproductCatalogForm,
+      formData
+    );
+  }
+  public deleteproductCatalog(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.deleteproductCatalog,
+      request
+    );
+  }
+  public getproductCatalogPro(): any {
+    return this.apiService.get(HistoryConstants.API.getproductCatalogPro);
+  }
+  public AddproductCatalogForm(): any {
+    return this.apiService.get(HistoryConstants.API.AddproductCatalogForm);
+  }
+  public editproductCatalogCategoryForm(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.AddproductCatalogCategoryForm,
+      request
+    );
+  }
+  public submitServicePackageImage(formData: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitServicePackageImage,
+      formData
+    );
+  }
+  public EditproductCatalogForm(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.AddproductCatalogForm,
+      request
+    );
+  }
+  public deleteServicePackage(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.deleteServicePackage,
+      request
+    );
+  }
+
+  public getProductMenu(): any {
+    return this.apiService.get(HistoryConstants.API.getProductMenu);
+  }
+  public submitPromotionForm(data: any): any {
+    return this.apiService.post(HistoryConstants.API.submitPromotionForm, data);
+  }
+  public getPromotionsDtls(): any {
+    return this.apiService.get(HistoryConstants.API.getPromotionsDtls);
+  }
+  public AddservicePreTreatmentForm(): any {
+    return this.apiService.get(HistoryConstants.API.AddservicePreTreatmentForm);
+  }
+  public AddservicePostTreatmentForm(): any {
+    return this.apiService.get(
+      HistoryConstants.API.AddservicePostTreatmentForm
+    );
+  }
+  public deletePromotions(request: any): any {
+    return this.apiService.post(HistoryConstants.API.deletePromotions, request);
+  }
+  public submitservicePreTreatment(data: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitservicePreTreatment,
+      data
+    );
+  }
+  public submitservicePostTreatment(data: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitservicePostTreatment,
+      data
+    );
+  }
+  public AddServicePackageVideoLink(): any {
+    return this.apiService.get(HistoryConstants.API.AddServicePackageVideoLink);
+  }
+  public EditPromotionsForms(request: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.AddPromotionsForms,
+      request
+    );
+  }
+  public getServicePro(): any {
+    return this.apiService.get(HistoryConstants.API.getServicePro);
+  }
+  public AddInventoryForm(): any {
+    return this.apiService.get(HistoryConstants.API.AddInventoryForm);
+  }
+  public submitInventoryForm(data: any): any {
+    return this.apiService.post(HistoryConstants.API.submitInventoryForm, data);
+  }
+  public getInventoryProductDtls(): any {
+    return this.apiService.get(HistoryConstants.API.getInventoryMedicalDtls);
+  }
+  public getInventoryConsumableDtls(): any {
+    return this.apiService.get(HistoryConstants.API.getInventoryConsumableDtls);
+  }
+  public getInventoryEquipmentDtls(): any {
+    return this.apiService.get(HistoryConstants.API.getInventoryEquipmentDtls);
+  }
+  public AddQTYInventoryForm(data: any): any {
+    return this.apiService.post(HistoryConstants.API.AddQTYInventoryForm, data);
+  }
+  public DeductQTYInventoryForm(data: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.DeductQTYInventoryForm,
+      data
+    );
+  }
+  public submitAddQTYInventory(data: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitAddQTYInventory,
+      data
+    );
+  }
+  public submitDeductQTYInventory(data: any): any {
+    return this.apiService.post(
+      HistoryConstants.API.submitDeductQTYInventory,
       data
     );
   }

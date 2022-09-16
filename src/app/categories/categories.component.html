@@ -1,18 +1,29 @@
+<!-- Modal -->
+<div class="modal fade" id="dynamicCategoryModal" tabindex="-1" aria-labelledby="dynamicCategoryModalLabel" aria-hidden="true"
+    #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ headerName }}
+                </h5>
+                <button type="button" #closebutton class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+
 <div class="table-responsive">
     <table class="table table-bordered textwrap mb-0">
         <thead>
-            <!-- <thead *ngFor="let form of forms" [fields]="form"> -->
             <dynamic-form-builder *ngFor="let form of forms" [fields]="form">
             </dynamic-form-builder>
-            <!-- <tr class="table-info">
-                <th scope="col" *ngFor="let columnName of columnData">
-                    {{columnName.headername}}</th>
-                <th>
-                    <button>
-                        <a (click)="openModal('Category')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"><i class="bi bi-plus-circle"></i></a>
-                    </button>
-                </th>
-            </tr> -->
+        
         </thead>
         <tbody>
 
@@ -22,7 +33,7 @@
 
 
 <div class="table-responsive">
-    <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('Category')"  data-bs-toggle="modal" data-bs-target="#dynamicCompModal">
+    <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('Category','')"  data-bs-toggle="modal" data-bs-target="#dynamicCategoryModal">
             <i class="bi bi-plus-lg"></i>Add
     </button>
     <table class="table table-bordered textwrap mb-0">
@@ -34,29 +45,25 @@
                 <th>
                     Action
                 </th>
-                <!-- <th *ngFor="let columns of columnData; let i = index;">{{columns}}
-                    <button *ngIf="i == (columnData.length - 1)" class="float-end">
-                        <a (click)="openModal('Category')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"><i class="bi bi-plus-circle"></i></a>
-                    </button>
-                </th> -->
+               
             </tr>
         </thead>
         <tbody>
             <tr *ngFor="let rows of rowData; ">
                 <td *ngFor="let columns of columnData; let ind = index;">{{rows[columns]}}</td>
                 <td>
-                    <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"
-                        [routerLink]="['/ProductAndService/add-category']">
-                        <i class="bi bi-pencil-square"></i>
-                    </a>
+                    <a id="btnedit" class="text-primary" title="Edit"
+                    (click)="openModal('Category', rows.Id)" data-bs-toggle="modal" data-bs-target="#dynamicCategoryModal">
+                    <i class="bi bi-pencil-square"></i>
+                </a>
                 &nbsp;
                 <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteOrganiationDetails(rows['Id'])"> <i class="bi bi-trash"></i></a>
                 &nbsp;
                 <a id="btnActive" *ngIf="rows['Active']" class="text-danger" data-toggle="tooltip" title="Active" (click)="changeUserStatus(rows['Id'])"><i
                         class="bi bi-x-circle"></i></a>
                 &nbsp;
-                <a id="btnInActive" *ngIf="!rows['Active']" class="text-success" data-toggle="tooltip" title="Inactive" (click)="changeUserStatus(rows['Id'])"><i
-                        class="bi bi-check-circle"></i></a>
+                <!-- <a id="btnInActive" *ngIf="!rows['Active']" class="text-success" data-toggle="tooltip" title="Inactive" (click)="changeUserStatus(rows['Id'])"><i
+                        class="bi bi-check-circle"></i></a> -->
                 </td>
             </tr>
         </tbody>

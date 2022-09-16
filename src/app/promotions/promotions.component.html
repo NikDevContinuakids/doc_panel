@@ -1,22 +1,55 @@
-<h3 class="d-flex justify-content-center bg-light">
+<!-- Modal -->
+<div class="modal fade" id="dynamicPromotionModal" tabindex="-1" aria-labelledby="dynamicPromotionModalLabel" aria-hidden="true"
+    #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ headerName }}
+                </h5>
+                <button type="button" #closebutton class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+
+
+<h3 class="d-flex justify-content-center bg-secondary">
     PROMOTIONS
 </h3>
+<button type="button" (click)="openModal('Promotion','')" data-bs-toggle="modal" data-bs-target="#dynamicPromotionModal"
+    class="btn btn-outline-primary float-end btn-sm">
+    <i class="bi bi-plus-lg"></i>Add
+
+</button>
 <table class="table table-bordered textwrap mb-0">
     <thead>
         <tr class="table-info">
             <th scope="col" *ngFor="let columnName of columnData">
-                {{columnName.headername}}
+                {{columnName}}
             </th>
             <th>
-                <button type="button" (click)="openModal('Promotion')" data-bs-toggle="modal"
-                    data-bs-target="#dynamicCompModal" class="btn btn-outline-primary float-end btn-sm">
-                    <i class="bi bi-plus-lg"></i>Add
-
-                </button>
+                Action
             </th>
         </tr>
     </thead>
     <tbody>
-
+        <tr *ngFor="let rows of rowData ">
+            <td *ngFor="let columnName of columnData; let ind = index;">{{rows[columnName]}}</td>
+            <td>
+                <a id="btnedit" class="text-primary" title="Edit"
+                (click)="openModal('Promotion', rows.Id)" data-bs-toggle="modal" data-bs-target="#dynamicPromotionModal">
+                    <i class="bi bi-pencil-square"></i>
+                </a>
+                &nbsp;
+                <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete"
+                    (click)="deleteOrganiationDetails(rows['Id'])"> <i class="bi bi-trash"></i></a>
+            </td>
+        </tr>
     </tbody>
 </table>

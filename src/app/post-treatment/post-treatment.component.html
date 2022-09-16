@@ -1,7 +1,7 @@
 <div class="mb-2">
     
     <form [formGroup]="form" (ngSubmit)="send(form.value)">
-        <button  (click)="addPhone()" type="button" class=" btn btn-outline-primary float-middle btn-sm" > 
+        <button  (click)="addForm()" type="button" class=" btn btn-outline-primary float-middle btn-sm" > 
             <i class="bi bi-plus-lg"></i>Add
         </button>
         &nbsp;
@@ -11,15 +11,15 @@
             <i class="bi bi-save mr-1"></i> Save
         </button>
         <br>
-        <div class="row " *ngFor="let phone of getPhonesFormControls(); let i = index">
+        <div class="row " *ngFor="let postTreatmentForm of getPostTreatmentFormControls(); let i = index">
 
             <div class="col-11">
-                <dynamic-form-builder *ngFor="let form of forms" [fields]="form" ngDefaultControl  [formControl]="phone">
+                <dynamic-form-builder *ngFor="let form of forms" [fields]="form" ngDefaultControl  [formControl]="postTreatmentForm">
         
                 </dynamic-form-builder>
             </div>
             <div class="col-1 mt-4">
-                <button  (click)="removePhone(i)"><i class="bi bi-trash"></i></button> 
+                <button  (click)="removeForm(i)"><i class="bi bi-trash"></i></button> 
             </div>
         </div>
     </form>

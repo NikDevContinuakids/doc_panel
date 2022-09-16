@@ -15,7 +15,7 @@
         </h5>
         <button
           type="button"
-          #closebuttonl
+          #closebutton
           class="btn-close"
           data-bs-dismiss="modal"
           aria-label="Close"
@@ -30,9 +30,33 @@
   </div>
 </div>
 
+<div
+  class="modal fade"
+  id="dynamicPackageModal"
+  tabindex="-1"
+  aria-labelledby="dynamicPackageModalLabel"
+  aria-hidden="true"
+  #dynamicCompModal
+>
+<div class="modal-dialog modal-lg modal-dialog-centered">
+  <div class="modal-content">
+      <div class="modal-header">
+          <h5 class="modal-title">
+              {{ headerName }}
+          </h5>
+          <button type="button" #closebutton class="btn-close" data-bs-dismiss="modal"
+              aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+          <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+      </div>
+  </div>
+</div>
+</div>
+
 
 <div>
-  <button type="button" (click)="openModal('Add Package')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"
+  <button type="button" (click)="openModal('Add Package','')" data-bs-toggle="modal" data-bs-target="#dynamicPackageModal"
     class="btn btn-outline-primary float-end btn-sm">
     <i class="bi bi-plus-lg"></i>Add
   </button>
@@ -45,8 +69,9 @@
         <div>
           <h6 class="mb-0">{{item.name}}</h6>
           <p class="mb-0 opacity-75"> {{item.type}} </p>
-          <!-- <p class="mb-0 opacity-75"> Consult # {{item.consultId}} ({{item.status}}) </p> -->
           <p class="mb-0 opacity-75"> {{item.price}} </p>
+            <!-- {{item}} -->
+          
         </div>
         <small class="text-nowrap">
           <!-- <a class="bg-info px-2 py-2 text-white" (click)="addModelHeader(field.label, item.consultId, item.patientId)"
@@ -56,7 +81,7 @@
             data-bs-target="#viewModal">
             View
           </button>
-          <button (click)="openModal('Edit Package')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"
+          <button (click)="openModal('Add Package', item.Id)" data-bs-toggle="modal" data-bs-target="#dynamicPackageModal"
             class="bg-danger ms-2 px-4 py-1 text-white btn-outline-danger">Edit</button>
         </small>
       </div>

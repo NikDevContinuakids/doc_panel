@@ -1,0 +1,58 @@
+<!-- Modal -->
+<div class="modal fade" id="dynamicProductCategoryModal" tabindex="-1" aria-labelledby="dynamicProductCategoryModalLabel" aria-hidden="true"
+    #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ headerName }}
+                </h5>
+                <button type="button" #closebutton class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+
+
+<div class="table-responsive">
+    <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('productCategory','')"  data-bs-toggle="modal" data-bs-target="#dynamicProductCategoryModal">
+            <i class="bi bi-plus-lg"></i>Add
+    </button>
+    <table class="table table-bordered textwrap mb-0">
+        <thead>
+            <tr class="table-dark">
+                <th *ngFor="let columnName of columnData;">
+                    {{columnName}}
+                </th>
+                <th>
+                    Action
+                </th>
+               
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let rowName of rowData; ">
+                <td *ngFor="let columnName of columnData; let ind = index;">{{rowName[columnName]}}</td>
+                <td>
+                    <a id="btnedit" class="text-primary" title="Edit"
+                    (click)="openModal('productCategory', rowName.Id)" data-bs-toggle="modal" data-bs-target="#dynamicProductCategoryModal">
+                    <i class="bi bi-pencil-square"></i>
+                </a>
+                &nbsp;
+                <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteproductCatalogCategory(rowName['Id'])"> <i class="bi bi-trash"></i></a>
+                &nbsp;
+                <a id="btnActive" *ngIf="rowName['Active']" class="text-danger" data-toggle="tooltip" title="Active" (click)="ActivateproductCatalogCategory(rowName['Id'])"><i
+                        class="bi bi-x-circle"></i></a>
+                &nbsp;
+                <a id="btnInActive" *ngIf="!rowName['Active']" class="text-success" data-toggle="tooltip" title="Inactive" (click)="ActivateproductCatalogCategory(rowName['Id'])"><i
+                        class="bi bi-check-circle"></i></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

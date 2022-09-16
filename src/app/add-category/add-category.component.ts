@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ApiService } from '../common/services/api.service';
 import { historyService } from '../common/services/history.service';
 
 
@@ -15,36 +16,76 @@ export class AddCategoryComponent implements OnInit {
   myFiles: any[] = [];
   formData: any;
   submitButtonTitle: string;
-  ID: string;
+  Id: string;
+  title: string;
+
 
   constructor(
     private histservice: historyService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private api: ApiService,
+    private router: Router,
 
   ) { }
 
   ngOnInit(): void {
+    ApiService.categoryEdit.subscribe((data: string) => {
+      debugger;
+      this.Id = data;
+      this.router.navigate(
+        ['.'],
+        {
+          relativeTo: this.route,
+          queryParams: { Id: data },
+          queryParamsHandling: 'merge'
+        });
+    });
+    if (!this.Id) {
+      this.getFormFields();
+      this.title = 'Add Category';
+      this.submitButtonTitle = 'Submit';
+    } else {
+      this.title = 'Edit Category';
+      this.submitButtonTitle = 'Update';
+      this.EditData(this.Id);
+    }
+
     // this.route.queryParams.subscribe(params => {
     //   this.ID = params['PID'];
     // });
 
-    this.submitButtonTitle = 'Submit';
+  }
 
-    this.getFormFields();
+  EditData(Id) {
+
+    this.histservice.EditServiceCategoryForm(Id).subscribe(data => {
+      if (data.hasOwnProperty('result')) {
+        this.forms = [];
+        this.forms.push(data['result']);
+      }
+
+      // alert(JSON.stringify(data['result'])); 
+    });
   }
 
   getFormFields() {
     this.histservice.AddServiceCategoryForm().subscribe(data => {
-      this.forms.push(data['result']);
-      // alert(JSON.stringify(data['result']));
+      if (data.hasOwnProperty('result')) {
+        this.forms = [];
+        this.forms.push(data['result']);
+      } else if (data.hasOwnProperty('err')) {
+
+      }
+      // alert(JSON.stringify(data['result'])); 
     });
   }
 
+  
 
   onFileChange(event: any) {
     if (event.target.files) {
       let fileFormate = '';
-      let fileformat = ['csv', 'xls', 'xlsx', 'pdf', 'jpg', 'jpeg', 'gif'];
+      let fileformat = ['csv', 'xls', 'xlsx', 'pdf', 'jpg', 'jpeg', 'gif', 'png'];
       for (var i = 0; i < event.target.files.length; i++) {
         // fileFormate = event.target.files[i].name.split('.')[1];
         let lastIndex = event.target.files[i].name.lastIndexOf('.');
@@ -57,18 +98,30 @@ export class AddCategoryComponent implements OnInit {
   }
 
   SubmitData(data) {
+    debugger;
     this.formData = new FormData();
     let obj = {
       'categoryName': data.categoryName,
       'description': data.description,
       'ID': ''
     }
+
+    if (this.Id)  
+    obj["ID"] =this.Id;
+
     this.formData.append('data', JSON.stringify(obj));
-    for (var i = 0; i < this.myFiles.length; i++) {
-      this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
+     if(this.myFiles.length > 0){
+      for (var i = 0; i < this.myFiles.length; i++) {
+        this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
+      }
+    } else {
+      this.forms;
+      this.formData.append("files[]", '','');
     }
     this.histservice.submitServiceCategoryForm(this.formData).subscribe(response => {
       alert(response.msg);
+      this.api.onFirstComponentButtonClick();
+
     });
   }
 }

@@ -1,6 +1,26 @@
+<!-- Modal -->
+<div class="modal fade" id="dynamicServiceModal" tabindex="-1" aria-labelledby="dynamicServiceModalLabel" aria-hidden="true"
+    #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ headerName }}
+                </h5>
+                <button type="button" #closebutton class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+
 <div class="table-responsive">
 
-    <button type="button" (click)="openModal('Service')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal"
+    <button type="button" (click)="openModals('Service','')" data-bs-toggle="modal" data-bs-target="#dynamicServiceModal"
         class="btn btn-outline-primary float-end btn-sm">
         <i class="bi bi-plus-lg"></i>Add
     </button>
@@ -8,7 +28,7 @@
         <thead>
             <tr class="table-info">
                 <th scope="col" *ngFor="let columnName of columnData">
-                    {{columnName.headername}}
+                    {{columnName}}
                 </th>
                 <th>
                     view
@@ -17,32 +37,18 @@
         </thead>
         <tbody>
             <tr *ngFor="let rowName of rowData">
-                <!-- <td *ngFor="let columnName of columnData">
-                    {{rowName[columnName]}}
-                </td> -->
+                <td *ngFor="let columnName of columnData; let ind = index;">{{rowName[columnName]}}</td>
                 <td>
-                    {{rowName.rowName}}
-                </td>
-                <td>
-                    {{rowName.rowName}}
-                </td>
-                <td>
-                    {{rowName.rowName}}
-                </td>
-                <td>
-                    {{rowName.rowName}}
-                </td>
-                <td>
-                    {{rowName.rowName}}
-                </td>
-                <td>
-                    {{rowName.rowName}}
-                </td>
-                <td>
-                    <a id="btnView" class="text-primary" data-toggle="tooltip" title="View" [routerLink]="[]"><i
-                            class="bi bi-eye-fill"></i></a>
+                    <a id="btnEdit" class="text-primary" data-toggle="tooltip" title="Edit" (click)="openModals('Service', rowName.Id)" data-bs-toggle="modal" data-bs-target="#dynamicServiceModal">
+                        <i class="bi bi-pencil-square"></i></a>
+                    &nbsp;
+                    <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteServicePackage(rowName['Id'])">
+                        <i class="bi bi-trash"></i>
+                    </a>
                 </td>
             </tr>
         </tbody>
     </table>
 </div>
+
+<!-- <app-about display=  [childProperty]="parent"></app-about> -->

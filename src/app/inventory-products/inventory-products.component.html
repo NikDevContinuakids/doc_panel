@@ -1,11 +1,31 @@
+<!-- Modal -->
+<div class="modal fade" id="dynamicQuantityModal" tabindex="-1" aria-labelledby="dynamicQuantityModalLabel" aria-hidden="true"
+    #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ headerName }}
+                </h5>
+                <button type="button" #closebutton class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+
 
 
 <div class="table-responsive">
-    <table class="table table-bordered textwrap mb-0" >
+    <table class="table table-bordered textwrap mb-0 table-hover" >
       <thead>
         <tr class="table-info">
             <th scope="col" *ngFor="let columnName of columnData">
-                {{columnName.headername}}
+                {{columnName}}
             </th>
             <th>
                 Action
@@ -14,31 +34,14 @@
       </thead>
       <tbody>
           <tr *ngFor="let rowName of rowData">
-            <td>
-                {{rowName.Name}}
-            </td>
-            <td>
-                {{rowName.uType}}
-            </td>
-            <td>
-                {{rowName.qtyAvailable}}
-            </td>
-            <td>
-                {{rowName.qtyConsume}}
-            </td>
-            <td>
-                {{rowName.loyality}}
-            </td>
+            <td *ngFor="let columnName of columnData; let ind = index;">{{rowName[columnName]}}</td>
             <td class="d-flex justify-content-start">
-                <a id="deduct" class="text-dark" (click)="openModal('Add Quantity')"  data-bs-toggle="modal" data-bs-target="#dynamicCompModal" title="Add"
+                <a id="add" [modalVisible]="isVisible" class="text-dark" (click)="openModals('Add Quantity', rowName.Id)"  data-bs-toggle="modal" data-bs-target="#dynamicQuantityModal" title="Add"
                  > <h4><i class="bi bi-plus-square"></i></h4></a>
                 &nbsp;     
-                <a id="deduct" class="text-dark" (click)="openModal('Deduct Quantity')"  data-bs-toggle="modal" data-bs-target="#dynamicCompModal" title="Deduct"
-                > <h4><i class="bi bi-dash-square"></i></h4></a> 
-               
+                <a id="deduct" class="text-dark" (click)="openModal('Deduct Quantity', rowName.Id)"  data-bs-toggle="modal" data-bs-target="#dynamicQuantityModal" title="Deduct"
+                > <h4><i class="bi bi-dash-square"></i></h4></a>               
               </td>
-
-
           </tr>
       </tbody>
     </table>
