@@ -27,6 +27,7 @@ export class PatientComponent implements OnInit {
 
   getPatientDetails() {
     this.patientService.getPatient().subscribe(data => {
+      debugger;
       this.columnData = Object.keys(data['result'][0]);
       this.columnData.splice(0, 1);
       this.rowData = data['result'];

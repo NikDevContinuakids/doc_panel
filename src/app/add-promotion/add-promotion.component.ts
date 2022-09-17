@@ -130,7 +130,7 @@ export class AddPromotionComponent implements OnInit {
     this.histservice.submitPromotionForm(this.formData).subscribe(response => {  
       
       alert(response.msg);   
-      this.api.onFirstComponentButtonClick();
+      ApiService.closeModal5.next('1')
 
     }); 
   }

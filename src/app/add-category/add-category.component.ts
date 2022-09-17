@@ -114,14 +114,14 @@ export class AddCategoryComponent implements OnInit {
       for (var i = 0; i < this.myFiles.length; i++) {
         this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
       }
+    
     } else {
       this.forms;
-      this.formData.append("files[]", '','');
+      this.formData.append("files[]",'','');
     }
     this.histservice.submitServiceCategoryForm(this.formData).subscribe(response => {
       alert(response.msg);
-      this.api.onFirstComponentButtonClick();
-
+      ApiService.closeModal1.next('1');
     });
   }
 }

@@ -44,6 +44,15 @@ export class ApiService {
   static productCategoryEdit = new BehaviorSubject('');
   static productAboutEdit = new BehaviorSubject('');
 
+  // button click
+  static closeModal1 = new BehaviorSubject('');
+  static closeModal2 = new BehaviorSubject('');
+  static closeModal3 = new BehaviorSubject('');
+  static closeModal4 = new BehaviorSubject('');
+  static closeModal5 = new BehaviorSubject('');
+  static closeModal6 = new BehaviorSubject('');
+  static closeModal7 = new BehaviorSubject('');
+
   constructor(
     private httpClient: HttpClient,
     // private dbService: NgxIndexedDBService,

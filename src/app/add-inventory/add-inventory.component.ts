@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { ApiService } from '../common/services/api.service';
 import { historyService } from '../common/services/history.service';
 
 @Component({
@@ -16,7 +17,9 @@ export class AddInventoryComponent implements OnInit {
   ID: string; 
   PID: any;
   constructor(private histservice: historyService,   
-     private route: ActivatedRoute
+     private route: ActivatedRoute,
+     private api: ApiService,
+
     ) { }
 
   ngOnInit(): void {
@@ -42,10 +45,12 @@ export class AddInventoryComponent implements OnInit {
   }
 
   SubmitData(data) {
+    debugger;
     Object.keys(data).map(x => { if(x == " "){ delete data[x]; }});
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       this.histservice.submitInventoryForm(data).subscribe(response => {
         alert(response.msg);
+        ApiService.closeModal7.next('1');
       });
     }
     else {
@@ -57,6 +62,8 @@ export class AddInventoryComponent implements OnInit {
       }
       this.histservice.submitInventoryForm(data).subscribe(response => {
         alert(response.msg);
+        debugger;
+        ApiService.closeModal7.next('1');
       });
 
     }

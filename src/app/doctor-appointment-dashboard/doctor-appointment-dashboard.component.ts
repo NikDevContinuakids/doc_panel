@@ -41,7 +41,7 @@ export class DoctorAppointmentDashboardComponent implements OnInit {
   }
 
   getMenuItems() {
-    this.doctorService.getDoctorMenu().subscribe(response=> {
+    this.doctorService.getDoctorMenu(this.PID).subscribe(response=> {
       this.doctorMenuItem = response['result'];
     });
   }

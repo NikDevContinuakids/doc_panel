@@ -146,6 +146,7 @@ const routes: Routes = [
           title: 'RoleDashboardComponent',
           titleI18n: 'RoleDashboardComponent',
         },
+        // canActivate: [AuthGuard]
       },
     ],
   },
@@ -1380,4 +1381,5 @@ const routes: Routes = [
   ],
   exports: [RouterModule],
 })
+
 export class AppRoutingModule {}

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { AdBannerComponent } from '../common/dynamic-contents-files/ad-banner.component';
 import { AdItem } from '../common/dynamic-contents-files/ad-item';
 import { AdService } from '../common/dynamic-contents-files/ad.service';
@@ -12,8 +12,11 @@ import { historyService } from '../common/services/history.service';
 })
 export class InventoryProductsComponent implements OnInit {
   @Output() addModelHeader = new EventEmitter();
+  @Output() closeModal = new EventEmitter();
   @ViewChild(AdBannerComponent) AdBannerCom: AdBannerComponent;
-  @ViewChild('closebutton') closebutton;
+  // @ViewChild('closebutton') closebutton;
+  @ViewChild('closebutton', { static: true }) closebutton: ElementRef;
+
   ads: AdItem[] = [];
   columnData:any[]=[];
   rowData:any[]=[];
@@ -30,13 +33,12 @@ export class InventoryProductsComponent implements OnInit {
   ngOnInit(): void {
     this.ads = this.adService.getAds();
     this.getTableFields();
-    if (this.api.subscription5==undefined) {    
-      this.api.subscription5 = this.api.    
-      invokeFirstComponentFunction.subscribe(() => {    
+    ApiService.closeModal7.subscribe((data) => {  
+      if(data) {
         this.closePoup();
         this.getTableFields();  
-      });    
-    }   
+      }      
+    }); 
   }
 
   getTableFields() {

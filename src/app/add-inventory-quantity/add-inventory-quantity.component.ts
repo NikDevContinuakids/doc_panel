@@ -19,7 +19,6 @@ export class AddInventoryQuantityComponent implements OnInit {
   @Output() closemodal = new EventEmitter<any>();
   constructor( private histservice: historyService,
     private router: Router,
-    private api: ApiService,
     private route: ActivatedRoute
 
     ) { }
@@ -65,6 +64,7 @@ export class AddInventoryQuantityComponent implements OnInit {
       data["ID"] = this.Id;
       this.histservice.submitAddQTYInventory(data).subscribe(response => {
         alert(response.msg);
+        ApiService.closeModal7.next('1');
       });
     }
     else {
@@ -76,7 +76,8 @@ export class AddInventoryQuantityComponent implements OnInit {
       }
       this.histservice.submitAddQTYInventory(data).subscribe(response => {
         alert(response.msg);
-        this.api.onFirstComponentButtonClick();
+        // this.api.onFirstComponentButtonClick();
+        ApiService.closeModal7.next('1');
 
         // close method
       });

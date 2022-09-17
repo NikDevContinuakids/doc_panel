@@ -28,13 +28,12 @@ export class ProductCategoriesComponent implements OnInit {
   ngOnInit(): void {
     this.ads = this.adService.getAds();
     this.getTableFields();
-    if (this.api.subscription1==undefined) {    
-      this.api.subscription1 = this.api.    
-      invokeFirstComponentFunction.subscribe(() => {    
+    ApiService.closeModal3.subscribe((data) => {
+      if(data) {
         this.closePoup();
-        this.getTableFields();  
-      });    
-    }   
+        this.getTableFields();
+      }
+    });
   }
 
   getTableFields() {
@@ -47,7 +46,7 @@ export class ProductCategoriesComponent implements OnInit {
     });
   }
 
- 
+
 
   deleteproductCatalogCategory(data){
     debugger;
@@ -55,7 +54,7 @@ export class ProductCategoriesComponent implements OnInit {
       if(confirm("Are you sure to delete this?")) {
         this.histservice.deleteproductCatalogCategory(data).subscribe(data => {
           alert(data['msg']);
-          // this.getTableFields();
+          this.getTableFields();
         });
       }
     } catch(e){}
@@ -79,7 +78,4 @@ export class ProductCategoriesComponent implements OnInit {
       // this.getTableFields();
     });
   }
-
-
-
 }

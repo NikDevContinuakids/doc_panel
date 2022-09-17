@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { AddCategoryComponent } from 'src/app/add-category/add-category.component';
 import { AddInventoryQuantityComponent } from 'src/app/add-inventory-quantity/add-inventory-quantity.component';
 import { AddInventoryComponent } from 'src/app/add-inventory/add-inventory.component';
+import { AddProductCategoryComponent } from 'src/app/add-product-category/add-product-category.component';
 import { AddProductPackageComponent } from 'src/app/add-product-package/add-product-package.component';
 import { AddProductComponent } from 'src/app/add-product/add-product.component';
 import { AddPromotionComponent } from 'src/app/add-promotion/add-promotion.component';
@@ -482,6 +483,11 @@ export class AdService {
       new AdItem(
         PatientFilesUploadComponent,
         "Patient File Upload",
+        {}
+      ),
+      new AdItem(
+        AddProductCategoryComponent,
+        "Product Category",
         {}
       )
     ];

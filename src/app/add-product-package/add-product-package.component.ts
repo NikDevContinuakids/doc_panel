@@ -73,10 +73,12 @@ export class AddProductPackageComponent implements OnInit {
   }
 
   SubmitData(data) {
+    debugger;
     if (this.Id != null && this.Id != undefined && this.Id != "") {
       data["ID"] = this.Id;
       this.histservice.submitServicePackageForms(data).subscribe(response => {
         alert(response.msg);
+        ApiService.closeModal6.next('1');
       });
     }
     else {
@@ -88,8 +90,8 @@ export class AddProductPackageComponent implements OnInit {
       }
       this.histservice.submitServicePackageForms(data).subscribe(response => {
         alert(response.msg);
-        this.api.onFirstComponentButtonClickk();
-
+        debugger;
+        ApiService.closeModal6.next('1');
       });
 
     }

@@ -124,16 +124,7 @@ getFormFields() {
   }
     this.histservice.submitServicesForm(this.formData).subscribe(response => {
       alert(response.msg);
-      this.api.onFirstComponentButtonClick();
-    // ApiService.sendClickEvent();
-    //   let myCompOneObj = new ServicesComponent();
-    //   this.data = myCompOneObj.myFunctionOne();
-      // this.childProperty;
-      // this.getFormFields();
-
-      // if (this.closebutton) {
-      //   this.closebutton.nativeElement.click();
-      // }
+      ApiService.closeModal2.next('1');  
     });
   }
 

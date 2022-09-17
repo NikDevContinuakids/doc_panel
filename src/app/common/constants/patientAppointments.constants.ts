@@ -16,6 +16,7 @@ export class patientAppointmentConstants {
       public static getAddInspectionsForm: string = "getAddInspectionsForm";
       public static submitInspectionsData: string = "submitInspectionsForm";
       public static getPatientAllHistory: string = "getPatientAllHistory";
+      public static getSessionProgress: string = "getSessionProgress";
     }
   }
 

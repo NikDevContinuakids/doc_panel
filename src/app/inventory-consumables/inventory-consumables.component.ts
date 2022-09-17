@@ -27,13 +27,12 @@ export class InventoryConsumablesComponent implements OnInit {
   ngOnInit(): void {
     this.ads = this.adService.getAds();
     this.getTableFields();
-    if (this.api.subsVar==undefined) {    
-      this.api.subsVar = this.api.    
-      invokeFirstComponentFunction.subscribe(() => {    
+    ApiService.closeModal7.subscribe((data) => {  
+      if(data) {
         this.closePoup();
         this.getTableFields();  
-      });    
-    }   
+      }      
+    }); 
   }
 
   getTableFields() {

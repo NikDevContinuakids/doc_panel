@@ -43,9 +43,7 @@ export class PatientRegistrationComponent implements OnInit {
 
   EditData(ID) {
     this.patientService.getpatientEditForm(ID).subscribe((response) => {
-      this.formsFields = response['result'];
-      let result = response['result'].filter((x) => x.hide == false);
-      this.forms.push(result);
+      this.forms.push(response['result']);
     });
   }
 
@@ -57,38 +55,42 @@ export class PatientRegistrationComponent implements OnInit {
     });
   }
 
-  OnChkChange(event: any) {
-    let addFields = this.formsFields.filter((x) => x.hide == true);
+  OnChkChange(event: any, target: any) {
+    if(target['target']['id'] == '1') {
+      let addFields = this.formsFields.filter((x) => x.hide == true);
       addFields.forEach((x) => {
-        if (event == 1) {
-          // this.forms[0].push(x);
-          // this.DynamicFormBuilderCom.form.addControl(
-          //   x.formControlName,
-          //   new FormControl('', Validators.required)
-          // );
-        } else {
-          // this.forms[0].forEach((element, index) => {
-          //   if(element.formControlName == x.formControlName){
-          //     this.forms[0].splice(index, 1);
-          //   }
-          // });
-          // this.DynamicFormBuilderCom.form.removeControl(x.formControlName);
+        if (this.DynamicFormBuilderCom.form.get('check').value == 'true') {
+          this.forms[0].push(x);
+          this.DynamicFormBuilderCom.form.addControl(
+            x.formControlName,
+            new FormControl('', Validators.required)
+          );
+        } else //if (!this.DynamicFormBuilderCom.form.get('check').value)
+        {
+          this.forms[0].forEach((element, index) => {
+            if (element.formControlName == x.formControlName) {
+              this.forms[0].splice(index, 1);
+            }
+          });
+          this.DynamicFormBuilderCom.form.removeControl(x.formControlName);
         }
       });
-
-    if (this.ID == null || this.ID == undefined || this.ID == '') {
-      if (event == 1) {
-        this.forms = [];
-        this.patientService.AddPatientFormAfterCheck().subscribe((data) => {
-          this.forms.push(data['result']);
-        });
-      } else {
-        this.forms = [];
-        this.patientService.AddPatientForm().subscribe((data) => {
-          this.forms.push(data['result']);
-        });
-      }
     }
+
+
+    // if (this.ID == null || this.ID == undefined || this.ID == '') {
+    //   if (event == 1) {
+    //     this.forms = [];
+    //     this.patientService.AddPatientFormAfterCheck().subscribe((data) => {
+    //       this.forms.push(data['result']);
+    //     });
+    //   } else {
+    //     this.forms = [];
+    //     this.patientService.AddPatientForm().subscribe((data) => {
+    //       this.forms.push(data['result']);
+    //     });
+    //   }
+    // }
   }
 
   SubmitData(data: any) {

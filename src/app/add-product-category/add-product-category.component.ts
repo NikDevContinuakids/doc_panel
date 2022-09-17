@@ -111,7 +111,7 @@ export class AddProductCategoryComponent implements OnInit {
     this.histservice.submitproductCatalogCategoryForm(this.formData).subscribe(response => {
       alert(response.msg);
       debugger;
-      this.api.onFirstComponentButtonClick();
+      ApiService.closeModal3.next('1');
 
     });
   }

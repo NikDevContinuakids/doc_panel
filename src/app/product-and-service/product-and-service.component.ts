@@ -2,6 +2,8 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { AdBannerComponent } from '../common/dynamic-contents-files/ad-banner.component';
 import { AdItem } from '../common/dynamic-contents-files/ad-item';
 import { AdService } from '../common/dynamic-contents-files/ad.service';
+import { ApiService } from '../common/services/api.service';
+import { historyService } from '../common/services/history.service';
 
 @Component({
   selector: 'app-product-and-service',
@@ -13,51 +15,33 @@ export class ProductAndServiceComponent implements OnInit {
   headerName = '';
   @ViewChild('closebutton') closebutton;
   @ViewChild(AdBannerComponent) AdBannerCom: AdBannerComponent;
+  forms: any;
 
-  constructor(private adService: AdService) { }
+  constructor(private histservice: historyService,
+    private api: ApiService,
+    private adService: AdService) { }
 
-  public products : any[] = [];
+  public products: any[] = [];
 
   ngOnInit(): void {
     this.ads = this.adService.getAds();
-    this.products=[
-      {
-        "type": "button ",
-        "label": "Services",
-        "target": "v-pills-services",
-        "MenuID": "v-pills-services-tab",
-        "path": ""
-      },
-      {
-        "type": "button ",
-        "label": "Products Catalogs",
-        "target": "v-pills-products",
-        "MenuID": "v-pills-products-tab",
-        "path": ""
-      },
-      {
-        "type": "button ",
-        "label": "Promotions",
-        "target": "v-pills-promotions",
-        "MenuID": "v-pills-promotions-tab",
-        "path": ""
-      },
-      {
-        "type": "button ",
-        "label": "Packages",
-        "target": "v-pills-packages",
-        "MenuID": "v-pills-packages-tab",
-        "path": ""
-      },
-      {
-        "type": "button ",
-        "label": "Inventory",
-        "target": "v-pills-inventory",
-        "MenuID": "v-pills-inventory-tab",
-        "path": ""
-      }
-    ]
+
+    this.getMenuItems();
+     ApiService.closeModal7.subscribe((data) => {  
+      if(data) {
+        this.closePoup();
+      }      
+    });  
   }
+
+  getMenuItems() {
+    this.histservice.getProductMenu().subscribe(response => {
+      this.products = response['result'];
+      // alert(JSON.stringify(data['result'])); 
+    });
+  }
+
+
 
   closePoup() {
     if (this.closebutton) {

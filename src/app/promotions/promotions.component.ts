@@ -29,13 +29,12 @@ export class PromotionsComponent implements OnInit {
   ngOnInit(): void {
     this.ads = this.adService.getAds();
     this.getTableFields();
-    if (this.api.subscription3==undefined) {    
-      this.api.subscription3 = this.api.    
-      invokeFirstComponentFunction.subscribe(() => {    
+    ApiService.closeModal5.subscribe((data) => {  
+      if(data) {
         this.closePoup();
         this.getTableFields();  
-      });    
-    }   
+      }      
+    });   
   }
 
   getTableFields() {

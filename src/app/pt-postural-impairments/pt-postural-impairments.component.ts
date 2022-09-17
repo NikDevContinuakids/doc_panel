@@ -38,6 +38,7 @@ export class PTPosturalImpairmentsComponent implements OnInit {
       }
     })
   }
+
   EditData(ID) {
     //   this.histservice.getRoomEditForm(ID).subscribe(response => {
     //   this.forms.push(response['result']);
@@ -49,6 +50,7 @@ export class PTPosturalImpairmentsComponent implements OnInit {
       this.forms.push(data['result']);
     });
   }
+
   SubmitData(data) {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["PID"] = this.ID;
@@ -79,5 +81,4 @@ export class PTPosturalImpairmentsComponent implements OnInit {
 
     }
   }
-
 }

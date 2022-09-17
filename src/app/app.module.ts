@@ -177,6 +177,8 @@ import { PatientInvestigationComponent } from './patient-investigation/patient-i
 import { DoctorPatientServiceComponent } from './doctor-patient-service/doctor-patient-service.component';
 import { AddDoctorPatientServiceComponent } from './add-doctor-patient-service/add-doctor-patient-service.component';
 import { LocalStorageService } from './common/services/localStorage.service';
+import { ProductCategoriesComponent } from './product-categories/product-categories.component';
+import { AddProductCategoryComponent } from './add-product-category/add-product-category.component';
 // bind Menu Item
 export function StartupServiceFactory(startupService: StartupService) {
   return () => startupService.load();
@@ -346,7 +348,9 @@ export function getApiRoot(http: HttpClient) {
     PatientInvestigationComponent,
     PatientReviewComponent,
     DoctorPatientServiceComponent,
-    AddDoctorPatientServiceComponent
+    AddDoctorPatientServiceComponent,
+    ProductCategoriesComponent,
+    AddProductCategoryComponent
   ],
   imports: [
     BrowserModule,

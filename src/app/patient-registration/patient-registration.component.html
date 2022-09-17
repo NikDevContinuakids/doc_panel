@@ -10,7 +10,7 @@
                     [fields]="form"
                     (onSubmit)="SubmitData($event)"
                     [(ngModel)]="isChecked"
-                    (change)="OnChkChange($event.target.checked ? '1' : '0')"
+                    (change)="OnChkChange(($event.target.checked ? '1' : '0'), $event)"
                     [submitButtonTitle]= "submitButtonTitle"
                     >
                   </dynamic-form-builder>

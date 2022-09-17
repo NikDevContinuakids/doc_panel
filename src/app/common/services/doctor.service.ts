@@ -72,8 +72,8 @@ export class DoctorService {
   public copyAppointment(request: any): any {
     return this.apiService.post(DoctorConstants.API.copyAppointment, request);
   }
-  public getDoctorMenu(): any {
-    return this.apiService.get(DoctorConstants.API.getDoctorMenu);
+  public getDoctorMenu(request: any): any {
+    return this.apiService.post(DoctorConstants.API.getDoctorMenu, request);
 
   }
   public getDoctorPatientServiceField(): any {

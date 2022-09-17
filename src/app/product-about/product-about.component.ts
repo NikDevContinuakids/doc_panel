@@ -122,7 +122,7 @@ export class ProductAboutComponent implements OnInit {
     }
     this.histservice.submitproductCatalogForm(this.formData).subscribe(response => {
       alert(response.msg);
-      this.api.onFirstComponentButtonClickk();
+      ApiService.closeModal4.next('1')
     });
   }
 

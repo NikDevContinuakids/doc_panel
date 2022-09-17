@@ -28,13 +28,12 @@ export class ProductsComponent implements OnInit {
   ngOnInit(): void {
     this.ads = this.adService.getAds();
     this.getTableFields();
-    if (this.api.subscription2==undefined) {    
-      this.api.subscription2 = this.api.    
-      invokeFirstComponentFunction.subscribe(() => {    
+    ApiService.closeModal4.subscribe((data) => {  
+      if(data) {
         this.closePoup();
         this.getTableFields();  
-      });    
-    }   
+      }      
+    });    
     // this.columnData=[
     //   {
     //     "headername":"Item name"

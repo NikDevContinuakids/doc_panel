@@ -17,7 +17,6 @@ export class DeductInventoryQuantityComponent implements OnInit {
   title: string;
   constructor(private histservice: historyService, 
     private router: Router,
-    private api: ApiService,
     private route: ActivatedRoute
     ) { }
   ngOnInit(): void {
@@ -57,6 +56,7 @@ export class DeductInventoryQuantityComponent implements OnInit {
       data["ID"] = this.Id;
       this.histservice.submitDeductQTYInventory(data).subscribe(response => {
         alert(response.msg);
+        ApiService.closeModal7.next('1');
       });
     }
     else {
@@ -68,9 +68,8 @@ export class DeductInventoryQuantityComponent implements OnInit {
       }
       this.histservice.submitDeductQTYInventory(data).subscribe(response => {
         alert(response.msg);
-        this.api.onFirstComponentButtonClick();
+        ApiService.closeModal7.next('1');
       });
-
     }
   }
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { AdBannerComponent } from '../common/dynamic-contents-files/ad-banner.component';
 import { AdItem } from '../common/dynamic-contents-files/ad-item';
 import { AdService } from '../common/dynamic-contents-files/ad.service';
@@ -12,9 +12,11 @@ import { historyService } from '../common/services/history.service';
 })
 export class ProductPackagesComponent implements OnInit {
   @Output() addModelHeader = new EventEmitter();
+  @Output() closeModal = new EventEmitter();
   @ViewChild(AdBannerComponent) AdBannerCom: AdBannerComponent;
   ads: AdItem[] = [];
-  @ViewChild('closebutton') closebutton;
+  @ViewChild('productclosebutton', { static: true }) productclosebutton: ElementRef;
+  // @ViewChild('closebutton') closebutton;
 
 
   public consult: any[] = [];
@@ -31,14 +33,30 @@ export class ProductPackagesComponent implements OnInit {
   ngOnInit(): void {
     this.ads = this.adService.getAds();
     this.getDetails();
-    if (this.api.subscription4==undefined) {    
-      this.api.subscription4 = this.api.    
-      invokeFirstComponentFunctionn.subscribe(() => {    
+    ApiService.closeModal6.subscribe((data) => {  
+      if(data) {
         this.closePoup();
         this.getDetails();  
-      });    
-    }   
+      }      
+    }); 
+    // if (this.api.subscription4==undefined) {    
+    //   this.api.subscription4 = this.api.    
+    //   ApiService.invokeFirstComponentFunction.subscribe(() => {  
+    //     this.closePoup();
+    //     this.getDetails();  
+    //   });    
+    // }   
   }
+
+  // ngAfterViewInit() {
+  //   const event = new MouseEvent('click', {
+  //     view: window,
+  //     bubbles: true,
+  //     cancelable: true
+  //   });
+
+  //   this.closebuttonele.nativeElement.dispatchEvent(event);
+  // }
 
   showData = this.form.values()
 
@@ -71,8 +89,8 @@ export class ProductPackagesComponent implements OnInit {
   }
 
   closePoup() {
-    if (this.closebutton) {
-      this.closebutton.nativeElement.click();
+    if (this.productclosebutton) {
+      this.productclosebutton.nativeElement.click();
     }
   }
 }

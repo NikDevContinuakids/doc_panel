@@ -8,6 +8,7 @@ import { historyService } from '../common/services/history.service';
 })
 export class RoleDashboardComponent implements OnInit {
   public forms: any[] = [];
+  RightsArr: any[];
   constructor(private histservice: historyService) {}
 
   ngOnInit() {

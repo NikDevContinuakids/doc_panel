@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { PatientService } from '../common/services/patient.service';
 
 @Component({
@@ -9,17 +10,30 @@ import { PatientService } from '../common/services/patient.service';
 export class DoctorSessionProgressComponent implements OnInit {
 
   form: any[] = [];
-  constructor(private patientService: PatientService) {}
+  id: any;
+  PID: any;
+  Mode: any;
+  constructor(private patientService: PatientService,
+    private route: ActivatedRoute) {}
 
   ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      if (params['queryParams']) {
+        let obj = JSON.parse(params['queryParams']);
+        this.id = obj['ID'];
+        this.PID = obj['PID'];
+        this.Mode = obj['Mode'];
+      }
+    });
+
     this.getDetails();
   }
 
   getDetails() {
-    this.patientService.getMedPastConsult().subscribe(response => {
+    this.patientService.getSessionProgress().subscribe(response => {
       this.form = response['result'];
     });
   }
 
-  addModelHeader(headerName, consultId, patientId) {}
+  addModelHeader(patientId) {}
 }

@@ -38,4 +38,10 @@ export class PatientService {
     );
   }
 
+  public getSessionProgress(): any {
+    return this.apiService.get(
+      patientAppointmentConstants.API.getSessionProgress
+    );
+  }
+
 }

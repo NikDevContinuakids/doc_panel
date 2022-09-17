@@ -20,7 +20,7 @@
 
 
 <div class="table-responsive">
-    <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('productCategory','')"  data-bs-toggle="modal" data-bs-target="#dynamicProductCategoryModal">
+    <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('Product Category','')"  data-bs-toggle="modal" data-bs-target="#dynamicProductCategoryModal">
             <i class="bi bi-plus-lg"></i>Add
     </button>
     <table class="table table-bordered textwrap mb-0">
@@ -32,7 +32,7 @@
                 <th>
                     Action
                 </th>
-               
+
             </tr>
         </thead>
         <tbody>
@@ -40,7 +40,7 @@
                 <td *ngFor="let columnName of columnData; let ind = index;">{{rowName[columnName]}}</td>
                 <td>
                     <a id="btnedit" class="text-primary" title="Edit"
-                    (click)="openModal('productCategory', rowName.Id)" data-bs-toggle="modal" data-bs-target="#dynamicProductCategoryModal">
+                    (click)="openModal('Product Category', rowName.Id)" data-bs-toggle="modal" data-bs-target="#dynamicProductCategoryModal">
                     <i class="bi bi-pencil-square"></i>
                 </a>
                 &nbsp;
