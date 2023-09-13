@@ -1,21 +1,397 @@
-<div class="row mt-12">
+<div class="row">
+  <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a href="/patient/patient-details">Patient</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a href="/patient/show-patient-profile">Show Patient Profile</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a href="/patient/present-package">Present Package</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Add Package</li>
+        </ol>
+      </nav>
+  </div>
+  </div>
+</div>
+<!-- <div class="row mt-12">
     <div class="col-1"></div>
     <div class="col-10">
         <div class="card h-100" >
             <div class="card-body "  >
                 <h5 class="card-title">{{title}}</h5>
-                <form > 
+                <form >
                     <dynamic-form-builder
                     *ngFor="let form of forms"
                     [fields]="form"
                     (onSubmit)="SubmitData($event)"
                     [submitButtonTitle]= "submitButtonTitle">
-                  </dynamic-form-builder>    
+                  </dynamic-form-builder>
             </form>
-            </div>   
+            </div>
         </div>
-    </div>  
+    </div>
     <div class="col-1" ></div>
-</div>
+</div> -->
 
-   
+<div class="d-flex justify-content-center">
+  <div class="col-sm-12  ">
+    <form [formGroup]="form" (ngSubmit)="SubmitData(form.value)">
+      <div class="row">
+
+
+       <!-- <div formArrayName="packageDetails" id="packageType" class="card mt-3 p-0 desc"> -->
+        <!-- <h5 class="card-header bg-secondary text-white">Service</h5> -->
+              <div class="col-md-3">
+                <h5>Package Name</h5>
+              </div>
+              <div class="col-md-5">
+                <label>Package Name<span class="text-red">*</span></label>
+                <input type="text" formControlName="packageName" id="packageName" name="packageName" class="form-control"
+                [ngClass]="{'is-invalid':submitted && form.controls['packageName'].errors}">
+              </div>
+              <div class="col-md-4">
+                <label>Date<span class="text-red">*</span></label>
+                <input type="date" formControlName="date" id="date" name="date" class="form-control"
+                [ngClass]="{'is-invalid':submitted && form.controls['date'].errors}">
+              </div>
+
+
+              <!-- <div class="col-md-2">
+              <label>Price <span class="text-red">*</span></label>
+              <input type="text" formControlName="price" id="price" name="price" class="form-control">
+              </div>
+              <div class="col-md-2">
+              <label>Sessions <span class="text-red">*</span></label>
+              <input type="text" formControlName="session" id="session" name="session" class="form-control">
+              </div>
+              <div class="col-md-2">
+              <label>Total Cost <span class="text-red">*</span></label>
+              <input type="text" formControlName="totalCost" id="totalCost" name="totalCost" class="form-control">
+              </div>
+              <div class="col-md-2">
+                <label>Valid (Months) <span class="text-red">*</span></label>
+                <input type="text" formControlName="validMonth"  name="validMonth" id="validMonth" name="validMonth" class="form-control">
+              </div> -->
+
+
+              <!-- <div class="col-md-1" *ngIf="i>0">
+                <div class="mt-3"><a  type="button" (click)="removeForm(i)" class="text-primary"><i class="bi bi-dash-circle-fill big-icons"></i></a></div>
+              </div>
+
+              <div class="col-md-12">
+                <div  class="mt-3"><a type="button" (click)="addForm()" class="text-primary"><i class="bi bi-plus-circle-fill big-icons"></i> Add Item</a></div>
+              </div> -->
+       <!-- </div> -->
+   </div>
+
+      <div class="row">
+        <div class="col-md-3">
+          <h5>Package Price</h5>
+        </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Package Price<span class="text-red">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                <input type="text" id="packagePrice" name="packagePrice" formControlName="packagePrice"
+                class="form-control" (change)="change($event)"
+                [ngClass]="{'is-invalid':submitted && form.controls['packagePrice'].errors}">
+              </div>
+              <div class="text-red" *ngIf="form.controls['packagePrice'].hasError('pattern')">Enter a valid number</div>
+            </div>
+
+            <div class="col-md-1">
+              <label class="form-label">Tax (%)<span class="text-red">*</span></label>
+              <div class="input-group">
+                <input type="text" id="taxDiscount2" name="taxDiscount2" formControlName="taxDiscount2"
+                class="form-control" (change)="change2($event)"
+                [ngClass]="{'is-invalid':form.controls['taxDiscount2'].errors}">
+                <span class="input-group-text">%</span>
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">CGST</label>
+              <div class="input-group">
+                <input type="text" (change)="changecgst($event)" id="cgst" name="cgst" formControlName="cgst"
+                class="form-control"
+              >
+
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">SGST</label>
+              <div class="input-group">
+                <input type="text" (change)="changesgst($event)"id="sgst" name="sgst" formControlName="sgst"
+                class="form-control"
+               >
+
+              </div>
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Total</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                <input type="text"  id="total2" name="total2" formControlName="total2"
+                class="form-control" (change)="change3($event)"
+               disabled="true">
+              </div>
+            </div>
+            <!-- <div class="col-md-2">
+              <label class="form-label">Invoice Date</label>
+              <div class="input-group">
+                <input type="date" id="invoiceDate" name="invoiceDate"
+                formControlName="invoiceDate" class="form-control" id="datepicker">
+              </div>
+            </div> -->
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+              <h5>Discount</h5>
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Discount (%)<span class="text-red">*</span></label>
+              <div class="input-group">
+                <input type="text" id="discountPercent" name="discountPercent" formControlName="discountPercent"
+                class="form-control" (change)="change4($event)"
+                [ngClass]="{'is-invalid':form.controls['discountPercent'].errors}">
+                <span class="input-group-text">%</span>
+              </div>
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Discount (INR)</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                <input type="text" id="discount" name="discount" formControlName="discount"
+                class="form-control" (change)="change5($event)"
+                >
+              </div>
+            </div>
+
+            <div class="col-md-5">
+               <label class="form-label"><strong>Discount Reason</strong></label>
+               <input type="text" id="discountReason" name="discountReason" formControlName="discountReason" class="form-control" placeholder="Reason">
+            </div>
+        </div>
+
+
+       <div class="row">
+           <div class="col-md-3">
+              <h5>Amount Payable</h5>
+           </div>
+
+           <div class="col-md-4">
+              <label class="form-label">Amount Payable  (INR)</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                <input type="text" id="totalPayable" name="totalPayable" formControlName="totalPayable"
+                class="form-control" (change)="change6($event)"
+                disabled="true">
+              </div>
+              <div class="text-red" *ngIf="form.controls['totalPayable'].hasError('pattern')">Enter a valid number</div>
+
+            </div>
+       </div>
+
+
+       <div class="row">
+           <div class="col-md-3">
+              <h5>Amount Paid</h5>
+           </div>
+
+           <div class="col-md-4">
+              <label class="form-label">Amount Paid (INR)<span class="text-red">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                <input type="text" id="amountPaid" name="amountPaid" formControlName="amountPaid"
+                class="form-control" (change)="change7($event)"
+                [ngClass]="{'is-invalid':submitted && form.controls['amountPaid'].errors}">
+              </div>
+              <div class="text-red" *ngIf="form.controls['amountPaid'].hasError('pattern')">Enter a valid number</div>
+
+            </div>
+
+            <div class="col-md-5">
+              <label class="form-label">Amount Balance (INR)</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                <input type="text" id="dueBalance" disabled="true" name="dueBalance" formControlName="dueBalance"
+                class="form-control" (change)="change8($event)" placeholder="Balance Due"
+               >
+              </div>
+            </div>
+       </div>
+
+
+       <div class="row mt-1">
+           <div class="col-md-3">
+              <h5>Payment Mode</h5>
+           </div>
+
+
+
+
+               <div class="col-md-1 px-2">
+                  <div class="card py-2 bg-primary bg-opacity-25">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" (change)="cashCheckClick($event)" name="cashCheckbox" formControlName="cashCheckbox" id="cashCheckbox">
+                        <label class="form-check-label" for="cashCheckbox">
+                          <strong>Cash (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                        </label>
+                      </div>
+
+                      <input type="text" id="cash" name="cash" [class]="paymentCss" (change)="change9($event)" formControlName="cash" class="form-control"
+                      [ngClass]="{'is-invalid':submitted && form.controls['cash'].errors}">
+                  </div>
+                  <div class="text-red" *ngIf="form.controls['cash'].hasError('pattern')">Enter a valid number</div>
+               </div>
+
+
+               <div class="col-md-1 px-2">
+                  <div class="card py-2 bg-success bg-opacity-25">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox"  (change)="cardCheckClick($event)" name="cardCheckbox" formControlName="cardCheckbox" id="cardCheckbox">
+                        <label class="form-check-label" for="cardCheckbox">
+                          <strong>Card (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                        </label>
+                      </div>
+
+                      <input type="text" id="card" name="card" [class]="paymentCss" (change)="change10($event)" formControlName="card" class="form-control"
+                      [ngClass]="{'is-invalid':submitted && form.controls['card'].errors}">
+                  </div>
+                  <div class="text-red" *ngIf="form.controls['card'].hasError('pattern')">Enter a valid number</div>
+               </div>
+
+
+               <div class="col-md-1 px-2">
+                  <div class="card py-2 bg-info bg-opacity-25">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" (change)="ChequeCheckClick($event)" name="chequeCheckbox" formControlName="chequeCheckbox" id="chequeCheckbox">
+                        <label class="form-check-label" for="chequeCheckbox">
+                          <strong>Cheque (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                        </label>
+                      </div>
+
+                      <input type="text" id="cheque" name="cheque" [class]="paymentCss" (change)="change11($event)" formControlName="cheque" class="form-control" value="0"
+                      [ngClass]="{'is-invalid':submitted && form.controls['cheque'].errors}">
+                  </div>
+                  <div class="text-red" *ngIf="form.controls['cheque'].hasError('pattern')">Enter a valid number</div>
+               </div>
+
+
+               <div class="col-md-1 px-2">
+                  <div class="card py-2 bg-warning bg-opacity-25">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" (change)="OnlineCheckClick($event)" name="OnlineCheckbox" formControlName="OnlineCheckbox" id="OnlineCheckbox">
+                        <label class="form-check-label" for="onlineCheckbox">
+                          <strong>Online (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                        </label>
+                      </div>
+
+                      <input type="text" id="online" name="online" [class]="paymentCss" (change)="change12($event)" formControlName="online" class="form-control" value="0"
+                      [ngClass]="{'is-invalid':submitted && form.controls['online'].errors}">
+                  </div>
+                  <div class="text-red" *ngIf="form.controls['online'].hasError('pattern')">Enter a valid number</div>
+               </div>
+
+
+               <div class="col-md-1 px-2">
+                  <div class="card py-2 bg-secondary bg-opacity-25">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" (change)="upiCheckClick($event)" name="upiCheckbox" formControlName="upiCheckbox" id="upiCheckbox">
+                        <label class="form-check-label" for="upiCheckbox">
+                          <strong>UPI (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                        </label>
+                      </div>
+
+                      <input type="text" id="upi" name="upi" [class]="paymentCss" (change)="change13($event)" formControlName="upi" class="form-control" value="0"
+                      [ngClass]="{'is-invalid':submitted && form.controls['upi'].errors}">
+                  </div>
+                  <div class="text-red" *ngIf="form.controls['upi'].hasError('pattern')">Enter a valid number</div>
+               </div>
+
+
+               <div class="col-md-2 px-2">
+                  <div class="card py-2 bg-danger bg-opacity-25">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox"   [attr.disabled]="prepaidBalance?null:''"  (change)="prepaidCheckClick($event)" name="prepaidCheckbox" formControlName="prepaidCheckbox" id="prepaidCheckbox">
+                        <label class="form-check-label" for="prepaidCheckbox">
+                          <strong>Prepaid (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span>&nbsp; Balance: {{prepaidBalance}}</strong>
+                        </label>
+                      </div>
+
+                      <input type="text" id="prepaid" name="prepaid" [class]="paymentCss" [attr.disabled]="prepaidBalance?null:''" (change)="change14($event)" formControlName="prepaid" class="form-control" value="0"
+                      [ngClass]="{'is-invalid':submitted && form.controls['prepaid'].errors}">
+                  </div>
+                  <div class="text-red" *ngIf="form.controls['prepaid'].hasError('pattern')">Enter a valid number</div>
+               </div>
+
+       </div>
+
+
+       <div class="row">
+           <div class="col-md-3">
+              <h5>Payment Details</h5>
+           </div>
+
+           <div class="col-md-3">
+              <label class="form-label">Bank Name</label>
+              <input type="text" id="bankName" name="bankName" formControlName="bankName" class="form-control" placeholder="">
+           </div>
+
+           <div class="col-md-3" *ngFor="let data of forms3">
+              <label class="form-label">Card Type</label>
+              <!-- <input type="text" id="cardType" name="cardType" formControlName="cardType" class="form-control" placeholder=""> -->
+              <select name="cardType" id="cardType"  class="form-select" formControlName="cardType"
+              ngClass="{
+                'is-invalid': submitted && formControls('cardType').errors,
+                'is-Dirty': form.get('cardType').dirty
+              }">
+              <option value="" disabled selected hidden>Please Select</option>
+                <option *ngFor="let data2 of data.CardType" [value]="data2.key">
+                 {{data2.label}}
+                </option>
+            </select>
+            </div>
+
+           <div class="col-md-3" >
+              <label class="form-label">Card # last 4 digit</label>
+              <input type="text" id="lastDigits" name="lastDigits" formControlName="lastDigits" class="form-control" placeholder="">
+           </div>
+       </div>
+
+
+
+       <div class="row mt-1">
+           <div class="col-md-3">
+              <h5>Transation ID / Comments</h5>
+           </div>
+
+           <div class="col-md-9">
+              <textarea id="comments" name="comments" formControlName="comments" class="form-control" placeholder="Transation ID / Comments"></textarea>
+           </div>
+      </div>
+
+
+      <div class="row mb-5">
+            <div class="col-md-12 my-3">
+              <button type="submit" [disabled]="isButtonDisabled"
+              class="btn btn-outline-primary text-uppercase">Submit</button>
+            </div>
+      </div>
+
+      <!-- <div class="row mb-5">
+        <div class="col-md-12 my-3">
+          <button type="button" class="btn btn-outline-primary text-uppercase">Dismiss</button>
+          <button type="button" class="btn btn-secondary text-uppercase">Check-Out</button>
+          <button type="button" class="btn btn-outline-primary text-uppercase">Check-Out with Invoice</button>
+        </div>
+  </div> -->
+
+  </form>
+  </div>
+</div>

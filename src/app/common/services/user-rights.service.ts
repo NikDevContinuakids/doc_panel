@@ -57,11 +57,20 @@ export class UserRigthsService {
   public getPolicyCreationForm(): any {
     return this.apiService.get(userRightsConstants.API.getPolicyCreationForm);
   }
+  public getAssignPolicyForm(): any {
+    return this.apiService.get(userRightsConstants.API.getAssignPolicyForm);
+  }
 
   public getPolicyDetails(): any {
     return this.apiService.get(userRightsConstants.API.getPolicyDetails);
   }
+  public getAllPolicy(): any {
+    return this.apiService.get(userRightsConstants.API.getAllPolicy);
+  }
 
+  public AssignPolicyUserRights(request: any): any {
+    return this.apiService.post(userRightsConstants.API.AssignPolicyUserRights, request);
+  }
   public deletePolicyDetails(request: any): any {
     return this.apiService.post(userRightsConstants.API.deletePolicyDetails, request);
   }

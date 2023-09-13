@@ -1,5 +1,16 @@
+<style>
+  @media print {
+      #hideOnPrint {
+	  visibility: hidden;
+	}
+	
+  }
+</style>
+
+
+
 <!-- Start Modal -->
-<div
+<!-- <div
   class="modal fade"
   id="dynamicCompModal"
   tabindex="-1"
@@ -11,7 +22,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">
-          {{ headerName }}
+          {{ headerName2 }}
         </h5>
         <button
           id="closebuttonl"
@@ -23,23 +34,83 @@
         ></button>
       </div>
       <div class="modal-body">
+        
         <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
       </div>
     </div>
   </div>
-</div>
+</div> -->
 <!-- End Modal -->
 
-<div class="row g-4 p-0">
-  <div class="col-md-3 fullheight px-0">
+
+
+<div class="row" id="hideOnPrint">
+  <div class="col-md-12">
+    <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div>
+    <div class="pt-2" routerLink="/doctor/doctor-appointment-dashboard">
+      <a
+              title="Back"
+              class="backbutton"
+              >
+              <i class="bi bi-arrow-left-circle-fill"></i> Back
+  </a>
+  
+  <!-- <a title="Back to Home" class="float-end backbutton me-3" routerLink="/dashboard">
+    <i class="bi bi-house-fill"></i> Home</a> -->
+    </div>
+     <div class="row">
+     <nav class="col-md-6">
+      <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+      <li class="breadcrumb-item"><a routerLink="/doctor/doctor-appointment-dashboard">{{routingID}}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Appointment Details</li>
+      </ol>
+    </nav>
+    <h5 class="col-md-6 float-end">
+     <strong> Patient Name : {{patientnameForDoctor}}</strong>
+    </h5>
+  </div>
+  </div>
+</div>
+
+<div class="row  p-0" id="hideOnPrint">
+
+  <nav aria-label="breadcrumb" class="d-none">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+      <li class="breadcrumb-item"><a href="/doctor/doctor-appointment-dashboard">Doctor Portal</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Common elements</li>
+    </ol>
+  </nav>
+ 
+    <div class="dashboardmenuicon my-1">
+      <span class="nav-item " >
+        <a id="mobilemenuicon"  data-bs-toggle="offcanvas" href="#offcanvasExample"  aria-controls="offcanvasExample">
+          <i class="bi bi-list"></i>
+        </a>
+        QUICK LINKS
+      </span>
+    </div>
+    <div class="offcanvas offcanvas-end offcanvas-end2  offcanvas-end2 menudiv menudiv_hover" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+      <div class="offcanvas-body">
+              <div style="background-color: aliceblue !important;" class="weblinks  p-4 pe-0 text-white position-absolute top-0 end-0">
+                <button type="button" class="btn-close position-absolute top-0 end-0 closeicon" data-bs-dismiss="offcanvas" aria-label="Close"><span class="bi bi-x-lg text-white"></span></button>
+  
+              <div class="col-md-3 fullheight px-0">
     <div
       class="nav flex-column nav-pills"
       id="v-pills-tab"
       role="tablist"
       aria-orientation="vertical"
+      data-bs-dismiss="offcanvas"aria-label="Close"
     >
       <button
-        *ngFor="let item of doctorMenuItem"
+     
+        *ngFor="let item of doctorMenuItem; let i=index"
+        (click)="dashboardRouting(i,item.routingUrl)"
+        [ngClass]="i==dashboardId?'active':''"
         class="nav-link"
         [attr.id]="item['MenuID']"
         data-bs-toggle="pill"
@@ -49,34 +120,92 @@
         [attr.aria-controls]="item['target']"
         aria-selected="false"
       >
-        {{ item["label"] }}
+        <!-- {{ item["label"] }}&nbsp;<span *ngIf ="i==0">(Consult ID:{{doctorIDS}})</span> -->
+        {{ item["label"] }}&nbsp;<span *ngIf ="i==0">({{showconsultId}}:{{id}})</span>
+
+        <br  *ngIf="item['Details']"/>
+        <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']"
+          >{{patientDetails['Patient']}}</span
+        >
+        <span class="badge rounded-pill bg-secondary"  *ngIf="item['Details']"
+          >{{patientDetails['Gender']}}</span
+        >
+        <span class="badge rounded-pill bg-secondary"  *ngIf="item['Details']">{{patientDetails['Date']}}</span
+        >
+        <!-- <span>
+          hello
+        </span>
+          <button *ngFor="let item of patientData" >
+              ID: {{ item.consultId }}
+          </button> -->
+        <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']">
+          <strong>Reason for consult:</strong> {{patientDetails['Procedure']}}
+        </span>
+      </button>
+    </div>
+  </div>          </div>
+      </div>
+    </div>
+    
+  <div class="col-md-3 fullheight px-0 dashboard-menu-desktop">
+    <div
+      class="nav flex-column nav-pills"
+      id="v-pills-tab"
+      role="tablist"
+      aria-orientation="vertical"
+    >
+
+      <button
+        *ngFor="let item of doctorMenuItem; let i=index"
+        (click)="dashboardRouting(i,item.routingUrl)"
+
+        [ngClass]="i==dashboardId?'active':''"
+        class="nav-link"
+        [attr.id]="item['MenuID']"
+        data-bs-toggle="pill"
+        [attr.data-bs-target]="'#' + item['target']"
+        [attr.type]="item['type']"
+        role="tab"
+        [attr.aria-controls]="item['target']"
+        aria-selected="false"
+      >
+        <!-- {{ item["label"] }}&nbsp;<span *ngIf ="i==0">(Consult ID:{{doctorIDS}})</span> -->
+        {{ item["label"] }}&nbsp;<span *ngIf ="i==0">({{showconsultId}}:{{id}})</span>
+
         <br *ngIf="item['Details']" />
         <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']"
-          >{{item['Details']['Patient']}}</span
+          >{{patientDetails['Patient']}}</span
         >
         <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']"
-          >{{item['Details']['Gender']}}</span
+          >{{patientDetails['Gender']}}</span
         >
-        <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']">{{item['Details']['Date']}}</span
+        <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']">{{patientDetails['Date']}}</span
         >
+        <!-- <span>
+          hello
+        </span>
+          <button *ngFor="let item of patientData" >
+              ID: {{ item.consultId }}
+          </button> -->
         <span class="badge rounded-pill bg-secondary" *ngIf="item['Details']">
-          <strong>Reason for consult:</strong> {{item['Details']['Procedure']}}
+          <strong>Reason for consult:</strong> {{patientDetails['Procedure']}}
         </span>
       </button>
     </div>
   </div>
 
   <div class="col-md-9">
-    <div class="tab-content" id="v-pills-tabContent">
+    <router-outlet></router-outlet>
+    <!-- <div class="tab-content" id="v-pills-tabContent">
       <div
-        class="tab-pane fade"
+        class="tab-pane fade in show active"
         id="v-pills-medical-history"
         role="tabpanel"
         aria-labelledby="v-pills-medical-history-tab"
         tabindex="0"
       >
         <div class="tab-content-new">
-          <h4>Medical History</h4>
+          <h4>Medical Profile</h4>
           <ul class="nav nav-tabs">
             <li class="nav-item">
               <a
@@ -143,6 +272,19 @@
                 >Session Progress</a
               >
             </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="provisional-diagnosis-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#provisional-diagnosis-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="provisional-diagnosis-tab-pane"
+                aria-selected="false"
+                >Provisional Diagnosis</a
+              >
+            </li>
           </ul>
 
           <div class="tab-content border" id="myTabContent">
@@ -189,6 +331,15 @@
               tabindex="0"
             >
              <app-doctor-session-progress></app-doctor-session-progress>
+            </div>
+            <div
+              class="tab-pane fade"
+              id="provisional-diagnosis-tab-pane"
+              role="tabpanel"
+              aria-labelledby="provisional-diagnosis-tab"
+              tabindex="0"
+            >
+             <app-show-provisional-diagnosis></app-show-provisional-diagnosis>
             </div>
           </div>
         </div>
@@ -263,6 +414,15 @@
       </div>
       <div
         class="tab-pane fade"
+        id="v-pills-prescription"
+        role="tabpanel"
+        aria-labelledby="v-pills-prescription-tab"
+        tabindex="0"
+      >
+      <app-prescription></app-prescription>
+      </div>
+      <div
+        class="tab-pane fade"
         id="v-pills-review"
         role="tabpanel"
         aria-labelledby="v-pills-review-tab"
@@ -279,6 +439,6 @@
       >
         <app-doctor-patient-service></app-doctor-patient-service>
       </div>
-    </div>
+    </div> -->
   </div>
 </div>

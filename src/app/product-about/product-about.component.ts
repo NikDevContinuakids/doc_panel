@@ -39,15 +39,15 @@ export class ProductAboutComponent implements OnInit {
     });
 
     if(!this.Id){
-      this.getFormFields();
+      // this.getFormFields();
       this.title='Add Product';
       this.submitButtonTitle = 'Submit';
     } else {
      this.title = 'Edit Product';
      this.submitButtonTitle = 'Update';
-     this.EditData(this.Id);
+    //  this.EditData(this.Id);
    }
-    
+
   }
 
   EditData(Id){
@@ -56,23 +56,20 @@ export class ProductAboutComponent implements OnInit {
         this.forms = [];
         this.forms.push(data['result']);
       }
-  
-      // alert(JSON.stringify(data['result'])); 
+
     });
   }
 
 
 
   getFormFields() {
-    debugger;
     this.histservice.AddproductCatalogForm().subscribe(data => {
       if (data.hasOwnProperty('result')) {
         this.forms = [];
         this.forms.push(data['result']);
       } else if (data.hasOwnProperty('err')) {
-  
+
       }
-      // alert(JSON.stringify(data['result'])); 
     });
   }
 
@@ -93,7 +90,6 @@ export class ProductAboutComponent implements OnInit {
   }
 
   SubmitData(data) {
-    debugger;
     this.formData = new FormData();
     let obj = {
       'branch': data.branch,
@@ -108,11 +104,11 @@ export class ProductAboutComponent implements OnInit {
       'Categories':data.Categories,
       'ID':''
     }
-    if (this.Id)  
+    if (this.Id)
     obj["ID"] =this.Id;
 
     this.formData.append('data', JSON.stringify(obj));
-    if(this.myFiles.length > 0){ 
+    if(this.myFiles.length > 0){
     for (var i = 0; i < this.myFiles.length; i++) {
       this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
     }
@@ -127,55 +123,55 @@ export class ProductAboutComponent implements OnInit {
   }
 
 
-}                                                                                                                                                                                                                                                                                                                                                                                    
+}
 
 // this.forms.push([
 //   {
-//     "type": "row", 
-//     "name": "", 
-//     "formControlName": "", 
-//     "label": " ", 
-//     "align": "1h", 
-//     "value": "", 
-//     "className": "", 
+//     "type": "row",
+//     "name": "",
+//     "formControlName": "",
+//     "label": " ",
+//     "align": "1h",
+//     "value": "",
+//     "className": "",
 //     "childControl": [
 //       {
-//         "type": "file", 
-//         "name": "fileCtrl", 
-//         "formControlName": "fileCtrl", 
-//         "label": " ", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "file",
+//         "name": "fileCtrl",
+//         "formControlName": "fileCtrl",
+//         "label": " ",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-5"
 //       },
 //       {
-//         "type": "textarea", 
-//         "name": "itemName", 
-//         "formControlName": "itemName", 
-//         "label": "Item Name", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "textarea",
+//         "name": "itemName",
+//         "formControlName": "itemName",
+//         "label": "Item Name",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-7"
 //       }
 //     ]
 //   },
 //   {
-//     "type": "row", 
-//     "name": "", 
-//     "formControlName": "", 
-//     "label": " ", 
-//     "align": "2h", 
-//     "value": "", 
-//     "className": "", 
+//     "type": "row",
+//     "name": "",
+//     "formControlName": "",
+//     "label": " ",
+//     "align": "2h",
+//     "value": "",
+//     "className": "",
 //     "childControl": [
-     
+
 //       {
-//         "type": "dropdown", 
-//         "name": "itemType", 
-//         "formControlName": "itemType", 
-//         "label": "Item Type", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "dropdown",
+//         "name": "itemType",
+//         "formControlName": "itemType",
+//         "label": "Item Type",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-2",
 //         "options":[
 //           {
@@ -193,88 +189,88 @@ export class ProductAboutComponent implements OnInit {
 //         ]
 //       },
 //       {
-//         "type": "textarea", 
-//         "name": "bonus", 
-//         "formControlName": "bonus", 
-//         "label": "Loyality Bonus", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "textarea",
+//         "name": "bonus",
+//         "formControlName": "bonus",
+//         "label": "Loyality Bonus",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-3"
 //       },
 //       {
-//         "type": "textarea", 
-//         "name": "description", 
-//         "formControlName": "description", 
-//         "label": "Description", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "textarea",
+//         "name": "description",
+//         "formControlName": "description",
+//         "label": "Description",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-7"
 //       }
 //     ]
-//   },  
+//   },
 //   {
-//     "type": "row", 
-//     "name": "", 
-//     "formControlName": "", 
-//     "label": "", 
-//     "align": "1h", 
-//     "value": "", 
-//     "className": "", 
+//     "type": "row",
+//     "name": "",
+//     "formControlName": "",
+//     "label": "",
+//     "align": "1h",
+//     "value": "",
+//     "className": "",
 //     "childControl": [
 //       {
-//         "type": "textarea", 
-//         "name": "manufacturer", 
-//         "formControlName": "manufacturer", 
-//         "label": "Manufacturer", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "textarea",
+//         "name": "manufacturer",
+//         "formControlName": "manufacturer",
+//         "label": "Manufacturer",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-3"
 //       },
 //       {
-//         "type": "textarea", 
-//         "name": "suitedFor", 
-//         "formControlName": "suitedFor", 
-//         "label": "Best Suited For", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "textarea",
+//         "name": "suitedFor",
+//         "formControlName": "suitedFor",
+//         "label": "Best Suited For",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-3"
 //       },
 //       {
-//         "type": "textarea", 
-//         "name": "recommendation", 
-//         "formControlName": "recommendation", 
-//         "label": "Recommendation", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "textarea",
+//         "name": "recommendation",
+//         "formControlName": "recommendation",
+//         "label": "Recommendation",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-3"
 //       },
 //       {
-//         "type": "textarea", 
-//         "name": "ingredients", 
-//         "formControlName": "ingredients", 
-//         "label": "Ingredients", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "textarea",
+//         "name": "ingredients",
+//         "formControlName": "ingredients",
+//         "label": "Ingredients",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-3"
 //       }
 //     ]
 //   },
 //   {
-//     "type": "row", 
-//     "name": "", 
-//     "formControlName": "", 
-//     "label": "", 
-//     "align": "2h", 
-//     "value": "", 
-//     "className": "", 
+//     "type": "row",
+//     "name": "",
+//     "formControlName": "",
+//     "label": "",
+//     "align": "2h",
+//     "value": "",
+//     "className": "",
 //     "childControl": [
 //       {
-//         "type": "textarea", 
-//         "name": "categories", 
-//         "formControlName": "categories", 
-//         "label": "Categories", 
-//         "align": null, 
-//         "value": "", 
+//         "type": "textarea",
+//         "name": "categories",
+//         "formControlName": "categories",
+//         "label": "Categories",
+//         "align": null,
+//         "value": "",
 //         "className": "col-sm-12"
 //       }
 //     ]

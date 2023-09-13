@@ -1,10 +1,13 @@
+import { DatePipe } from "@angular/common";
 import { Component, EventEmitter, Input, Output, ViewChild } from "@angular/core";
-import { FormArray, FormControl, FormGroup, Validators } from "@angular/forms";
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { NgToastService } from "ng-angular-popup";
+import { IDropdownSettings } from "ng-multiselect-dropdown";
 import { BehaviorSubject } from "rxjs";
 import { CommonFuntion } from "./commonFunction";
 import { ApiService } from "./services/api.service";
 import { DoctorService } from "./services/doctor.service";
+// import {  IDropdownSettings } from "ng-multiselect-dropdown";
 
 @Component({
   selector: "dynamic-form-builder",
@@ -35,12 +38,17 @@ export class DynamicFormBuilderComponent {
   @Input() events = new BehaviorSubject(0);
   meridian = true;
   time = { hour: 13, minute: 30 };
-
+  selectedItems = [];
+  dropdownList = [];
+  dropdownSettings:IDropdownSettings={};
+  dropDownForm:FormGroup;
+  // dropdownSettings :IDropdownSettings;
   constructor(private commonFuntion: CommonFuntion,
-    private obj_doctorService: DoctorService,
-    private toast: NgToastService,) { }
+    private obj_doctorService: DoctorService,private datePipe: DatePipe,
+    private toast: NgToastService,private fb: FormBuilder) { }
 
   fieldsCtrls = {};
+  todayDate;
   ngOnInit() {
     this.fieldsCtrls = {};
     for (const f of this.fields) {
@@ -55,22 +63,22 @@ export class DynamicFormBuilderComponent {
       else {
         this.bindControl(f);
       }
-      // if (f.type !== "checkbox") {
-      //     this.fieldsCtrls[f.name] = new FormControl(
-      //       f.value || "",
-      //       this.commonFuntion.bindValidations(f.validations || [])
-      //     );
-      // } else {
-      //   const opts = {};
-      //   for (const opt of f.options) {
-      //     opts[opt.key] = new FormControl(opt.value);
-      //   }
-      //   this.fieldsCtrls[f.name] = new FormGroup(opts);
-      // }
+
     }
 
     Object.keys(this.fieldsCtrls).map(x => { if(!x){ delete this.fieldsCtrls[x]; }});
     this.form = new FormGroup(this.fieldsCtrls);
+
+    this.todayDate=this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+
+    this.dropdownSettings = {
+      idField: 'key',
+      textField: 'label',
+      allowSearchFilter: true,
+      singleSelection: true,
+      closeDropDownOnSelection:true
+    };
+
   }
 
   private checkboxListCtrls(optionData, selectedData): FormArray {
@@ -304,13 +312,15 @@ export class DynamicFormBuilderComponent {
   //   }
   //   return null;
   // }
-
+  isButtonDisabled = false;
   submitData(event: Event) {
+    
     event.preventDefault();
     event.stopPropagation();
-    debugger;
     this.submitted = true;
     if (this.form.valid) {
+      this.isButtonDisabled = true;
+
       this.fields.forEach(data => {
         if (data.type == "checkbox") {
           let checkBoxValues = this.form.value[data.formControlName];
@@ -322,9 +332,14 @@ export class DynamicFormBuilderComponent {
           this.form.value[data.formControlName] = obj;
         }
       });
+      setTimeout(() => {
+        this.isButtonDisabled = false;
+      }, 2000); // Enable the button after 2 seconds
       this.onSubmit.emit(this.form.value);
       this.submitted = false;
+      
     }
+
     // else {
     //   this.validateAllFormFields(this.form);
     //   // this.submitted = false;

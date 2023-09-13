@@ -1,0 +1,51 @@
+
+<div class="card p-10">
+    <form [formGroup]="form" class="d-flex justify-content-between">
+        <select formControlName="analytics" name="analytics" (change)="changeDropdown($event)">
+            <option value="700">New enrolments</option>
+            <option value="701">New enrolments by gender</option>
+            <option value="702">New enrolments center wise</option>
+            <option value="703">Online Consultation</option>
+            <option value="705">Average invoice value</option>
+            <option value="706">Enrolments outside India</option>
+        </select>
+        <div>
+            <!-- <button (click)="userData('7days')" class="active">7 D</button>&nbsp; -->
+            <!-- <button (click)="userData('1month')">1 M</button>&nbsp; -->
+            <!-- <button  (click)="downloadGraph()">Download</button>&nbsp; -->
+            <button *ngIf="showGraph" id="hideButton" (click)="hideAllGraphs()">Hide All Graphs</button>&nbsp;
+            <button *ngIf="!showGraph" id="hideButton" (click)="showAllGraphs()">Show All Graphs</button>&nbsp;
+            <button (click)="userData('3month','3M')"[ngClass]="activeButton=='3M'?'btn-primary':''">3 M</button>&nbsp;
+            <button (click)="userData('6month','6M')" [ngClass]="activeButton=='6M'?'btn-primary':''">6 M</button>&nbsp;
+            <button (click)="userData('1year','1Y')" [ngClass]="activeButton=='1Y'?'btn-primary':''">1 Y</button>&nbsp;
+            <!-- <input type="date"> -->
+        </div>
+    </form>
+    
+    <div id="container4"></div>
+</div>
+
+
+
+
+<div class="card p-10 mt-5">
+    <div [formGroup]="form2" class="d-flex justify-content-between">
+        <select formControlName="analytics" name="analytics" >
+            <option value="707">Age Range</option>
+            <option value="708">Package</option>
+            <option value="709">Average Patient Value</option>
+            <option value="710">Revenue</option>
+    
+        </select>
+        <div>
+            <button (click)="userData2('7days')">7 D </button>&nbsp;
+            <button (click)="userData2('1month')">1 M</button>&nbsp;
+            <button (click)="userData2('1month')">3 M</button>&nbsp;
+            <button (click)="userData2('1month')">6 M</button>&nbsp;
+            <button (click)="userData2('1month')">1 Y</button>&nbsp;
+            <input type="date">
+        </div>
+    </div>
+    <div id="container2"></div>
+</div>
+<!-- <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions"></highcharts-chart> -->

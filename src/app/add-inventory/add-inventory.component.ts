@@ -14,9 +14,9 @@ export class AddInventoryComponent implements OnInit {
   public form: FormGroup;
   title: string;
   submitButtonTitle: string;
-  ID: string; 
+  ID: string;
   PID: any;
-  constructor(private histservice: historyService,   
+  constructor(private histservice: historyService,
      private route: ActivatedRoute,
      private api: ApiService,
 
@@ -29,7 +29,7 @@ export class AddInventoryComponent implements OnInit {
         this.title = 'Edit Package';
         this.submitButtonTitle = 'Update';
         // this.EditData(this.ID);
-      } 
+      }
       else {
         this.getFormFields();
         this.title = 'Add Package';
@@ -45,7 +45,6 @@ export class AddInventoryComponent implements OnInit {
   }
 
   SubmitData(data) {
-    debugger;
     Object.keys(data).map(x => { if(x == " "){ delete data[x]; }});
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       this.histservice.submitInventoryForm(data).subscribe(response => {
@@ -54,15 +53,14 @@ export class AddInventoryComponent implements OnInit {
       });
     }
     else {
-      if (this.PID != null && this.PID != undefined && this.PID != "") {
-        data["PID"] = this.PID;
-      }
-      else {
-        data["PID"] = "1";
-      }
+      // if (this.PID != null && this.PID != undefined && this.PID != "") {
+      //   data["PID"] = this.PID;
+      // }
+      // else {
+      //   data["PID"] = "1";
+      // }
       this.histservice.submitInventoryForm(data).subscribe(response => {
         alert(response.msg);
-        debugger;
         ApiService.closeModal7.next('1');
       });
 

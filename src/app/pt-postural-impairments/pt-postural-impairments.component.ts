@@ -15,7 +15,13 @@ export class PTPosturalImpairmentsComponent implements OnInit {
   PID: string;
   title: string;
   submitButtonTitle: string;
-
+page7=false;
+page8=true;
+page9=false;
+appointmentId;
+public columnData:any[]=[]
+public rowData:any[]=[]
+showData;
   constructor(
     private histservice: historyService,
     private route: ActivatedRoute,
@@ -23,37 +29,65 @@ export class PTPosturalImpairmentsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
-      this.ID = params['ID'];
-      this.PID = params['PID'];
-      if (this.ID != null && this.ID != undefined && this.ID != "") {
-        this.EditData(this.ID);
-        this.title = 'Edit PT Range Speed of Movement';
-        this.submitButtonTitle = 'Update';
-      }
-      else {
-        this.getFormFields();
+    ApiService.historyCardData.subscribe((data:string)=>{
+      this.showData=data
+    })
+      this.appointmentId = JSON.parse(localStorage.getItem('appointmentId'));
+      this.route.queryParams.subscribe(params => {
+      this.PID = JSON.parse(localStorage.getItem('patientPid'));
+      // if (this.ID != null && this.ID != undefined && this.ID != "") {
+      //   this.EditData(this.ID);
+      //   this.title = 'Edit PT Range Speed of Movement';
+      //   this.submitButtonTitle = 'Update';
+      // }
+      // else {
+       
+     // }
+    })
+    if(this.showData){
+      this.viewData()
+      
+    }else{
+      this.getFormFields();
         this.title = 'Add PT Postural Impairments';
         this.submitButtonTitle = 'Submit';
-      }
+  }
+  }
+
+  viewData(){
+    let obj={}
+    obj['pid']=this.PID
+    this.histservice.viewVisitReasonForm(obj).subscribe((data)=>{
+      this.columnData=Object.keys(data['result'][0])
+      this.columnData.splice(0,1)
+      this.rowData=data['result']
     })
   }
 
-  EditData(ID) {
-    //   this.histservice.getRoomEditForm(ID).subscribe(response => {
-    //   this.forms.push(response['result']);
-    // });
-  }
-
+  visitId;
   getFormFields() {
-    this.histservice.getPTPosturalImpairments().subscribe(data => {
+    let obj = {};
+    obj['PID']=this.PID;
+    obj['Aid']=this.appointmentId;
+    this.histservice.getPTPosturalImpairments(obj).subscribe(data => {
+      this.visitId = data['Id'];
       this.forms.push(data['result']);
     });
   }
+  next(){
+    this.page8=false
+    this.page9=true
+  }
+  previous(){
+    this.page8=false
+    this.page7=true
+  }
 
   SubmitData(data) {
-    if (this.ID != null && this.ID != undefined && this.ID != "") {
-      data["PID"] = this.ID;
+    if (this.PID != null && this.PID != undefined && this.PID != "") {
+      data["PID"] = this.PID;
+      data['Aid'] = this.appointmentId;
+      data['Id'] = this.visitId==undefined?'':this.visitId;
       this.histservice.submitPTPosturalSystemImpairments(data).subscribe(response => {
         if(response.hasOwnProperty('msg')){
           this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});

@@ -23,6 +23,7 @@ export class OrganisationRegistrationComponent implements OnInit {
 
   constructor(
     private orgService: OrganisationService,
+    private router: Router,
     private route: ActivatedRoute,
     private toast: NgToastService,
   ){}
@@ -42,6 +43,13 @@ export class OrganisationRegistrationComponent implements OnInit {
       }
     });
   }
+  // send(){
+  //   // 
+  //   let input = {"idToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImFmYzRmYmE2NTk5ZmY1ZjYzYjcyZGM1MjI0MjgyNzg2ODJmM2E3ZjEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiI2MTMwNDgzMzg4OS11aW1qODA4MDZsMjIxOWFrNHU5NTdtMnB2bm5lYmQ5bi5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsImF1ZCI6IjYxMzA0ODMzODg5LTJmZWViYjQ1OTY2czdsYTdxODFkMHNxbnAzdGtsazRvLmFwcHMuZ29vZ2xldXNlcmNvbnRlbnQuY29tIiwic3ViIjoiMTE4MjgzMjIwMDk4NjY5Mjg5NDMyIiwiZW1haWwiOiJpc2hhbnRkcmVhbXMxQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJhdF9oYXNoIjoiVlZyWmFsNS1DSk53eW9lSVg4eWIyUSIsIm5vbmNlIjoiU3REVzVkSEh1Q1pib29vQWE0M1hrTTdZdTJ6MmNnWHlWVGxBUmcyZEUtWSIsIm5hbWUiOiJEZW1vIEFjY291bnQiLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUVkRlRwNm9uSnlZQkMzMmlLRmdfT251WFY3c0xSeXJ2X2IwNG5FeFdQb1o9czk2LWMiLCJnaXZlbl9uYW1lIjoiRGVtbyIsImZhbWlseV9uYW1lIjoiQWNjb3VudCIsImxvY2FsZSI6ImVuIiwiaWF0IjoxNjc1MDc1NjM0LCJleHAiOjE2NzUwNzkyMzR9.jDwa99XaYUu711YQ478ZU-L7Wcd8dcOq7z0pOWNM5nyP1fvWfcNt8GWOJ0kTXiVi_yXmc0280RQRGam94gFFu7ONgqj4ghLjEPDXzmZOesPJu4wRlbmMPqcUVAgqw6cWZ7PShNgfR-r21QbPYrF1f-t_R-5RC45aHHjVFqGR4ke3tiSdS_G5t_P2vEf9F_7oqRan9hSYaAEDGE1xJtrKOPZKdys0OMEEqbXxljPNwha-elQcahfX-NWHO2S0-pD9z3nIpQq02nRC4JTtGO1k2GmAJMwgIxgwlrD6touUzJ7XdIGwcbf2-y7iKygyMQPZf1YynMmMJWZk2YEAUfb74g", "scopes": ["openid", "https://www.googleapis.com/auth/userinfo.profile", "https://www.googleapis.com/auth/userinfo.email"], "serverAuthCode": "4/0AWtgzh5h3rvXB9cJ030d_dIVldaji7fgMmuj5xJPolYEtkY-_pdk2VHSD-yoePHmNsmt2Q", "user": {"email": "ishantdreams1@gmail.com", "familyName": "Account", "givenName": "Demo", "id": "118283220098669289432", "name": "Demo Account", "photo": "https://lh3.googleusercontent.com/a/AEdFTp6onJyYBC32iKFg_OnuXV7sLRyrv_b04nExWPoZ=s120"}}
+  //   this.orgService.googleRegister(input).subscribe(data => {
+  //     this.forms.push(data['result']);
+  //   });
+  // }
 
   getField() {
     this.orgService.getAddOrgForm().subscribe(data => {
@@ -193,6 +201,7 @@ export class OrganisationRegistrationComponent implements OnInit {
     this.orgService.submitData(data).subscribe(response => {
       if(response.hasOwnProperty('msg')){
         this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        this.router.navigate (['/admin/admin-details/organisation'])
       } else if(response.hasOwnProperty('err')){
         this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
       }

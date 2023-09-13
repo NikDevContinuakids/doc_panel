@@ -1,16 +1,63 @@
 <div class="row mt-12 px-50">
     <div class="col-1"></div>
     <div class="col-10">
+      <h5>{{title}}</h5>
         <div class="card h-100">
             <div class="card-body">
-                <h5 class="card-title">{{title}}</h5>
-                <form >
-                   <dynamic-form-builder
+                <form [formGroup]="form">
+                  <div formArrayName="Diagnosis">
+                    <div *ngFor="let formData of Diagnosis.controls;let i=index" [formGroupName]="i" class="card p-2 mt-2">
+                 <div class="row">
+                  <div class="col-md-6">
+                    <label><b>Provisional Diagnosis</b></label>
+                    <select name="" id="" class="form-control" formControlName="ProvisionalDiagnosis" (change)="changeData($event,i)">
+                      <option value="Autism spectrum disorder">Autism spectrum disorder</option>
+                      <option value="Aspergers syndrome">Aspergers syndrome</option>
+                      <option value="Specific reading disorder">Specific reading disorder</option>
+                      <option value="Developmental disorder of speech and language">Developmental disorder of speech and language</option>
+                      <option value="Attention deficit hyperactivity disorde">Attention deficit hyperactivity disorde</option>
+                      <option value="Convulsions unspecified">Convulsions unspecified</option>
+                      <option value="Down syndrome">Down syndrome</option>
+                      <option value="Other developmental disorders of scholastic skills">Other developmental disorders of scholastic skills</option>
+                      <option value="Others">Others</option>
+                    </select>
+                    
+                  </div>
+                 <div class="col-md-6">
+                  <div *ngIf="showOthers[i]" class="col">
+                    <label><b>Others</b></label>
+                    <input type="text" formControlName="Others" name="Others" class="form-control">
+                    
+                  </div>
+                  <div class="col">
+                    <label><b>ICD Code</b></label>
+                    <input type="text" formControlName="ICDCode" name="ICDCode" class="form-control">
+                    
+                  </div>
+                 </div>
+                 </div>
+                <div class="row">
+                  <div class="col-md-10">
+                    <label><b>ICD Description</b></label>
+                    <textarea name="" id="" cols="30" rows="3" formControlName="ICDDescription" name="ICDDescription" class="form-control"></textarea>
+                    
+                  </div>
+                  <div class="col-2 mt-4">
+                    <span (click)="addForm()"  ><a type="button"  class="text-primary"><i class="bi bi-plus-circle-fill big-icons"></i></a></span> &nbsp;
+                                    <span *ngIf="i>0" (click)="removeForm(i)"><a  type="button"  class="text-primary"><i class="bi bi-dash-circle-fill big-icons"></i></a></span>
+                  </div>
+                </div>
+                   <!-- <dynamic-form-builder
                     *ngFor="let form of forms"
                     [fields]="form"
                     (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle">
-                  </dynamic-form-builder>
-            </form>
+                  </dynamic-form-builder> -->
+                </div>
+                <button (click)="submitData(form.value,0)" class="btn btn-outline-primary mt-2">Save</button> &nbsp;
+                <button (click)="submitData(form.value,1)" class="btn btn-outline-primary mt-2">Submit</button>
+
+                </div>
+                </form>
             </div>
         </div>
     </div>

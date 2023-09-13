@@ -2,22 +2,28 @@
 
 <div>
     <div class="row">
-        <div class=" d-flex justify-content-between bg-info p-1">
-            <i></i>
-
-            <h4>
-                <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)"
-                 [submitButtonTitle]="submitButtonTitle">
-                </dynamic-form-builder>
-            </h4>
-            <div>
-                <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('Add Inventory')"
-                    data-bs-toggle="modal" data-bs-target="#dynamicCompModal">
-                    <i class="bi bi-plus-lg"></i>Add
-                </button>
-            </div>
-
+        <div class="col">
+          <h5>Inventory</h5>
         </div>
+        <!-- <div class="col">
+
+            <select class="form-select pe-5">
+                <option value="" disabled selected hidden>Please Select Branch</option>
+                  <option *ngFor="let data of forms"  [value]="data.key">{{data.label}} </option>
+
+              </select> -->
+
+          <!-- <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)"
+          [submitButtonTitle]="submitButtonTitle">
+          </dynamic-form-builder> -->
+        <!-- </div> -->
+        <div class="col text-end">
+          <button class="btn btn-secondary float-end btn-sm" (click)="openModal('Add Inventory')"
+         data-bs-toggle="modal" data-bs-target="#dynamicCompModal">
+         <i class="bi bi-plus-lg"></i> Add Inventory
+           </button>
+        </div>
+        <br class="clear" />
 
     </div>
 

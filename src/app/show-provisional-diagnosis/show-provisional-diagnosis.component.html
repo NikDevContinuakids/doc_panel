@@ -1,0 +1,16 @@
+<div class="list-group w-auto" *ngFor="let item of form">
+  <a class="list-group-item list-group-item-action d-flex gap-3 py-3" aria-current="true">
+    <div class="d-flex gap-2 w-100 justify-content-between">
+      <div>
+        <p class="mb-0 "> Provisional Diagnosis : {{item.ProvisionalDiagnosis}} </p>
+        <p class="mb-0 ">  ICD Code : {{item.ICDCode}} </p>
+        <p class="mb-0 "> ICD Description: {{item.ICDDescription}} </p>
+        <p class="mb-0 "> Appointment ID : {{item.AppointmentId}} </p>
+      </div>
+      <small class="text-nowrap">
+        <a class="bg-info px-2 py-2 text-white" 
+       >{{item.Date}}</a>
+      </small>
+    </div>
+  </a>
+</div>

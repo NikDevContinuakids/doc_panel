@@ -1,4 +1,40 @@
+<div class="modal fade" id="dynamicPartnerModal" tabindex="-1" aria-labelledby="dynamicPartnerModalLabel" aria-hidden="true"
+  #dynamicPartnerModal>
+  <div class="modal-dialog modal-dialog-centered modal-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          Forgot Credentials
+        </h5>
+       
+        <button type="button" #closebutton id="closebutton" class="btn-close" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
 
+        <form [formGroup]="form3" >
+          <div class="text-center"><strong>Enter your official email address</strong></div>
+                 <input type="text" formControlName="email" name="email" class="form-control mt-1"
+                 [ngClass]="
+                 {
+                   'is-invalid': submitted3 && form3.controls['email'].errors}
+                   ">
+                   <div *ngIf="submitted3 && form3.controls['email'].errors" class="invalid-feedback">
+                    <div *ngIf="form3.controls.email.errors.email">Please enter a valid email address</div>
+      
+                </div>
+                 <div class="d-flex justify-content-center">
+                  <button class="btn-primary text-center mt-2" (click)="submitEmail(form3.value)">Submit</button>
+                 </div>
+                </form>
+        </div>
+      
+
+
+
+      </div>
+  </div>
+</div>
 <body class="text-center">
 
 <main class="form-signin w-100 m-auto">
@@ -14,15 +50,19 @@
       <input type="password" class="form-control" id="floatingPassword" formControlName="userPswd" placeholder="Password">
       <label for="floatingPassword">Password</label>
     </div>
+    
 
-    <div class="checkbox mb-3">
+    <!-- <div class="checkbox mb-3">
       <label>
         <input type="checkbox" value="remember-me"> Remember me
       </label>
-    </div>
+    </div> -->
     <button class="w-100 btn btn-lg btn-primary" type="submit">Sign in</button>
-  <p class="mt-5 mb-3 text-muted">&copy; 2022</p>
+    <p class="text-end mt-2" data-bs-toggle="modal" data-bs-target="#dynamicPartnerModal"><a >Forgot Credentials</a></p>
+
+  <p class="mt-3 mb-3 text-muted">&copy; 2023</p>
   </form>
+
 </main>
 </body>
 

@@ -1,0 +1,51 @@
+<div class="row">
+    <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Doctor</li>
+            <li class="breadcrumb-item active" aria-current="page">Bank Details</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div>
+
+
+<div class="card bg-warning">
+    Payouts of your consultation fee (after Continua Kids Platform Usage Fee deductions) will be transferred to the Bank Account mentioned below.In case of any issues, please contact us at
+</div>
+<strong class="text-success h5 my-2">Bank Details</strong>
+<form [formGroup]="form">
+    <div class="row">
+      <div class="col-md-4">
+        <label>Beneficiary Name</label>
+      <input type="text" value="Dr Himani Narula Khanna" name="beneficiaryName" formControlName="beneficiaryName" readonly class="form-control">
+      </div>
+      <div class="col-md-4">
+        <label>Account No.</label>
+      <input type="text" value="30098083060" name="accountNo" formControlName="accountNo" readonly class="form-control">
+      </div>
+      <div class="col-md-4">
+        <label>IFSC Code</label>
+      <input type="text" value="SBIN0004463" readonly  name="ifsc" formControlName="ifsc" class="form-control">
+      </div>
+    </div>
+   <div class="row">
+    <div class="col-md-4">
+      <label>Bank Name</label>
+    <input type="text" value="State Bank Of India"  name="bankName" formControlName="bankName" readonly class="form-control">
+    </div>
+   <div class="col-md-4">
+    <label>Branch</label>
+    <input type="text" value="DLF Phase III"  name="branch" formControlName="branch" readonly class="form-control">
+   </div>
+  <div class="col-md-4">
+    <label>City</label>
+    <input type="text" value="Gurgaon"  name="city" formControlName="city" readonly class="form-control">
+  </div>
+   </div>
+</form>

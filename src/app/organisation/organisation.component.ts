@@ -3,6 +3,9 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { NgToastService } from 'ng-angular-popup';
 import { ApiService } from '../common/services/api.service';
 import { OrganisationService } from '../common/services/organisation.service';
+import { Title } from '@angular/platform-browser';
+import { DoctorService } from '../common/services/doctor.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-organisation',
@@ -11,9 +14,11 @@ import { OrganisationService } from '../common/services/organisation.service';
 })
 
 export class OrganisationComponent implements OnInit {
+  public showData=true;
   submitButtonTitle = 'Submit';
   clinicForm: FormGroup;
   public form: FormGroup;
+  showSpinner = false;
   submitted = true;
   orgData = [];
   orgId: number;
@@ -39,8 +44,12 @@ export class OrganisationComponent implements OnInit {
       required: true,
     }
   ];
+  hello: any;
 
   constructor(private orgService: OrganisationService,
+    private obj_DoctorService: DoctorService,
+    private router: Router,
+    public title: Title,
     private toast: NgToastService,){
     this.form = new FormGroup({
       fields: new FormControl(JSON.stringify(this.fields)),
@@ -48,8 +57,49 @@ export class OrganisationComponent implements OnInit {
   }
 
   ngOnInit(){
+    
+    let routingDetails=this.router.url
+    if(routingDetails=="/admin/admin-details"){
+      this.showData=false
+    }
+    this.showSpinner = true;
     this.getSearchOrgForm();
     this.getOrgDetails();
+    
+    this.hello= this.title.getTitle();
+    this.userRightsData();
+  }
+
+  rightsData;
+  rightsDataView;
+  rightsDataAdd;
+  rightsDataDelete;
+  rightsDataActive;
+  rightsDataEdit;
+  notRights;
+  userRightsData() {
+    // let pageUrl;
+   
+    // pageUrl = this.router.url.split('/');
+    // pageUrl = pageUrl[2];
+    let obj = {};
+    // if(this.router.url=="/admin/admin-details"){
+    //   pageUrl="organisation"
+    // }
+    obj['pageUrl'] = "organisation";
+    this.obj_DoctorService.userRightsData(obj).subscribe((response) => {
+      this.rightsData = response['result'];
+      this.rightsDataView = response['result'][0]['Assign'];
+      this.rightsDataAdd = response['result'][1]['Assign'];
+      this.rightsDataEdit = response['result'][2]['Assign'];
+      this.rightsDataDelete = response['result'][3]['Assign'];
+      this.rightsDataActive = response['result'][4]['Assign'];
+
+      if(this.rightsDataView==false && this.rightsDataAdd==false
+        && this.rightsDataDelete==false && this.rightsDataActive==false && this.rightsDataEdit==false){
+          this.notRights = 'You are not allowed to this page';
+      }
+    });
   }
 
   getSearchOrgForm() {
@@ -60,6 +110,7 @@ export class OrganisationComponent implements OnInit {
 
   getOrgDetails(){
     this.orgService.getOrgDetails().subscribe(data => {
+      this.showSpinner = false;
       this.columnData = Object.keys(data['result'][0]);
       this.columnData.splice(0,1);
       this.rowData = data['result'];

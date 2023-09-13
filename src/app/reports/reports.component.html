@@ -1,0 +1,103 @@
+
+<div class="text-center">
+  <span class="lead text-primary">{{notRights}}</span>
+</div>
+<div *ngIf="rightsDataView==true">
+
+      <h5>
+        <strong>Admin</strong>
+        &nbsp;<small>(Please select date and type of report you want to view)
+        </small>
+      </h5>
+      <form [formGroup]="form4" (ngSubmit)="searchData(form4.value)">
+        <div class="col-12">
+          <div class="card mb-4 rounded-3 shadow-sm p-0">
+            <div class="card-header py-2 bg-light">
+              <h6
+                class="my-0 fw-normal arrowicons"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseSearchbox"
+                aria-expanded="true"
+                aria-controls="collapseSearchbox"
+              style="cursor: pointer;">
+                Search
+              </h6>
+            </div>
+            <div class="card-body collapse show" id="collapseSearchbox">
+              <div class="row">
+                <div class="col-2">
+                  <label>Report Type</label>
+                  <ng-select formControlName="ReportType" name="ReportType" id="ReportType">
+                    <ng-option *ngFor="let data of reportTypeData" [value]="data.key" >{{data.label}}</ng-option>
+                  </ng-select>
+                  
+                  
+                </div>
+                <div class="col-4">
+                  <label>Location</label>
+                <ng-multiselect-dropdown
+                 [settings]="dropdownSettings"
+                
+                 formControlName="Location"
+                
+                 [data]="locationData"
+                 [value]="locationData.keys">
+               </ng-multiselect-dropdown>
+                  <!-- <ng-select formControlName="Location" name="Location" id="Location">
+                    <ng-option value="data.key" *ngFor="let data of locationData">{{data.label}}</ng-option>
+                  </ng-select> -->
+                </div>
+                <div class="col-2">
+                  <label>From</label>
+    
+                  <input type="date" class="form-control" formControlName="From" name="From">
+                </div>
+                <div class="col-2">
+                  <label>To</label>
+    
+                  <input type="date" class="form-control" formControlName="To" name="To">
+                </div>
+    
+                <div class="col-md-2 mt-3">
+                  <div class="searchbuttons">
+                    <button type="submit" class="btn btn-primary me-2">Search</button>
+                    <button type="Reset" class="btn btn-danger">Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+      <!-- <dynamic-reportsearch-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="searchData($event)"
+      [submitButtonTitle]="submitButtonTitle">
+      </dynamic-reportsearch-builder> -->
+
+
+  <div class="export-container float-end m-1" *ngIf="showTableData==true">
+    <button class="btn btn-default btn-sm" (click)="exportTable()">
+      <i class="bi bi-download"></i> Download Report
+    </button>
+  </div>
+  <br class="clear">
+
+    <div class="text-center" *ngIf="showLabelData==true"><h4>No data found</h4></div>
+
+    <div class="table-responsive">
+      <table id="downloadAdminReport" class="table table-bordered textwrap mb-0">
+        <thead>
+          <tr class="table-dark">
+            <th class="border border-1 p-1 m-1" *ngFor="let columnName of columnData">
+              {{columnName}}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor = "let data of rowData">
+            <td *ngFor="let columns of columnData">{{data[columns]}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+</div>

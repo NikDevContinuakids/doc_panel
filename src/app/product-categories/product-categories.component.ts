@@ -5,6 +5,7 @@ import { AdItem } from '../common/dynamic-contents-files/ad-item';
 import { AdService } from '../common/dynamic-contents-files/ad.service';
 import { ApiService } from '../common/services/api.service';
 import { historyService } from '../common/services/history.service';
+import { NgToastService } from 'ng-angular-popup';
 
 @Component({
   selector: 'app-product-categories',
@@ -20,9 +21,12 @@ export class ProductCategoriesComponent implements OnInit {
   headerName: string;
   columnData :any[] = [];
   rowData :any[] = [];
+  filterString= "";
   constructor(private histservice: historyService,
     private adService: AdService,
     private api: ApiService,
+    private toast: NgToastService,
+
     private route: ActivatedRoute) { }
 
   ngOnInit(): void {
@@ -37,9 +41,7 @@ export class ProductCategoriesComponent implements OnInit {
   }
 
   getTableFields() {
-    debugger;
     this.histservice.getproductCatalogCategory().subscribe(data => {
-     debugger;
       this.columnData = Object.keys(data['result'][0]);
       this.columnData.splice(0,1);
       this.rowData = data['result'];
@@ -49,12 +51,15 @@ export class ProductCategoriesComponent implements OnInit {
 
 
   deleteproductCatalogCategory(data){
-    debugger;
     try {
       if(confirm("Are you sure to delete this?")) {
         this.histservice.deleteproductCatalogCategory(data).subscribe(data => {
-          alert(data['msg']);
-          this.getTableFields();
+          if(data.hasOwnProperty('msg')){
+            this.toast.success({detail:"Success",summary:data['msg'],duration:ApiService.PopupTimeout});
+          } else if(data.hasOwnProperty('err')){
+            this.toast.error({detail:"Error Message",summary:data['err'],duration:ApiService.PopupTimeout});
+          }  
+                     this.getTableFields();
         });
       }
     } catch(e){}
@@ -74,8 +79,11 @@ export class ProductCategoriesComponent implements OnInit {
 
   ActivateproductCatalogCategory(ID: number){
     this.histservice.ActivateproductCatalogCategory(ID).subscribe(data => {
-      alert(data['msg']);
-      // this.getTableFields();
+      if(data.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:data['msg'],duration:ApiService.PopupTimeout});
+      } else if(data.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:data['err'],duration:ApiService.PopupTimeout});
+      }         // this.getTableFields();
     });
   }
 }

@@ -1,0 +1,200 @@
+<div class="row">
+  <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a href="/doctor-appointment">Doctor Appointment</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Package Invoice</li>
+        </ol>
+      </nav>
+  </div>
+  </div>
+</div>
+<div class="justify-content-center">
+  <div class="col-sm-12">
+      <form [formGroup]="form" (ngSubmit)="onSubmit(form.value)" >
+
+
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Service Name<span class="text-red">*</span></label>
+                  <input type="text" formControlName="serviceName" id="serviceName" name="serviceName" class="form-control"
+                  [ngClass]="{
+                    'is-invalid':form.controls['serviceName'].errors}">
+                  <!-- <select name="serviceName" id="serviceName"  class="form-select" formControlName="serviceName"
+                  [ngClass]="{
+                    'is-invalid':submitted && form.controls['serviceName'].errors}">
+                  <option value="" disabled selected hidden>Please Select</option>
+                    <option >
+                    service1
+                    </option>
+                    <option>service2</option>
+                  </select> -->
+                </div>
+
+
+
+                <div class="col-md-2">
+                <label>Fee<span class="text-red">*</span></label>
+                <input type="text" formControlName="price" id="price" disabled="true"
+                 (change)="change($event)" name="price" class="form-control"
+                [ngClass]="{
+                  'is-invalid':form.controls['price'].errors}">
+                </div>
+
+
+
+                <div class="col-md-2">
+                <label>Tax(%)<span class="text-red">*</span></label>
+                <input type="text" formControlName="taxDiscount" (change)="change2($event)" id="taxDiscount" name="taxDiscount" class="form-control"
+                [ngClass]="{
+                  'is-invalid':form.controls['taxDiscount'].errors}">
+                </div>
+                <div class="col-md-2">
+                  <label>Tax(INR)</label>
+                  <input type="text" formControlName="taxInr" id="taxInr" disabled="true" (change)="change3($event)" name="taxInr" class="form-control">
+                  </div>
+
+                <div class="col-md-2">
+                <label>Total Cost</label>
+                <input type="text" disabled="true" formControlName="totalCost" id="totalCost" (change)="change4($event)" name="totalCost" class="form-control">
+                </div>
+              </div>
+
+
+          <div class="row">
+              <div class="col-md-4">
+                <h5>Tax</h5>
+              </div>
+
+
+              <div class="col-md-2">
+                <h5>CGST: <i class="bi bi-currency-rupee"></i>
+                  <input type="text" id="cgst" name="cgst" formControlName="cgst" class="form-control" [ngClass]="{
+                    'is-invalid':form.controls['cgst'].errors}">
+                </h5>
+              </div>
+
+              <div class="col-md-2">
+                <h5>SGST: <i class="bi bi-currency-rupee"></i>
+                  <input type="text" id="sgst" name="sgst" formControlName="sgst" class="form-control"
+                  [ngClass]="{
+                    'is-invalid':form.controls['sgst'].errors}">
+                </h5>
+              </div>
+          </div>
+
+          <div class="row">
+              <div class="col-md-4">
+                <h5>Invoice Total</h5>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Invoice Total</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                  <input type="text" disabled="true" id="invoiceTotal" name="invoiceTotal" (change)="change5($event)" formControlName="invoiceTotal" class="form-control"
+                 >
+                </div>
+              </div>
+          </div>
+
+
+         <div class="row">
+             <div class="col-md-4">
+                <h5>Select the package for billing</h5>
+             </div>
+
+             <div class="col-md-8">
+                <label class="form-label">Pre-paid package available for the session please select the package</label>
+                <div class="input-group">
+                  <!-- <input type="text"  id="sessionName" name="sessionName" formControlName="sessionName" class="form-control"> -->
+
+                  <select (change)="changeData($event)" name="sessionName" id="sessionName"  class="form-select" formControlName="sessionName">
+                  <option value="" disabled selected hidden>Please Select</option>
+                    <option *ngFor="let data of sessionName" [value]="data.MPPID" >
+                              {{data.MPP_PackageName}}
+                    </option>
+
+                  </select>
+                </div>
+              </div>
+         </div>
+         <div class="row mt-2">
+          <div class="col-md-4">
+             <h5>Session is part of pre-paid package</h5>
+          </div>
+
+          <div class="col-md-8">
+             <!-- <label class="form-label">Pre-paid package available for the session please select the package</label> -->
+             <div class="input-group">
+               <input disabled type="text" id="totalSessions" name="totalSessions" formControlName="totalSessions" class="form-control"
+               [ngClass]="{
+                'is-invalid':form.controls['totalSessions'].errors}">
+             </div>
+           </div>
+      </div>
+      <div class="row mt-2">
+          <div class="col-md-4">
+             <h5> Total Sessions availed till date</h5>
+          </div>
+
+          <div class="col-md-8">
+             <!-- <label class="form-label">Pre-paid package available for the session please select the package</label> -->
+             <div class="input-group">
+               <input readonly type="text" id="usedSession" name="usedSession" formControlName="usedSession" class="form-control"
+               [ngClass]="{
+                'is-invalid':form.controls['usedSession'].errors}">
+             </div>
+           </div>
+      </div>
+      <div class="row mt-2">
+          <div class="col-md-4">
+             <h5> Sessions available</h5>
+          </div>
+
+          <div class="col-md-8">
+             <!-- <label class="form-label">Pre-paid package available for the session please select the package</label> -->
+             <div class="input-group">
+               <input readonly type="text" id="availableSession" name="availableSession" formControlName="availableSession" class="form-control"
+               [ngClass]="{
+                'is-invalid':form.controls['availableSession'].errors}">
+             </div>
+           </div>
+      </div>
+      <div class="row mt-2">
+          <div class="col-md-4">
+             <h5>Payment Mode</h5>
+          </div>
+
+          <div class="col-md-8">
+             <!-- <label class="form-label">Pre-paid package available for the session please select the package</label> -->
+               <input type="radio" id="paymentMode" name="paymentMode" value="package" formControlName="paymentMode"
+               [ngClass]="{
+                'is-invalid':form.controls['paymentMode'].errors}">
+               <label for="paymentMode">Package</label>
+
+              </div>
+      </div>
+
+
+        <div class="row mb-5">
+              <div class="col-md-12 my-3">
+                <button type="submit"
+                class="btn btn-outline-primary text-uppercase" [disabled]="isButtonDisabled">Submit</button>
+              </div>
+        </div>
+
+        <!-- <div class="row mb-5">
+          <div class="col-md-12 my-3">
+            <button type="button" class="btn btn-outline-primary text-uppercase">Dismiss</button>
+            <button type="button" class="btn btn-secondary text-uppercase">Check-Out</button>
+            <button type="button" class="btn btn-outline-primary text-uppercase">Check-Out with Invoice</button>
+          </div>
+    </div> -->
+
+    </form>
+    </div>
+</div>

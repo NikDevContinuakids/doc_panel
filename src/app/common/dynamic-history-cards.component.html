@@ -1,15 +1,20 @@
-  <div class="row g-4 card-01-design mb-5 mt-2">
-    <div class="col-sm-6 col-md-4" *ngFor="let field of fields">
-      <a (click)="addModelHeader(field.label)" data-bs-toggle="modal" data-bs-target="#dynamicCompModal">
-        <div class="card h-100">
-          <div class="card-body">
-            <small>{{ field.label }}</small><br />
-            <div>
-              <h5 class="card-title"><i [class]="field.className"></i></h5>
-            </div>
-            <small class="text-muted">Add details</small>
+<div class="row g-4 card-01-design mb-5 mt-2">
+  <div class="col-sm-4 col-md-3" *ngFor="let field of fields">
+    <a >
+      <div class="card h-100">
+        <div class="card-body">
+          <span class="middlefont">{{ field.label }}</span><br />
+          <div>
+            <h5 class="card-title"><i [class]="field.className"></i></h5>
           </div>
         </div>
-      </a>
-    </div>
+        <div class="card-footer">
+          <div class="row">
+            <div (click)="addModelHeader(field.label,'')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal" class="col text-start"><span class="text-primary">Add details</span></div>
+            <div id="viewparticularData" (click)="addModelHeader(field.label,'1')" data-bs-toggle="modal" data-bs-target="#dynamicCompModal" class="col text-end"><span class="text-primary">View details</span></div>
+          </div>
+        </div>
+      </div>
+    </a>
   </div>
+</div>

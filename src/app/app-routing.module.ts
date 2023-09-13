@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 // import { ClinicRegistrationComponent } from "./clinic-registration/clinic-registration.component";
-import { ClinicComponent } from './clinic-module/clinic-details/clinic.component';
 import { FamilyComponent } from './family/family.component';
 import { OrganisationRegistrationComponent } from './organisation-registration/organisation-registration.component';
 import { OrganisationComponent } from './organisation/organisation.component';
@@ -110,7 +109,6 @@ import { DoctorAppointmentDashboardComponent } from './doctor-appointment-dashbo
 import { UserRightComponent } from './user-right/user-right.component';
 import { AddUserComponent } from './add-user/add-user.component';
 import { UserDetailsComponent } from './user-details/user-details.component';
-import { ClinicRegistrationComponent } from './clinic-module/clinic-registration/clinic-registration.component';
 import { DoctorService } from './common/services/doctor.service';
 import { UserRightsDetailsComponent } from './user-rights-details/user-rights-details.component';
 import { ProductAndServiceComponent } from './product-and-service/product-and-service.component';
@@ -121,8 +119,66 @@ import { SessionNote } from './common/constants/sessionNote.constants';
 import { DoctorAllAppointmentsComponent } from './doctor-all-appointments/doctor-all-appointments.component';
 import { RoomRegistrationComponent } from './room-registration/room-registration.component';
 import { CrmDetailsComponent } from './crm-details/crm-details.component';
+import { AdminComponent } from './admin/admin.component';
+import { AddInvoiceComponent } from './add-invoice/add-invoice.component';
+import { AddCouponsComponent } from './add-coupons/add-coupons.component';
+import { PatientinvoiceComponent } from './patientinvoice/patientinvoice.component';
+import { ShowPatientProfileComponent } from './show-patient-profile/show-patient-profile.component';
+import { PartnerOrgsComponent } from './partner-orgs/partner-orgs.component';
+import { ShowPackageComponent } from './show-package/show-package.component';
+import { LoyaltyPointsComponent } from './loyalty-points/loyalty-points.component';
+import { ShowInvoiceComponent } from './show-invoice/show-invoice.component';
+import { ShowCouponComponent } from './show-coupon/show-coupon.component';
+import { ShowAppointmentsComponent } from './show-appointments/show-appointments.component';
+import { CollectionReportComponent } from './collection-report/collection-report.component';
+import { AddPartnerOrgsComponent } from './add-partner-orgs/add-partner-orgs.component';
+import { ClinicComponent } from './clinic-details/clinic.component';
+import { ClinicRegistrationComponent } from './clinic-registration/clinic-registration.component';
+import { PresentPackageComponent } from './present-package/present-package.component';
+import { PackageInvoiceComponent } from './package-invoice/package-invoice.component';
+import { DoctorReferredByComponent } from './doctor-referred-by/doctor-referred-by.component';
+import { ShowReferredByDoctorComponent } from './show-referred-by-doctor/show-referred-by-doctor.component';
+import { BranchRightsComponent } from './branch-rights/branch-rights.component';
+import { NewPatientVisitComponent } from './new-patient-visit/new-patient-visit.component';
+import { DoctorBankDetailsComponent } from './doctor-bank-details/doctor-bank-details.component';
+import { DoctorProfileComponent } from './doctor-profile/doctor-profile.component';
+import { DoctorPatientComponent } from './doctor-patient/doctor-patient.component';
+import { CustomerSupportComponent } from './customer-support/customer-support.component';
+import { DoctorReportComponent } from './doctor-report/doctor-report.component';
+import { SendMessageComponent } from './send-message/send-message.component';
+import { DoctorAboutComponent } from './doctor-about/doctor-about.component';
+import { TherapistComponent } from './therapist/therapist.component';
+import { AddTherapistComponent } from './add-therapist/add-therapist.component';
+import { ViewInvoiceComponent } from './view-invoice/view-invoice.component';
+import { ShowPrescriptionComponent } from './show-prescription/show-prescription.component';
+import { ViewPackageComponent } from './view-package/view-package.component';
+import { ViewPartnerOrgsComponent } from './view-partner-orgs/view-partner-orgs.component';
+import { AvailablePartnerOrgsComponent } from './available-partner-orgs/available-partner-orgs.component';
+import { DueBalanceInvoiceComponent } from './due-balance-invoice/due-balance-invoice.component';
+import { PartnerOrgInvoiceComponent } from './partner-org-invoice/partner-org-invoice.component';
+import { MasterInvoiceComponent } from './master-invoice/master-invoice.component';
+import { ViewCreditComponent } from './view-credit/view-credit.component';
+import { PackageUsageComponent } from './package-usage/package-usage.component';
+import { ReportsComponent } from './reports/reports.component';
+import { AddStaffComponent } from './add-staff/add-staff.component';
+import { StaffComponent } from './staff/staff.component';
+import { AssignPolicyComponent } from './assign-policy/assign-policy.component';
+import { PolicyDetailsComponent } from './policy-details/policy-details.component';
+import { DoctorPatientServiceComponent } from './doctor-patient-service/doctor-patient-service.component';
+import { PrescriptionComponent } from './prescription/prescription.component';
+import { PatientInvestigationComponent } from './patient-investigation/patient-investigation.component';
+import { PatientReportComponent } from './patient-report/patient-report.component';
+import { DeleteAccountComponent } from './delete-account/delete-account.component';
+import { MedicalPatientProfileComponent } from './medical-patient-profile/medical-patient-profile.component';
+import { MedicalPastConsultsComponent } from './medical-past-consults/medical-past-consults.component';
+import { DoctorMadicalHistoryComponent } from './doctor-madical-history/doctor-madical-history.component';
+import { DoctorExaminationHistoryComponent } from './doctor-examination-history/doctor-examination-history.component';
+import { DoctorSessionProgressComponent } from './doctor-session-progress/doctor-session-progress.component';
+import { ShowProvisionalDiagnosisComponent } from './show-provisional-diagnosis/show-provisional-diagnosis.component';
+import { AllPatientProfileComponent } from './all-patient-profile/all-patient-profile.component';
 
 const routes: Routes = [
+ 
   {
     path: '',
     component: AuthLayoutComponent,
@@ -133,11 +189,16 @@ const routes: Routes = [
         component: LoginComponent,
         data: { title: 'Login', titleI18n: 'login' },
       },
+      {
+        path: 'delete',
+        component: DeleteAccountComponent,
+        data: { title: 'Delete', titleI18n: 'Delete' },
+      },
     ],
   },
   {
     path: 'dashboard',
-    component: HeaderLayoutComponent,
+    component: AdminLayoutComponent,
     children: [
       {
         path: '',
@@ -145,15 +206,248 @@ const routes: Routes = [
         data: {
           title: 'RoleDashboardComponent',
           titleI18n: 'RoleDashboardComponent',
+          breadcrumb: [
+            {
+              label: 'Dashboard',
+              url: ''
+            }
+          ]
         },
         // canActivate: [AuthGuard]
       },
     ],
   },
   {
+    path: 'branch',
+    component: BranchRightsComponent,
+    data: { title: 'branch', titleI18n: 'branch' },
+  },
+  {
     path: 'admin',
     component: AdminLayoutComponent,
     children: [
+      {
+        path: 'admin-details',
+        component: AdminComponent,
+        data: { title: 'admin', titleI18n: 'admin' },
+        children:[
+          {
+            path: 'reports',
+            component: ReportsComponent,
+            data: {
+              title: 'Reports',
+              titleI18n: 'Reports',
+            },
+          },
+          {
+            path: 'collection-reports',
+            component: CollectionReportComponent,
+            data: {
+              title: 'Collection Reports',
+              titleI18n: 'Collection Reports',
+            },
+          },
+          {
+            path: 'referredByDoctor',
+            component: ShowReferredByDoctorComponent,
+            data: {
+              title: 'Referred By Doctors',
+              titleI18n: 'Referred By Doctors',
+            },
+          },
+         
+          {
+            path: 'add-referredByDoctor',
+            component: DoctorReferredByComponent,
+            data: {
+              title: 'Add Referred By Doctors',
+              titleI18n: 'Add Referred By Doctors',
+            },
+          },
+          {
+            path: 'organisation',
+            component: OrganisationComponent,
+            data: {
+              title: 'Organisation',
+              titleI18n: 'Organisation',
+            },
+          },
+          {
+            path: 'organisation-registration',
+            component: OrganisationRegistrationComponent,
+            data: {
+              title: 'Add Organisation',
+              titleI18n: 'Add Organisation',
+            },
+          },
+          {
+            path: 'clinic',
+            component: ClinicComponent,
+            data: {
+              title: 'Clinic',
+              titleI18n: 'Clinic',
+            },
+          },
+          {
+            path: 'clinic-registration',
+            component: ClinicRegistrationComponent,
+            data: {
+              title: 'Add Clinic',
+              titleI18n: 'Add Clinic',
+            },
+          },
+          {
+            path: 'room',
+            component: RoomComponent,
+            data: {
+              title: 'Room',
+              titleI18n: 'Room',
+            },
+          },
+          {
+            path: 'room-registration',
+            component: RoomRegistrationComponent,
+            data: {
+              title: 'Add Room',
+              titleI18n: 'Add Room',
+            },
+          },
+          {
+            path: 'doctor-details',
+            component: DoctorDetailsComponent,
+            data: {
+              title: 'Doctors ',
+              titleI18n: 'Doctors',
+            },
+          },
+          {
+            path: 'doctor-registration',
+            component: DoctorRegistrationComponent,
+            data: {
+              title: 'Add Doctor',
+              titleI18n: 'Add Doctor',
+            },
+          },
+          {
+            path: 'doctor-practice-details',
+            component: DoctorPracticeDetailsComponent,
+            data: {
+              title: 'Add Doctor',
+              titleI18n: 'Add Doctor',
+            },
+          },
+          {
+            path: 'therapist',
+            component: TherapistComponent,
+            data: {
+              title: 'Therapist',
+              titleI18n: 'Therapist',
+            },
+          },
+          {
+            path: 'add-therapist',
+            component: AddTherapistComponent,
+            data: {
+              title: 'Add Therapist',
+              titleI18n: 'Add Therapist',
+            },
+          },
+          {
+            path: 'staff',
+            component: StaffComponent,
+            data: {
+              title: 'Staff',
+              titleI18n: 'Staff',
+            },
+          },
+          {
+            path: 'add-staff',
+            component: AddStaffComponent,
+            data: {
+              title: 'Add Staff',
+              titleI18n: 'Add Staff',
+            },
+          },
+          {
+            path: 'user-rights-details',
+            component: UserRightsDetailsComponent,
+            data: {
+              title: 'User Rights Details',
+              titleI18n: 'User Rights Details',
+            },
+          },
+          {
+            path: 'add-user',
+            component: AddUserComponent,
+            data: {
+              title: 'Add User',
+              titleI18n: 'Add User',
+            },
+          },
+          {
+            path: 'user-right',
+            component: UserRightComponent,
+            data: {
+              title: 'User Right',
+              titleI18n: 'User Right',
+            },
+          },
+          {
+            path: 'user-details',
+            component: UserDetailsComponent,
+            data: {
+              title: 'User  Details',
+              titleI18n: 'User  Details',
+            },
+          },
+          {
+            path: 'assign-policy',
+            component: AssignPolicyComponent,
+            data: {
+              title: 'Assign Policy',
+              titleI18n: 'Assign Policy',
+            },
+          },
+          {
+            path: 'policy-details',
+            component: PolicyDetailsComponent,
+            data: {
+              title: 'Policy Details',
+              titleI18n: 'Policy Details',
+            },
+          },
+          {
+            path: 'partner-orgs',
+            component: PartnerOrgsComponent,
+            data: {
+              title: 'Partner Orgs',
+              titleI18n: 'Partner Orgs',
+            },
+          },
+          {
+            path: 'add-partner-orgs',
+            component: AddPartnerOrgsComponent,
+            data: {
+              title: 'Add Partner Orgs',
+              titleI18n: 'Add Partner Orgs',
+            },
+          },
+        ]
+      },
+     
+      {
+        path: 'referredByDoctor',
+        component: DoctorReferredByComponent,
+        data: {
+          title: 'referredByDoctor',
+          titleI18n: 'referredByDoctor',
+        },
+      },
+      {
+        path: 'add-partner-orgs',
+        component: AddPartnerOrgsComponent,
+        data: { title: 'Partner-Orgs', titleI18n: 'Partner-Orgs' },
+      },
       {
         path: 'organisation',
         component: OrganisationComponent,
@@ -169,13 +463,23 @@ const routes: Routes = [
       },
       {
         path: 'clinic',
-        loadChildren: () =>
-          import('./clinic-module/clinic-routing.module').then(
-            (m) => m.ClinicRoutingModule
-          ),
-        // component: ClinicComponent,
-        // data: { title: 'Clinic', titleI18n: 'clinic' },
+        component: ClinicComponent,
+        data: { title: 'clinic', titleI18n: 'clinic' },
       },
+      {
+        path: 'clinic-registration',
+        component: ClinicRegistrationComponent,
+        data: { title: 'clinic registration', titleI18n: 'clinic registration' },
+      },
+      // {
+      //   path: 'clinic',
+      //   loadChildren: () =>
+      //     import('./clinic-module/clinic-routing.module').then(
+      //       (m) => m.ClinicRoutingModule
+      //     ),
+      //   // component: ClinicComponent,
+      //   // data: { title: 'Clinic', titleI18n: 'clinic' },
+      // },
       // {
       //   path: 'clinic-registration',
       //   component: ClinicRegistrationComponent,
@@ -280,6 +584,11 @@ const routes: Routes = [
         component: AddPackageComponent,
         data: { title: 'Add Package', titleI18n: 'Add Package' },
       },
+      // {
+      //   path: 'patient-invoice',
+      //   component: AddPackageComponent,
+      //   data: { title: 'Add Package', titleI18n: 'Add Package' },
+      // },
       {
         path: 'history',
         component: HistoryComponent,
@@ -894,6 +1203,131 @@ const routes: Routes = [
     component: AdminLayoutComponent,
     children: [
       {
+        path: 'doctor-appointment-dashboard',
+        // component: DoctorAppointmentDashboardComponent,
+        component: DoctorAllAppointmentsComponent,
+        // component: DoctorAppointmentComponent,
+        // component: AppointmentsDetailsComponent,
+        data: {
+          title: 'doctor-appointment-dashboard',
+          titleI18n: 'Doctor Appointment',
+        },
+      },
+      {
+        path: 'present-package',
+        component: PresentPackageComponent,
+        data: {
+          title: 'present-package',
+          titleI18n: 'Present Package',
+        },
+      },
+      {
+        path: 'view-credit',
+        component: ViewCreditComponent,
+        data: {
+          title: 'View Credit',
+          titleI18n: 'View Credit',
+        },
+      },
+      {
+        path: 'view-package',
+        component: ViewPackageComponent,
+        data: {
+          title: 'view-package',
+          titleI18n: 'View Package',
+        },
+      },
+      {
+        path: 'package-usage',
+        component: PackageUsageComponent,
+        data: {
+          title: 'Package Usage',
+          titleI18n: 'Package Usage',
+        },
+      },
+      {
+        path: 'referredByDoctor',
+        component: DoctorReferredByComponent,
+        data: {
+          title: 'referredByDoctor',
+          titleI18n: 'referredByDoctor',
+        },
+      },
+      {
+        path: 'showReferredByDoctor',
+        component: ShowReferredByDoctorComponent,
+        data: {
+          title: 'showReferredByDoctor',
+          titleI18n: 'showReferredByDoctor',
+        },
+      },
+      {
+        path: 'package-invoice',
+        component: PackageInvoiceComponent,
+        data: {
+          title: 'present-package',
+          titleI18n: 'Present Package',
+        },
+      },
+      {
+        path: 'show-coupons',
+        component: ShowCouponComponent,
+        data: { title: 'Show Coupon', titleI18n: 'Show Coupon' },
+      },
+      {
+        path: 'show-invoice',
+        component: ShowInvoiceComponent,
+        data: { title: 'Show Invoice', titleI18n: 'Show Invoice' },
+      },
+      {
+        path: 'dueBlanceInvoice',
+        component: DueBalanceInvoiceComponent,
+        data: { title: 'Due Balance', titleI18n: 'Due Balance' },
+      },
+      {
+        path: 'show-package',
+        component: ShowPackageComponent,
+        data: { title: 'Show Package', titleI18n: 'Show Package' },
+      },
+      {
+        path: 'partner-orgs',
+        component: PartnerOrgsComponent,
+        data: { title: 'Partner-Orgs', titleI18n: 'Partner-Orgs' },
+      },
+      
+      {
+        path: 'view-partner-orgs',
+        component: ViewPartnerOrgsComponent,
+        data: { title: 'View Partner Orgs', titleI18n: 'View Partner Orgs' },
+      },
+      {
+        path: 'available-partner-orgs',
+        component: AvailablePartnerOrgsComponent,
+        data: { title: 'Available Partner Orgs', titleI18n: 'Available Partner Orgs' },
+      },
+      {
+        path: 'loyalty-points',
+        component: LoyaltyPointsComponent,
+        data: {
+          title: 'Loyalty Points',
+          titleI18n: 'Loyalty Points',
+        },
+      },
+      {
+        path: 'show-appointments',
+        component: ShowAppointmentsComponent,
+        data: {
+          title: 'Show Appointments',
+          titleI18n: 'Show Appointments',
+        },
+      },
+      {
+        path: 'show-patient-profile',
+        component: ShowPatientProfileComponent,
+        data: { title: 'Show-profile', titleI18n: 'Show-profile' },
+      },
+
+      {
         path: 'patient-details',
         component: PatientComponent,
         data: { title: 'patient', titleI18n: 'Patient' },
@@ -959,6 +1393,26 @@ const routes: Routes = [
         data: { title: 'Add Package', titleI18n: 'Add Package' },
       },
       {
+        path: 'add-invoice',
+        component: AddInvoiceComponent,
+        data: { title: 'Add Invoice', titleI18n: 'Add Invoice' },
+      },
+      {
+        path: 'master-invoice',
+        component: MasterInvoiceComponent,
+        data: { title: 'Master Invoice', titleI18n: 'Master Invoice' },
+      },
+      {
+        path: 'patient-invoice',
+        component: PatientinvoiceComponent,
+        data: { title: 'Patient Invoice', titleI18n: 'Patient Invoice' },
+      },
+      {
+        path: 'add-coupons',
+        component: AddCouponsComponent,
+        data: { title: 'Add Coupon', titleI18n: 'Add Coupon' },
+      },
+      {
         path: 'prenatal-history',
         component: PrenatalhistoryComponent,
         data: { title: 'Prenatal History', titleI18n: 'Prenatal History' },
@@ -987,7 +1441,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'patient-assessments',
+        path: 'patient-assessments-test',
         component: PatientAssessmentsComponent,
         data: {
           title: 'PatientAssessmentsComponent',
@@ -1002,12 +1456,20 @@ const routes: Routes = [
           titleI18n: 'PatientProfileComponent',
         },
       },
+      // {
+      //   path: 'patient-profile',
+      //   component: PatientProfileComponent,
+      //   data: {
+      //     title: 'PatientProfileComponent',
+      //     titleI18n: 'PatientProfileComponent',
+      //   },
+      // },
       {
-        path: 'patient-profile',
-        component: PatientProfileComponent,
+        path: 'history',
+        component: HistoryComponent,
         data: {
-          title: 'PatientProfileComponent',
-          titleI18n: 'PatientProfileComponent',
+          title: 'HistoryComponent',
+          titleI18n: 'HistoryComponent',
         },
       },
       {
@@ -1064,9 +1526,136 @@ const routes: Routes = [
         // component: AppointmentsDetailsComponent,
         data: {
           title: 'doctor-appointment-dashboard',
-          titleI18n: 'Doctor Appointment Dashboard',
+          titleI18n: 'Doctor Appointment',
         },
       },
+      {
+        path: 'patient-profile',
+        component: AllPatientProfileComponent,
+        data: { title: 'Patient Profile', titleI18n: 'Patient Profile' },
+        children:[
+          {
+            path: 'medical-patient-profile',
+            component: MedicalPatientProfileComponent,
+            data: { title: 'Medical Patient Profile', titleI18n: 'Medical Patient Profile' },
+          },
+          {
+            path: 'medical-past-consult',
+            component: MedicalPastConsultsComponent,
+            data: { title: 'Medical Past Consult', titleI18n: 'Medical Past Consult' },
+          },
+          {
+            path: 'medical-history',
+            component: DoctorMadicalHistoryComponent,
+            data: { title: 'Medical History', titleI18n: 'Medical History' },
+          },
+          {
+            path: 'examination-history',
+            component: DoctorExaminationHistoryComponent,
+            data: { title: 'Examination History', titleI18n: 'Examination History' },
+          },
+          {
+            path: 'session-progress',
+            component: DoctorSessionProgressComponent,
+            data: { title: 'Session Progress', titleI18n: 'Session Progress' },
+          },
+          {
+            path: 'provisional-diagnosis',
+            component: ShowProvisionalDiagnosisComponent,
+            data: { title: 'Provisional Diagnosis', titleI18n: 'Provisional Diagnosis' },
+          },
+          {
+            path: 'patient-report',
+            component: PatientReportComponent,
+            data: { title: 'Patient Report', titleI18n: 'Patient Report' },
+          },
+        ]
+      },
+      {
+        path: 'add-patient-appointments',
+        component: AddPatientAppointmentsComponent,
+        data: {
+          title: 'add-patient-appointments',
+          titleI18n: 'Add-patient Appointments',
+        },
+      },
+
+      {
+        path: 'doctor-practice-details',
+        component: DoctorPracticeDetailsComponent,
+        data: { title: 'doctor practice details',
+        titleI18n: 'doctor practice details'
+        },
+      },
+
+      {
+        path: 'doctor-report',
+        component: DoctorReportComponent,
+        data: {
+          title: 'doctor-report',
+          titleI18n: 'Doctor Report',
+        },
+      },
+      {
+        path: 'send-message',
+        component: SendMessageComponent,
+        data: {
+          title: 'send-message',
+          titleI18n: 'Send Message',
+        },
+      },
+
+      {
+        path: 'doctor-about',
+        component: DoctorAboutComponent,
+        data: {
+          title: 'doctor-about',
+          titleI18n: 'Doctor About',
+        },
+      },
+      {
+        path: 'bank-details',
+        component: DoctorBankDetailsComponent,
+        data: {
+          title: 'doctor-bank-details',
+          titleI18n: 'Doctor Bank Details',
+        },
+      },
+
+      {
+        path: 'doctor-profile',
+        component: DoctorProfileComponent,
+        data: {
+          title: 'doctor-profile',
+          titleI18n: 'Doctor Profile',
+        },
+      },
+      {
+        path: 'customer-support',
+        component: CustomerSupportComponent,
+        data: {
+          title: 'customer-supoort',
+          titleI18n: 'Customer Support',
+        },
+      },
+      {
+        path: 'doctor-patient',
+        component: DoctorPatientComponent,
+        data: {
+          title: 'doctor-patient',
+          titleI18n: 'Doctor Patient',
+        },
+      },
+
+      {
+        path: 'new-patient-visit',
+        component: NewPatientVisitComponent,
+        data: {
+          title: 'new-patient-visit',
+          titleI18n: 'New Patient Visit',
+        },
+      },
+
       {
         path: 'doctor-appointments-details',
         component: DoctorAppointmentDashboardComponent,
@@ -1074,6 +1663,116 @@ const routes: Routes = [
           title: 'doctor-appointments-details',
           titleI18n: 'Doctor Appointments Details',
         },
+        children:[
+          {
+            path: 'patient-review',
+            component: PatientReviewComponent,
+            data: { title: 'Patient Review', titleI18n: 'Patient Review' },
+          },
+          {
+            path: 'view-prescription',
+            component: ShowPrescriptionComponent,
+            data: {title:'Prescription', titleI18n:'Prescription'},
+          },
+          {
+            path: 'doctor-patient-service',
+            component: DoctorPatientServiceComponent,
+            data: { title: 'Doctor Patient Service', titleI18n: 'Doctor Patient Service' },
+          },
+          {
+            path: 'prescription',
+            component: PrescriptionComponent,
+            data: { title: 'Prescription', titleI18n: 'Prescription' },
+          },
+          {
+            path: 'patient-investigation',
+            component: PatientInvestigationComponent,
+            data: { title: 'Patient Investigation', titleI18n: 'Patient Investigation' },
+          },
+          {
+            path: 'add-provisional-diagnosis',
+            component: AddProvisionalDiagnosisComponent,
+            data: { title: 'Add Provisional Diagnosis', titleI18n: 'Add Provisional Diagnosis' },
+          },
+          {
+            path: 'show-patient-files',
+            component: ShowpatientFilesComponent,
+            data: { title: 'Show Patient Files', titleI18n: 'Show Patient Files' },
+          },
+          {
+            path: 'patient-report',
+            component: PatientReportComponent,
+            data: { title: 'Patient Report', titleI18n: 'Patient Report' },
+          },
+          {
+            path: 'add-session-note',
+            component: AddSessionNoteComponent,
+            data: { title: 'Add Session Note', titleI18n: 'Add Session Note' },
+          },
+          {
+            path: 'patient-assessments',
+            component: PatientAssessmentsComponent,
+            data: { title: 'Patient Assessment', titleI18n: 'Patient Assessment' },
+          },
+          {
+            path: 'patient-examination',
+            component: PatientExaminationComponent,
+            data: { title: 'Patient Examination', titleI18n: 'Patient Examination' },
+          },
+          {
+            path: 'patient-history',
+            component: HistoryComponent,
+            data: { title: 'Patient History', titleI18n: 'Patient History' },
+          },
+          {
+            path: 'patient-profile',
+            component: PatientProfileComponent,
+            data: { title: 'Patient Profile', titleI18n: 'Patient Profile' },
+            children:[
+              {
+                path: 'medical-patient-profile',
+                component: MedicalPatientProfileComponent,
+                data: { title: 'Medical Patient Profile', titleI18n: 'Medical Patient Profile' },
+              },
+              {
+                path: 'medical-past-consult',
+                component: MedicalPastConsultsComponent,
+                data: { title: 'Medical Past Consult', titleI18n: 'Medical Past Consult' },
+              },
+              {
+                path: 'medical-history',
+                component: DoctorMadicalHistoryComponent,
+                data: { title: 'Medical History', titleI18n: 'Medical History' },
+              },
+              {
+                path: 'examination-history',
+                component: DoctorExaminationHistoryComponent,
+                data: { title: 'Examination History', titleI18n: 'Examination History' },
+              },
+              {
+                path: 'session-progress',
+                component: DoctorSessionProgressComponent,
+                data: { title: 'Session Progress', titleI18n: 'Session Progress' },
+              },
+              {
+                path: 'provisional-diagnosis',
+                component: ShowProvisionalDiagnosisComponent,
+                data: { title: 'Provisional Diagnosis', titleI18n: 'Provisional Diagnosis' },
+              },
+              {
+                path: 'patient-report',
+                component: PatientReportComponent,
+                data: { title: 'Patient Report', titleI18n: 'Patient Report' },
+              },
+            ]
+          },
+        ]
+      },
+
+      {
+        path: 'collection-report',
+        component: CollectionReportComponent,
+        data: { title: 'Collection Report', titleI18n: 'Collection Report' },
       },
       {
         path: 'history',
@@ -1101,6 +1800,7 @@ const routes: Routes = [
           titleI18n: 'PatientAssessmentsComponent',
         },
       },
+     
       {
         path: 'patient-files-upload',
         component: PatientFilesUploadComponent,
@@ -1156,6 +1856,7 @@ const routes: Routes = [
         component: PatientBirthHistoryComponent,
         data: { title: 'Birth History', titleI18n: 'Birth History' },
       },
+
       {
         path: 'patient-sessionnote',
         component: PatientSessionnoteComponent,
@@ -1187,6 +1888,14 @@ const routes: Routes = [
         },
       },
       // {
+      //   path: 'add-user',
+      //   component: AddUserComponent,
+      //   data: {
+      //     title: 'add-user',
+      //     titleI18n: 'Add User',
+      //   },
+      // },
+      // {
       //   path: 'patient-registration',
       //   component: PatientRegistrationComponent,
       //   data: {
@@ -1204,14 +1913,7 @@ const routes: Routes = [
       //     titleI18n: 'User Right',
       //   },
       // },
-      // {
-      //   path: 'add-user',
-      //   component: AddUserComponent,
-      //   data: {
-      //     title: 'add-user',
-      //     titleI18n: 'Add User',
-      //   },
-      // },
+
     ],
   },
   {
@@ -1270,14 +1972,99 @@ const routes: Routes = [
   },
   {
     path: 'doctor-appointment',
-    component: HeaderLayoutComponent,
+    component: AdminLayoutComponent,
+    data: {
+      title: 'DoctorAppointmentComponent',
+      titleI18n: 'DoctorAppointmentComponent',
+      // bc:'doctor-appointment'
+      breadcrumb: [
+        {
+          label: 'doctor-appointment',
+          url: ''
+        }
+      ]
+    },
     children: [
+      {
+        path: 'patient-registration',
+        component: PatientRegistrationComponent,
+        data: {
+          title: 'patient-registration',
+          titleI18n: 'Patient Registration',
+        },
+      },
+      {
+        path: 'package-invoice',
+        component: PackageInvoiceComponent,
+        data: {
+          title: 'Package Invoice',
+          titleI18n: 'Package Invoice',
+        },
+      },
+      {
+        path: 'master-invoice',
+        component: MasterInvoiceComponent,
+        data: { title: 'Master Invoice', titleI18n: 'Master Invoice' },
+      },
+      {
+        path: 'partner-org-invoice',
+        component: PartnerOrgInvoiceComponent,
+        data: {
+          title: 'Partner Organisation Invoice',
+          titleI18n: 'Partner Organisation Invoice',
+        },
+      },
+      {
+        path: 'view-prescription',
+        component: ShowPrescriptionComponent,
+        data: {
+          title: 'show-prescription',
+          titleI18n: 'show prescription',
+        },
+      },
+
+      {
+        path: 'patient-invoice',
+        component: PatientinvoiceComponent,
+        data: { title: 'Patient Invoice', titleI18n: 'Patient Invoice' },
+      },
+      {
+        path: 'view-invoice',
+        component: ViewInvoiceComponent,
+        data: { title: 'View Invoice', titleI18n: 'View Invoice' },
+      },
       {
         path: '',
         component: DoctorAppointmentComponent,
         data: {
-          title: 'DoctorAppointmentComponent',
-          titleI18n: 'DoctorAppointmentComponent',
+          // title: 'DoctorAppointmentComponent',
+          // titleI18n: 'DoctorAppointmentComponent',
+          // bc:'doctor-appointment'
+          // breadcrumb: [
+          //   {
+          //     label: 'doctor-appointment',
+          //     url: ''
+          //   }
+          // ]
+        },
+      },
+      // {
+      //   path: 'add-invoice',
+      //   component: AddInvoiceComponent,
+      //   data: { title: 'Add Invoice', titleI18n: 'Add Invoice' },
+      // },
+      {
+        path: 'add-patient-appointments',
+        component: AddPatientAppointmentsComponent,
+        data: {
+          title: 'Add-Patient-Appointments',
+          titleI18n: 'Add-Patient-Appointments',
+          breadcrumb: [
+            {
+              label: 'add-patient-appointments',
+              url: ''
+            }
+          ]
         },
       },
     ],
@@ -1287,14 +2074,104 @@ const routes: Routes = [
     component: AdminLayoutComponent,
     children: [
       {
-        path: 'organisation',
-        component: OrganisationComponent,
-        data: { title: 'organisation', titleI18n: 'organisation' },
+        path: 'doctor-appointments-details',
+        component: DoctorAppointmentDashboardComponent,
+        data: {
+          title: 'doctor-appointments-details',
+          titleI18n: 'Doctor Appointments Details',
+        },
       },
       {
+        path: 'therapist',
+        component: TherapistComponent,
+        data: {
+          title: 'therapist',
+          titleI18n: 'Therapist',
+        },
+      },
+      {
+        path: 'add-therapist',
+        component: AddTherapistComponent,
+        data: {
+          title: 'add-therapist',
+          titleI18n: 'Add Therapist',
+        },
+      },
+      {
+        path: 'present-package',
+        component: PresentPackageComponent,
+        data: {
+          title: 'present-package',
+          titleI18n: 'Present Package',
+        },
+      },
+      {
+        path: 'add-user',
+        component: AddUserComponent,
+        data: {
+          title: 'add-user',
+          titleI18n: 'Add User',
+        },
+      },
+       {
+        path: 'user-right-details',
+        component: UserRightsDetailsComponent,
+        // component: UserRightComponent,
+        // component: UserDetailsComponent,
+        data: {
+          title: 'user-right-details',
+          titleI18n: 'User Right Details',
+        },
+      },
+      {
+        path: 'user-right',
+        component: UserRightComponent,
+        data: {
+          title: 'user-right',
+          titleI18n: 'User Right',
+        },
+      },
+      {
+        path: 'user-details',
+        component: UserDetailsComponent,
+        data: {
+          title: 'user-details',
+          titleI18n: 'User Details',
+        },
+      },
+
+      {
+        // path: 'organisation/:organisationOneID',
+        path: 'organisation',
+        component: OrganisationComponent,
+        data: {
+          title: 'organisation',
+          titleI18n: 'organisation',
+          breadcrumb: [
+            {
+              label: 'organisation',
+              url: ''
+            }
+          ]
+        },
+
+      },
+      {
+        // path: 'organisation/:organisationOneID/organisation-registration/organisation-registrationTwoID',
         path: 'organisation-registration',
         component: OrganisationRegistrationComponent,
-        data: { title: 'organisation registration', titleI18n: 'organisation registration' },
+        data: { title: 'organisation registration', titleI18n: 'organisation registration',
+        breadcrumb: [
+          {
+            label: 'organisation',
+            url: 'organisation/:organisationOneID'
+          },
+          {
+            label: 'organisation-registration',
+            url: ''
+          }
+        ]
+      },
       },
       {
         path: 'clinic',
@@ -1382,4 +2259,4 @@ const routes: Routes = [
   exports: [RouterModule],
 })
 
-export class AppRoutingModule {}
+export class AppRoutingModule { }

@@ -1,4 +1,28 @@
-<dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)" (change)="onFileChange($event)"
+<!-- <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)" (change)="onFileChange($event)"
     [submitButtonTitle]="submitButtonTitle">
 
-</dynamic-form-builder>
+</dynamic-form-builder> -->
+
+<div class="mb-2">
+    
+    <form [formGroup]="form" >
+       <!-- <button type="button" class=" btn btn-outline-primary float-middle btn-sm" > 
+           <i class="bi bi-plus-lg"></i>Add
+          </button> -->
+       
+           <!-- &nbsp; -->
+       
+           <!-- <dynamic-form-builder *ngFor="let form of forms" [fields]="form" ngDefaultControl name="about" formControlName="about">
+               
+           </dynamic-form-builder> -->
+
+           <input  type="file" class="form-control m-2" name="filectrl" formControlName="filectrl"> 
+           <input  type="text" class="form-control m-2" name="Branch" formControlName="Branch"> 
+           <input  type="text" class="form-control m-2" name="fee" formControlName="fee"> 
+           <input  type="text" class="form-control m-2" name="fee" formControlName="duration"> 
+           <input  type="text" class="form-control m-2" name="fee" formControlName="bonus"> 
+           <input  type="text" class="form-control m-2" name="fee" formControlName="suitedFor"> 
+           <input  type="text" class="form-control m-2" name="fee" formControlName="categories"> 
+           <input  type="text" class="form-control m-2" name="fee" formControlName="duraserviceOptionstion">  
+    </form>
+   </div>

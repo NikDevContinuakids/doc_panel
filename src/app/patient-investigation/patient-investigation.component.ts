@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgToastService } from 'ng-angular-popup';
 import { ApiService } from '../common/services/api.service';
@@ -16,6 +16,7 @@ export class PatientInvestigationComponent implements OnInit {
   submitButtonTitle: string = 'Submit';
   id: any;
   PID: any;
+  @ViewChild('closebutton') closebutton;
 
   constructor(
     private obj_patientService: PatientService,
@@ -25,7 +26,6 @@ export class PatientInvestigationComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
-      debugger;
       if (params['queryParams']) {
         let obj = JSON.parse(params['queryParams']);
         this.id = obj['ID'];
@@ -76,6 +76,12 @@ export class PatientInvestigationComponent implements OnInit {
           duration: ApiService.PopupTimeout,
         });
       }
+      this.closePoup();
     });
+  }
+  closePoup() {
+    if (this.closebutton) {
+      this.closebutton.nativeElement.click();
+    }
   }
 }

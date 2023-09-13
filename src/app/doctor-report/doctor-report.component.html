@@ -1,0 +1,44 @@
+
+<div class="row">
+    <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a href="/doctor/doctor-appointment-dashboard">Doctor Appointment</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a href="/doctor/doctor-profile">Doctor Profile</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Doctor Report</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+<p class=" text-center bg-warning p-1">You can access your activity/usage for the last 6months. If you need any other information related to your activity, please contact us at</p>
+<form [formGroup]="form">
+    <select class="form-select" formControlName="month">
+        <option value="" disabled selected hidden>Select Month</option>
+        <option value="">
+            Dec 2022
+        </option>
+        <option value="">
+            Nov 2022
+        </option>
+        <option value="">
+            Oct 2022
+        </option>
+        <option value="">
+            Sep 2022
+        </option>
+        <option value="">
+            Aug 2022
+        </option>
+        <option value="">
+            July 2022
+        </option>
+    </select>
+    <div class="d-flex justify-content-center mt-2">
+        <button click="generate(form.value)" class="btn-primary">Generate Report</button>
+    </div>
+</form>

@@ -1,0 +1,153 @@
+<div
+  class="modal fade"
+  id="dynamicEditModal"
+  tabindex="-1"
+  aria-labelledby="dynamicEditModalLabel"
+  aria-hidden="true"
+  #dynamicEditModal
+>
+  <div class="modal-dialog modal-dialog-centered modal-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Appointment</h5>
+
+        <button
+          type="button"
+          #closebutton7
+          id="closebutton7"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        hrl
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showSocial">
+    <form [formGroup]="form">
+        <table class="table-responsive" width="100%" cellpadding="0" cellspacing="0">
+            <thead>
+                <tr>
+                    <td>
+                        <table width="100% ">
+                            <tr>
+                                <td width="25%"><strong>&nbsp;Subscales</strong></td>
+                                <td width="25%"><strong>Raw Score</strong></td>
+                                <td width="25%"><strong>T Score</strong></td>
+                            </tr>
+                        </table>
+                    </td>
+    
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td width="100%">
+                        <table width="100%" border="0" cellspacing="5" cellpadding="5">
+                            <tr>
+                                <td width="30%">Social Awareness</td>
+    
+                                <td width="35%"><input formControlName="socialAwarenessRawScore"  name="socialAwarenessRawScore" 
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="35%"><input formControlName="socialAwarenessTscore"  name="socialAwarenessTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                
+                            </tr>
+                           
+                            <tr>
+                                <td width="30%">Social Cognition</td>
+    
+                                <td width="35%"><input formControlName="socialCognitionRawScore"   name="socialCognitionRawScore"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="35%"><input name="socialCognitionTscore"formControlName="socialCognitionTscore"  
+                                        class="form-control" type="text">
+                                </td>
+                                
+                            </tr>
+                           
+                            <tr>
+                                <td width="30%">Social Communication</td>
+    
+                                <td width="35%"><input  name="socialCommunicationRawScore"formControlName="socialCommunicationRawScore"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="35%"><input  name="socialCommunicationTscore"formControlName="socialCommunicationTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                
+                            </tr>
+                           
+                            <tr>
+                                <td width="30%">Social Motivation</td>
+    
+                                <td width="35%"><input  name="socialMotivationRawScore"formControlName="socialMotivationRawScore"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="35%"><input name="socialMotivationTscore"formControlName="socialMotivationTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                
+                            </tr>
+                           
+                            <tr>
+                                <td width="30%">SCI (Sum of
+                                    social subscale) 
+                                    </td>
+    
+                                <td width="35%"><input  name="SCIRawScore"formControlName="SCIRawScore"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="35%"><input name="SCITscore"formControlName="SCITscore"
+                                        class="form-control" type="text">
+                                </td>
+                                
+                            </tr>
+                           
+                            <tr>
+                                <td width="30%">Restricted & Repetitive Behaviors </td>
+    
+                                <td width="35%"><input  name="restrictedAndRepetitiveBehaviorsRawScore"formControlName="restrictedAndRepetitiveBehaviorsRawScore"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="35%"><input  name="restrictedAndRepetitiveBehaviorsRawScoreTscore"formControlName="restrictedAndRepetitiveBehaviorsRawScoreTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                
+                            </tr>
+                           
+                            
+                           
+                                         
+                        </table>
+                    </td>
+                </tr>
+              
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center ">
+            <button type="submit" class="btn btn-primary mt-2" (click)="SubmitData(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+<div *ngIf="!showSocial" class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+        <thead>
+            <tr class="table-secondary">
+                <th *ngFor="let column of columnData">{{column}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of rowData">
+                <td *ngFor="let column of columnData">{{row[column]}}</td>
+                
+            </tr>
+        </tbody>
+    </table>
+</div>

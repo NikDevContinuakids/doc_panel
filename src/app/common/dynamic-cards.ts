@@ -7,7 +7,7 @@ import { BehaviorSubject } from 'rxjs';
   template: `
     <div class="row g-4 card-01-design mb-5 mt-1">
       <div class="col-sm-6 col-md-4" *ngFor="let field of fields">
-        <a [id]="field.name" data-toggle="tooltip" [href]="field.path">
+        <a [id]="field.name" data-toggle="tooltip" [routerLink]="field.path">
           <div class="card h-100">
             <div class="card-body">
               <!-- <small>{{ field.label }}</small> <br/>

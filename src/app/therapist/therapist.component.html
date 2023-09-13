@@ -1,0 +1,111 @@
+<!-- <div *ngIf="showData" class="row">
+    <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Therapist</li>
+          </ol>
+        </nav>
+    </div>
+    </div>
+  </div> -->
+  <div
+  class="modal fade"
+  id="branchTherapistModal"
+  tabindex="-1"
+  aria-labelledby="branchTherapistModalLabel"
+  aria-hidden="true"
+  #branchTherapistModal
+>
+  <div class="modal-dialog modal-dialog-centered modal-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Assign Branch</h5>
+
+        <button
+          type="button"
+          #closebutton3
+          id="closebutton3"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="form2">
+          <ng-multiselect-dropdown
+          [settings]="dropdownSettings"
+         
+          formControlName="branchName"
+          [(ngModel)]="selectedItems"
+          [data]="branch"
+          [value]="branch.keys">
+        </ng-multiselect-dropdown>
+      <button (click)="submitBranch(form2.value)">save</button>
+    </form>
+
+   </div>
+    </div>
+  </div>
+</div>
+  <div class="text-center">
+    <span class="lead text-primary">{{notRights}}</span>
+  </div>
+<div class="col-12" *ngIf="rightsDataView">
+    <h4>Therapist Details</h4>
+  <div class="row d-flex justify-content-between my-2">
+    <!-- <label for="search" class="col-sm-1 col-form-label">Search</label> -->
+    <div class="col-sm-3">
+        <!-- <input id="search" class="form-control" [(ngModel)]="filterString" (ngModelChange)="getTableFields()" /> -->
+        <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
+
+    </div>
+    <div class="col-sm-3">
+      <button
+      type="button"
+      *ngIf="rightsDataAdd"
+      class="btn btn-secondary float-end btn-sm mb-2"
+      [routerLink]="['/admin/admin-details/add-therapist']"
+    >
+      <i class="bi bi-plus-lg"></i> Add Therapist Details
+    </button>
+    </div>
+</div>
+  <div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-dark">
+          <th scope="col" [ngClass]="columnName=='Id'?'d-none':''" *ngFor="let columnName of columnData">
+            {{ columnName }}
+          </th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData| filter: filterString">
+          <td *ngFor="let columnName of columnData" [ngClass]="columnName=='Id'?'d-none':''">{{data[columnName]}}</td>
+          <td>
+            <a
+              id="btndelete"
+              class="text-danger"
+              data-toggle="tooltip"
+              *ngIf="rightsDataDelete"
+              title="Delete"
+              (click)="deleteTherapist(data.Id)"
+            >
+              <i class="bi bi-trash"></i
+            ></a>&nbsp;
+           <button  data-bs-toggle="modal"
+           data-bs-target="#branchTherapistModal"
+           (click)="TherapistId(data.Id)">
+            <a>Assign</a>
+           </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+   </div>
+

@@ -12,6 +12,9 @@ export class ProvisionalDiagnosisService {
   public getAddProvisionalDiagnosis():any{
     return this.apiServies.get(ProvisionalDiagnosisConstants.API.getAddProvisionalDiagnosis);
   }
+  public editProvisionalDi(data:any):any{
+    return this.apiServies.post(ProvisionalDiagnosisConstants.API.editProvisionalDi,data);
+  }
   public submitProvisionalDiagnosis(data:any):any{
     return this.apiServies.post(ProvisionalDiagnosisConstants.API.submitProvisionalDiagnosis,data);
   } 

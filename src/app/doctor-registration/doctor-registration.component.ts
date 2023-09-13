@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgToastService } from 'ng-angular-popup';
 import { ApiService } from '../common/services/api.service';
 import { DoctorService } from '../common/services/doctor.service';
@@ -19,6 +19,7 @@ export class DoctorRegistrationComponent implements OnInit {
 
   constructor( private doctorService: DoctorService,
               private route: ActivatedRoute,
+              private router: Router,
               private toast: NgToastService,) {}
 
   ngOnInit(): void {
@@ -51,6 +52,7 @@ export class DoctorRegistrationComponent implements OnInit {
     this.doctorService.submitData(data).subscribe(response => {
       if(response.hasOwnProperty('msg')){
         this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        this.router.navigate(['/admin/admin-details/doctor-details'])
       } else if(response.hasOwnProperty('err')){
         this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
       }

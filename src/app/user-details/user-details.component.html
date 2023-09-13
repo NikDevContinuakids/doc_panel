@@ -1,15 +1,45 @@
+<!-- <div *ngIf="showData" class="row">
+  <div class="col-md-12">
+     <app-navigation></app-navigation>
+     <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+         <li class="breadcrumb-item active" aria-current="page">User Details </li>
+       </ol>
+     </nav>
+   </div>
+  </div>
+  </div> -->
+
+
+  <!-- *ngIf="rightsDataView==true" -->
+<div *ngIf="rightsDataView==true">
 <dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds"
 (onSubmit)="searchData($event)">
 </dynamic-search-builder>
+</div>
 
 
-<div class="col-12">
-  <h4>User Details
-    <button type="button" class="btn btn-outline-primary float-end btn-sm"
-    [routerLink]="['/CRM/add-user']"><i class="bi bi-plus-lg"></i> Add</button>
-    <br class="clear"/>
-  </h4>
-  <br/>
+<div class="text-center">
+  <span class="lead text-primary">{{notRights}}</span>
+</div>
+<!-- *ngIf="rightsDataAdd==true"
+*ngIf="rightsDataView==true" -->
+<div  class="d-flex justify-content-between my-2"  *ngIf="rightsDataView">
+  <h5>User Details </h5>
+  <button   *ngIf="rightsDataAdd" type="button" class="btn btn-secondary  btn-sm"
+  (click)="addRouting()"><i class="bi bi-plus-lg"></i> Add</button>
+</div>
+<div *ngIf="rightsDataView">
+   
+    
+ 
+
+  <!-- *ngIf="rightsDataView==true"
+  *ngIf="rightsDataEdit==true"
+  *ngIf="rightsDataDelete==true"
+  *ngIf="rightsDataActive==true" -->
   <div class="table-responsive">
     <table class="table table-bordered textwrap mb-0">
       <thead>
@@ -31,17 +61,19 @@
       </td>
       <td>
         <a
+        *ngIf="rightsDataEdit"
           id="btnedit"
           class="text-primary"
           data-toggle="tooltip"
           title="Edit"
-          [routerLink]="['/CRM/add-user']"
-          [queryParams]="{ ID: data['Id'] }"
+          (click)="editRouting(data['Id'])"
+          
         >
           <i class="bi bi-pencil-square"></i>
         </a>
         &nbsp;
         <a
+        *ngIf="rightsDataDelete"
           id="btndelete"
           class="text-danger"
           data-toggle="tooltip"
@@ -51,6 +83,7 @@
           <i class="bi bi-trash"></i></a>
         &nbsp;
         <a
+        *ngIf="rightsDataActive"
           id="btnActive"
           [ngClass]="data['Status'] ? 'text-danger' : 'text-success'"
           data-toggle="tooltip"

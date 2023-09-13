@@ -1,7 +1,8 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgToastService } from 'ng-angular-popup';
+import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import { CommonFuntion } from '../common/commonFunction';
 import { ApiService } from '../common/services/api.service';
 import { UserRigthsService } from '../common/services/user-rights.service';
@@ -13,6 +14,7 @@ import { UserRigthsService } from '../common/services/user-rights.service';
 })
 
 export class UserRightComponent implements OnInit {
+  @Input() editData;
   public searchflds: any[] = [];
   columnData: any[] = [];
   rowData: any[] = [];
@@ -24,23 +26,41 @@ export class UserRightComponent implements OnInit {
   submitButtonTitle = 'Submit';
   fields = [];
   @Output() closePoup = new EventEmitter();
-
+  dropdownSettings:IDropdownSettings={};
+  dropdownList = [];
+  selectedItems=[];
+  dropDownForm:FormGroup;
+  showSpinner = false;
   constructor(
     private userRightsService: UserRigthsService,
     private commonFuntion: CommonFuntion,
     private router: Router,
-    private toast: NgToastService,
+    private toast: NgToastService,private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
-    (async () => {
-      this.getField();
-      this.getRights();
-    })();
+    
+    if(!this.editData){
+      (async () => {
+        this.getField();
+        this.getRights();
+      })();
+    }else{
+
+    }
+   
+
+    this.dropdownSettings = {
+      idField: 'key',
+      textField: 'label',
+    };
+
   }
 
   getField() {
     this.userRightsService.getPolicyCreationForm().subscribe((data) => {
+      this.fields = [];
+      this.fieldsCtrls = {};
       this.fields = data['result'];
       this.fieldsCtrls = {};
       for (const f of this.fields) {
@@ -55,9 +75,62 @@ export class UserRightComponent implements OnInit {
       this.form = new FormGroup(this.fieldsCtrls);
     });
   }
+  changeView(e){
+    
+let x=e.target.checked
+for(let i=0;i<this.getFormArray('arrayName').length;i++){
+  this.getFormArray('arrayName').at(i).patchValue({
+    View:x
+  })
+}
+
+  }
+  changeAdd(e){
+    
+let x=e.target.checked
+for(let i=0;i<this.getFormArray('arrayName').length;i++){
+  this.getFormArray('arrayName').at(i).patchValue({
+    Add:x
+  })
+}
+
+  }
+  changeEdit(e){
+    
+let x=e.target.checked
+for(let i=0;i<this.getFormArray('arrayName').length;i++){
+  this.getFormArray('arrayName').at(i).patchValue({
+    Edit:x
+  })
+}
+
+  }
+  changeDelete(e){
+    
+let x=e.target.checked
+for(let i=0;i<this.getFormArray('arrayName').length;i++){
+  this.getFormArray('arrayName').at(i).patchValue({
+    Delete:x
+  })
+}
+
+  }
+  changeActive(e){
+    
+let x=e.target.checked
+for(let i=0;i<this.getFormArray('arrayName').length;i++){
+  this.getFormArray('arrayName').at(i).patchValue({
+    Active:x
+  })
+}
+
+  }
+ 
 
   getRights() {
     this.userRightsService.getRights().subscribe((response) => {
+      
+      // this.tableFields = response;
       this.tableFields = response;
       this.bindCtrls(this.rigthsForm, this.tableFields);
     });
@@ -112,6 +185,7 @@ export class UserRightComponent implements OnInit {
   }
 
   onSubmit() {
+    
     let modifiedFormData = [];
     this.tableFields.forEach((element, i) => {
       let rights = element['children']
@@ -145,20 +219,34 @@ export class UserRightComponent implements OnInit {
         });
       }
     });
+    let obj = {};
+    obj = Object.assign({}, this.form.value);
+    // let branch = obj['Branch'];
+    // let ParentPolicy = obj['ParentPolicy'];
+    // let User = obj['User'];
 
-    let obj = Object.assign({}, this.form.value);
+    // let titles = branch.map(obj => obj.key)
+    // let titles2 = ParentPolicy.map(obj => obj.key)
+    // let titles3 = User.map(obj => obj.key)
     obj['rights'] = modifiedFormData;
+    this.showSpinner=true
     this.userRightsService.submitUserRights(obj).subscribe(data => {
       if(data.hasOwnProperty('msg')){
-        alert(data['msg']);
-        this.toast.success({detail:"Success",summary:data['msg'].msg,duration:ApiService.PopupTimeout});
         // this.router.navigate(['/user-right']);
+        // this.toast.success({detail:"Success",summary:data['msg'],duration:5000});
+        this.toast.success({detail:"Success",summary:data['msg'],duration:2000});
+
+
         this.closePoups();
+
+        // this.getField();
+        // this.getRights();
       } else if(data.hasOwnProperty('err')){
-        alert(data['err']);
         this.toast.error({detail:"Error Message",summary:data['err'],duration:ApiService.PopupTimeout});
       }
+      this.showSpinner=false
     });
+
   }
 
   closePoups(){

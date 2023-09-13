@@ -15,6 +15,7 @@ export class ConsentFormsComponent implements OnInit {
   columnData = [];
   rowData = [];
   PID: string;
+  UHID
   constructor(
     private patientService: PatientregistrationService,
     private route: ActivatedRoute,
@@ -27,13 +28,51 @@ export class ConsentFormsComponent implements OnInit {
     });
 
     this.getConsentDetails(this.PID);
+    this.UHID= localStorage.getItem('uhid')
+    this.apiJson();
+  }
+
+  forms = [];
+  apiJson(){
+    this.forms = [
+      {
+        "key":1,
+        "label": "Invoice",
+        "field":"Invoice for Consult #: 213478",
+        "date":"30 April 2021",
+        "path":""
+      },
+      {
+        "key":2,
+        "label": "Consultation",
+        "field":"Consult #: 213465",
+        "date":"21 April 2021",
+        "path":""
+      },
+      {
+        "key":3,
+        "label": "Invoice",
+        "field":"Invoice for Consult #",
+        "date":"24 April 2021",
+        "path":""
+      },
+      {
+        "key":4,
+        "label": "Consultation",
+        "field":"Consult #: 133787",
+        "date":"16 April 2022",
+        "path":""
+      },
+    ]
   }
 
   getConsentDetails(PID) {
     this.patientService.getUploadedConsentForm(PID).subscribe(data => {
-      this.columnData = Object.keys(data['result'][0]);
-      this.columnData.splice(0, 2);
-      this.rowData = data['result'];
+      if(data['result'].length > 0) {
+        this.columnData = Object.keys(data['result'][0]);
+        this.columnData.splice(0, 1);
+        this.rowData = data['result'];
+      }
     });
   }
 

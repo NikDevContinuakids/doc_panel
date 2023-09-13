@@ -18,18 +18,21 @@
 </div>
 <!-- end modal -->
 
+<div class="col-md-12">
+<h5>
+    Promotions
+    <button type="button" (click)="openModal('Promotion','')" data-bs-toggle="modal" data-bs-target="#dynamicPromotionModal"
+    class="btn btn-secondary float-end btn-sm">
+    <i class="bi bi-plus-lg"></i> Add Promotions
+  </button>
+</h5>
+<br class="clear" />
+</div>
 
-<h3 class="d-flex justify-content-center bg-secondary">
-    PROMOTIONS
-</h3>
-<button type="button" (click)="openModal('Promotion','')" data-bs-toggle="modal" data-bs-target="#dynamicPromotionModal"
-    class="btn btn-outline-primary float-end btn-sm">
-    <i class="bi bi-plus-lg"></i>Add
-
-</button>
+<div class="table-responsive">
 <table class="table table-bordered textwrap mb-0">
     <thead>
-        <tr class="table-info">
+        <tr class="table-dark">
             <th scope="col" *ngFor="let columnName of columnData">
                 {{columnName}}
             </th>
@@ -39,7 +42,7 @@
         </tr>
     </thead>
     <tbody>
-        <tr *ngFor="let rows of rowData ">
+        <tr *ngFor="let rows of rowData">
             <td *ngFor="let columnName of columnData; let ind = index;">{{rows[columnName]}}</td>
             <td>
                 <a id="btnedit" class="text-primary" title="Edit"
@@ -53,3 +56,4 @@
         </tr>
     </tbody>
 </table>
+</div>

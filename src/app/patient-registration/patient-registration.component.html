@@ -1,25 +1,436 @@
-<div class="row mt-12">
-    <div class="col-1"></div>
-    <div class="col-10">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">{{title}}</h5>
-                <form  >
-                    <dynamic-form-builder
-                    *ngFor="let form of forms"
-                    [fields]="form"
-                    (onSubmit)="SubmitData($event)"
-                    [(ngModel)]="isChecked"
-                    (change)="OnChkChange(($event.target.checked ? '1' : '0'), $event)"
-                    [submitButtonTitle]= "submitButtonTitle"
-                    >
-                  </dynamic-form-builder>
-            </form>
-            </div>
-        </div>
+<div id="loader">
+  <style>
+    .application-loading-container {
+      width: 99%;
+	height: 88vh;
+	position: absolute;
+	z-index: 9999;
+    }
+
+    .application-loading-box {
+      width: 300px;
+      margin: 0px;
+      text-align: center;
+    }
+    .application-loading-box img {
+      position: absolute;
+	left: 50%;
+	top: 45%;
+	margin-top: -50px;
+	margin-left: -50px;
+	width: 100px;
+    }
+    .ng-select.custom {
+      border: none;
+    padding: 0px;
+   
+   
+}
+  </style>
+  <div class="application-loading-container"  *ngIf="showSpinner">
+    <div class="application-loading-box">   <img src="/assets/styles/images/load.gif" /></div>
+  </div>
+</div>
+
+
+
+
+
+<div class="row" *ngIf="menuData=='addPatient'">
+  <div class="col-md-12">
+    <app-navigation></app-navigation>
+    <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item" aria-current="page"><a class="text-primary"  (click)="patientRouting()">{{routingName}}</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Patient Registration</li>
+        </ol>
+      </nav>
     </div>
-    <div class="col-1"></div>
+  </div>
+</div>
+
+
+
+<div class="row mt-12 d-flex justify-content-center">
+  <div class={{dataWidth}}>
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{title}}</h5>
+        <form [formGroup]="form" (ngSubmit)="onSubmit(form.value)" *ngIf="patientDetails2">
+          <!-- <div class="col-md-12" *ngFor="let data of forms4">
+            <label><b>Clinic Name<span class="text-red">*</span></b></label>
+            <select name="Clinic" formControlName="Clinic" class="form-select"  [ngClass]="{
+              'is-invalid': submitted && form.controls['Clinic'].errors}">
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of data.Clinic" [value]="data2.key">{{data2.label}}</option>
+            </select>
+            <div *ngIf="submitted &&  form.controls['Clinic'].errors" class="invalid-feedback" >
+
+            <div *ngIf="form.controls.Clinic.errors.required">Clinic Name is required</div>
+            </div>
+          </div> -->
+          <div class="col-md-12">
+            <label><b>Patient Name<span class="text-red">*</span></b></label>
+            <input type="text" formControlName="pname" name="pname" class="form-control" [ngClass]="{
+              'is-invalid': submitted && form.controls['pname'].errors}" >
+            <div *ngIf="submitted && form.controls['pname'].errors" class="invalid-feedback">
+
+              <div *ngIf="form.controls.pname.errors.required">Patient Name is required</div>
+
+              </div>
+          </div>
+          <div class="col-md-12">
+            <label><b>Mobile<span class="text-red">*</span></b></label>
+            <div class="input-group">
+              <span class="col-3">
+                <ng-select formControlName="countryCode" name="countryCode"class="custom form-control" (change)="change2($event)"
+                 [ngClass]="{
+                  'is-invalid': submitted && form.controls['countryCode'].errors}">
+                  <ng-option  *ngFor="let countrydata of phoneCodes" [value]="countrydata">{{countrydata}}</ng-option>
+
+
+                </ng-select></span>
+
+              <input type="text" formControlName="mobile" name="mobile" class="form-control" maxlength="15" minlength="8" [ngClass]="{
+                'is-invalid': submitted && form.controls['mobile'].errors}">
+                 <!-- <div *ngIf="form.mobile.touched && form.mobile.invalid" class="alert alert-danger">
+                <div *ngIf="form.mobile.errors.required">Mobile Number is required.</div>
+                <div *ngIf="form.mobile.errors.pattern">Please, Enter 10 digit Mobile Number.</div>
+            </div>   -->
+            <div *ngIf="submitted && form.controls['countryCode'].errors" class="invalid-feedback">
+              <div *ngIf="form.controls.countryCode.errors.required">Country Code  is required</div>
+
+          </div>
+                <div *ngIf="submitted && form.controls['mobile'].errors" class="invalid-feedback">
+                  <div *ngIf="form.controls.mobile.errors.required">Mobile number is required</div>
+                  <div *ngIf="form.controls.mobile.errors.pattern">Please, Enter a valid Mobile Number.</div>
+
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="outSider">
+            <label><b>Passport No.<span class="text-red">*</span></b></label>
+            <input type="text" formControlName="passportNumber" name="passportNumber" class="form-control"
+            [ngClass]="
+            {
+              'is-invalid': submitted && form.controls['passportNumber'].errors}
+              ">
+              <div *ngIf="submitted && form.controls['passportNumber'].errors" class="invalid-feedback">
+                <div *ngIf="form.controls.passportNumber.errors.required">Passport number is required</div>
+                <!-- <div *ngIf="form.controls.mobile.errors.pattern">Please, Enter 10 digit Mobile Number.</div> -->
+
+            </div>
+          </div>
+
+         <div class="row">
+          <div class="col-9" *ngFor="let data of forms4">
+
+            <label><b>Referred By</b></label>
+            <select name="referredBy" formControlName="referredBy" class="form-select"
+           >
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of data.ReferDoctor" [value]="data2.key">{{data2.label}}</option>
+            </select>
+
+          </div>
+          <div class="col-3 mt-3">
+            <button type="button" class="btn btn-secondary float-end btn-sm"  routerLink="/patient/referredByDoctor"><i class="bi bi-plus-lg"></i>  Reffered By Doctor</button>
+          </div>
+         </div>
+          <div>
+            <label for="">
+              <input type="checkbox" class="p-1 mt-3" formControlName="check" name="check"  (change)="change($event)" >
+              <span class="mx-1">Please select if below 15</span>
+            </label>
+          </div>
+
+          <div *ngIf="parentDetails" >
+            <div class="col-md-12" >
+              <label><b>Guardian Name<span class="text-red">*</span></b></label>
+              <input type="text" formControlName="Guardian" name="Guardian" class="form-control"   [ngClass]="{
+                'is-invalid': submitted && form.controls['Guardian'].errors}">
+              <div *ngIf="submitted && form.controls['Guardian'].errors" class="invalid-feedback">
+                <div *ngIf="form.controls.Guardian.errors.required">Guardian Name is required</div>
+                <!-- <div *ngIf="form.controls.mobile.errors.pattern">Please, Enter 10 digit Mobile Number.</div> -->
+            </div>
+            </div>
+            <div class="col-md-12" *ngFor="let data of forms4">
+              <label><b>Relation<span class="text-red">*</span></b></label>
+              <select (change)="othersEvent($event)" name="Relation" formControlName="Relation" class="form-select" [ngClass]="{
+                'is-invalid': submitted && form.controls['Relation'].errors}">
+                <option value="" disabled selected hidden>Please Select</option>
+                <option *ngFor="let data2 of data.Relation" [value]="data2.key">{{data2.label}}</option>
+              </select>
+              <div *ngIf="submitted && form.controls['Guardian'].errors" class="invalid-feedback">
+</div>
+            </div>
+             <div *ngIf="others">
+            <label><b>Relation(Other)<span class="text-red">*</span></b></label>
+            <input type="text" formControlName="otherRelation" name="otherRelation" class="form-control"
+            [ngClass]="
+            {
+              'is-invalid': submitted && form.controls['otherRelation'].errors}
+              ">
+              <div *ngIf="submitted && form.controls['otherRelation'].errors" class="invalid-feedback">
+                <!-- <div *ngIf="form.controls.otherRelation.errors.required">Passport number is required</div> -->
+                <!-- <div *ngIf="form.controls.mobile.errors.pattern">Please, Enter 10 digit Mobile Number.</div> -->
+
+            </div>
+          </div>
+          </div>
+
+          <div class="d-flex justify-content-center p-1 m-1">
+            <button class="btn btn-primary" [disabled]="disabledButton">Submit</button>&nbsp;
+            <button class="btn btn-danger" type="reset">Reset</button>
+          </div>
+          <!-- <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)"
+            [(ngModel)]="isChecked" [ngModelOptions]="{standalone: true}"
+            (change)="OnChkChange(($event.target.checked ? '1' : '0'), $event)" [submitButtonTitle]="submitButtonTitle">
+          </dynamic-form-builder> -->
+        </form>
+        <form [formGroup]="form2" (ngSubmit)="onSubmit2(form2.value)" *ngIf="patientDetails">
+          <div class="row">
+            <div class="col-md-6" *ngFor="let data of forms4">
+              <label><b>Referred By</b></label>
+              <select name="refferal" formControlName="refferal" class="form-select">
+                <option value="" disabled selected hidden>Please Select</option>
+                <option *ngFor="let data2 of data.ReferDoctor" [value]="data2.key">{{data2.label}}</option>
+              </select>
+  
+            </div>
+            <div class="col-md-6">
+              <label><b>ABHA No.</b></label>
+              <input type="text" formControlName="code" name="code" class="form-control" maxlength="14"
+              [ngClass]="{
+                  'is-invalid':submitted &&  form2.controls['code'].errors}">
+  
+                <div *ngIf=" submitted && form2.controls['code'].errors" class="invalid-feedback">
+                  <div *ngIf=" submitted && form2.controls.code.errors.pattern">Please, Enter 14 digit ABHA Number.</div>
+              </div>
+              <div *ngIf="!submitted" >
+                <div class="text-red" *ngIf="form2.controls['code'].hasError('pattern')">Please, Enter 14 digit ABHA Number.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <label><b>Patient Name<span class="text-red">*</span></b></label>
+              <input type="text" formControlName="pname" name="pname" class="form-control"   [ngClass]="{
+                'is-invalid': submitted &&  form2.controls['pname'].errors}">
+                <div *ngIf="submitted && form2.controls['pname'].errors" class="invalid-feedback">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label><b>Email</b></label>
+              <input type="text" formControlName="email" name="email" class="form-control"[ngClass]="{
+                'is-invalid': submitted &&  form2.controls['email'].errors}">
+                <div *ngIf="submitted && form2.controls['email'].errors" class="invalid-feedback">
+                  <div *ngIf="form2.controls.email.errors.email">Please, Enter a valid email.</div>
+              </div>
+            </div>
+          </div>
+         <div class="row">
+          <div class="col-md-6">
+            <label><b>Mobile<span class="text-red">*</span></b></label>
+            <div class="input-group">
+              <span class="col-4">
+                <ng-select  formControlName="countryCode" name="countryCode" class="custom form-control"(change)="change3($event)"
+             [ngClass]="{
+                  'is-invalid': submitted &&  form2.controls['countryCode'].errors}">
+                  <ng-option   *ngFor="let countrydata of phoneCodes"  [value]="countrydata" >{{countrydata}}</ng-option>
+                
+                </ng-select></span>
+
+              <input type="text" formControlName="mobile" name="mobile" class="form-control" minlength="8" maxlength="15" [ngClass]="{
+                'is-invalid': submitted &&  form2.controls['mobile'].errors}">
+              <div *ngIf="submitted &&  form2.controls['countryCode'].errors" class="invalid-feedback">
+              </div>
+              <div *ngIf="submitted &&  form2.controls['mobile'].errors" class="invalid-feedback">
+                <div *ngIf="form2.controls.mobile.errors.pattern">Please, Enter a valid mobile number.</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mt-4 ">
+            <b>Age:</b> &nbsp;{{age}}
+          </div>
+         </div>
+          <div *ngIf="outSider2">
+            <label><b>Passport No.<span class="text-red">*</span></b></label>
+            <input type="text" formControlName="passportNumber" name="passportNumber" class="form-control" [ngClass]="
+            {
+              'is-invalid': submitted && form2.controls['passportNumber'].errors}
+              ">
+               <div *ngIf="submitted && form2.controls['passportNumber'].errors" class="invalid-feedback">
+                <div *ngIf="form2.controls.passportNumber.errors.required">Passport number is required</div>
+                <!-- <div *ngIf="form.controls.mobile.errors.pattern">Please, Enter 10 digit Mobile Number.</div> -->
+
+            </div>
+          </div>
+          <div class="col-md-12">
+            <label><b>Address</b></label>
+            <input type="text" formControlName="address" name="address" class="form-control" >
+          </div>
+          
+         <div class="row">
+          
+         
+          <div class="col-md-4" *ngFor="let data of forms4">
+            <label><b>Gender<span class="text-red">*</span></b></label>
+            <select name="gender" formControlName="gender" class="form-select"  [ngClass]="{
+              'is-invalid':submitted &&  form2.controls['gender'].errors}">
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of data.Gender" [value]="data2.key">{{data2.label}}</option>
+            </select>
+            <div *ngIf="submitted && form2.controls['gender'].errors" class="invalid-feedback">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label><b>Date of Birth<span class="text-red">*</span></b></label>
+            <input type="date" formControlName="dob" name="dob" class="form-control" max="{{date}}"  [ngClass]="{
+              'is-invalid': submitted &&  form2.controls['dob'].errors}">
+            <div *ngIf="submitted &&  form2.controls['dob'].errors" class="invalid-feedback">
+            </div>
+          </div>
+          <div class="col-md-4" *ngFor="let data of forms4">
+            <label><b>Procedure Name</b></label>
+            <select name="procedure" formControlName="procedure" class="form-select">
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of data.Services" [value]="data2.key">{{data2.label}}</option>
+            </select>
+          </div>
+         </div>
+         
+         <div class="row">
+          <div class="col-md-4" *ngFor="let data of forms4">
+            <label><b>Country</b></label>
+            <ng-select name="country"  #country  formControlName="country" (change)="onCountryChange($event)">
+              <!-- <ng-option value="" disabled selected hidden>Please Select</ng-option> -->
+              <!-- <option *ngFor="let data2 of data.Country" [value]="data2.key">{{data2.label}}</option> -->
+              <ng-option *ngFor="let country of countries" [value]="country | json" >{{ country.name }}</ng-option>
+            </ng-select>
+          </div>
+          <div class="col-md-4" *ngFor="let data of forms4">
+            <label><b>State</b></label>
+            <ng-select  id="state" #state
+            (change)="onStateChange($event)" name="state" formControlName="state" >
+              <!-- <option value="" disabled selected hidden>Please Select</option> -->
+              <ng-option *ngFor="let state of states" [value]="state | json">{{state.name}}</ng-option>
+              <!-- <option *ngFor="let data2 of data.State" [value]="data2.key">{{data2.label}}</option> -->
+            </ng-select>
+          </div>
+          <div class="col-md-4" *ngFor="let data of forms4">
+            <label><b>City</b></label>
+            <ng-select #city
+            name="city"
+            id="city"
+            (change)="onCityChange($event)" formControlName="city" >
+              <!-- <option value="" disabled selected hidden>Please Select</option> -->
+              <ng-option  *ngFor="let city of cities" [value]="city | json">{{city.name}}</ng-option>
+              <!-- <option *ngFor="let data2 of data.City" [value]="data2.key">{{data2.label}}</option> -->
+            </ng-select>
+          </div>
+         </div>
+         <div class="row">
+         
+          <div class="col-md-4" *ngFor="let data of forms4">
+            <label><b>Organisation Name</b></label>
+            <select name="org" formControlName="org" class="form-select">
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of data.Org" [value]="data2.key">{{data2.label}}</option>
+            </select>
+          </div>
+          <div class="col-md-4" *ngFor="let data of forms4">
+            <label><b>Identity Type</b></label>
+            <select name="identitytype" formControlName="identitytype" class="form-select">
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of data.IdentityType" [value]="data2.key">{{data2.label}}</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label><b>Identity Number</b></label>
+            <input type="text" formControlName="identityno" name="identityno" class="form-control">
+          </div>
+         </div>
+          <!-- <div class="col-md-12" *ngFor="let data of forms4">
+            <label><b>Clinic</b></label>
+            <select name="clinic" formControlName="clinic" class="form-select">
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of data.Clinic" [value]="data2.key">{{data2.label}}</option>
+            </select>
+          </div> -->
+
+         <div class="row">
+          <h5 class="mt-1">Attendant Details</h5>
+          <div class="col-md-6">
+            <label><b>Attendant Name</b></label>
+            <input type="text" formControlName="attendant" name="attendant" class="form-control">
+          </div>
+          <div class="col-md-6" *ngFor="let data of forms4">
+            <label><b>Relation with Patient</b></label>
+            <select (change)="othersEvent2($event)" name="relation" formControlName="relation" class="form-select"
+          >
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of data.Relation" [value]="data2.key">{{data2.label}}</option>
+            </select>
+
+          </div>
+         </div>
+          <div *ngIf="others2">
+            <label><b>Relation(Other)<span class="text-red">*</span></b></label>
+            <input type="text" formControlName="otherRelation" name="otherRelation" class="form-control"
+            [ngClass]="
+            {
+              'is-invalid': submitted && form2.controls['otherRelation'].errors}
+              ">
+              <div *ngIf="submitted && form2.controls['otherRelation'].errors" class="invalid-feedback">
+                <!-- <div *ngIf="form.controls.otherRelation.errors.required">Passport number is required</div> -->
+                <!-- <div *ngIf="form.controls.mobile.errors.pattern">Please, Enter 10 digit Mobile Number.</div> -->
+
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <label><b>Contact No.</b></label>
+              <input type="text" formControlName="attcontact" name="attcontact" class="form-control">
+            </div>
+            <div class="col-md-4" *ngFor="let data of forms4">
+              <label><b>Identity Type</b></label>
+              <select name="attidentitytype" formControlName="attidentitytype" class="form-select">
+                <option value="" disabled selected hidden>Please Select</option>
+                <option *ngFor="let data2 of data.IdentityType" [value]="data2.key">{{data2.label}}</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label><b>Identity No</b></label>
+              <input type="text" formControlName="attidentityno" name="attidentityno" class="form-control">
+            </div>
+           
+          </div>
+         <div class="row">
+          <div class="col-md-12">
+            <label><b>Address</b></label>
+            <input type="text" formControlName="attaddress" name="attaddress" class="form-control">
+          </div>
+         </div>
+
+
+
+
+
+          <div class="d-flex justify-content-center p-1 m-1">
+            <button class="btn btn-primary ">Submit</button>
+            <button class="btn btn-danger" type="reset">Reset</button>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- (change)="OnChkChange($event.target.checked ? '1' : '0')" -->
-

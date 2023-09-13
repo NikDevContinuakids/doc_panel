@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { NgToastService } from 'ng-angular-popup';
+import { ApiService } from '../common/services/api.service';
+import { historyService } from '../common/services/history.service';
 import { PatientService } from '../common/services/patient.service';
 
 @Component({
@@ -11,170 +15,48 @@ export class MedicalPatientProfileComponent implements OnInit {
   forms: any[] = [];
   title: string = "Profile";
   submitButtonTitle = "Submit";
-  constructor(private patientService: PatientService) {}
+  Pid: any;
+  ID: string;
+  constructor(private patientService: PatientService,
+    private histservice: historyService,
+    private route:ActivatedRoute,
+    private toast: NgToastService,) {}
 
   ngOnInit(): void {
-    this.getField();
+    debugger;
+    // this.Pid = JSON.parse(localStorage.getItem('patientPid'));
+      this.route.queryParams.subscribe(params=>{
+        this.Pid=params['PID']
+      })
+    this.getField(this.Pid);
   }
 
-  getField() {
-    // this.forms.push([
-    //   {
-    //     type: 'row',
-    //     name: '',
-    //     formControlName: '',
-    //     label: '',
-    //     align: '1h',
-    //     value: '',
-    //     className: '',
-    //     controlType: '',
-    //     multiline: true,
-    //     childControl: [
-    //       {
-    //         type: 'text',
-    //         name: 'name',
-    //         formControlName: 'name',
-    //         label: 'Name',
-    //         align: null,
-    //         value: '',
-    //         className: 'col-sm-3',
-    //         controlType: '',
-    //         multiline: true,
-    //         validations: [
-    //           {
-    //             name: 'required',
-    //             pattern: '',
-    //             message: '',
-    //           },
-    //         ],
-    //       },
-    //       {
-    //         type: 'dropdown',
-    //         name: 'gender',
-    //         formControlName: 'gender',
-    //         label: 'Gender',
-    //         align: null,
-    //         value: '',
-    //         className: 'col-sm-3',
-    //         controlType: '',
-    //         multiline: true,
-    //         validations: [
-    //           {
-    //             name: 'required',
-    //             pattern: '',
-    //             message: '',
-    //           },
-    //         ],
-    //         options: [
-    //           {
-    //             key: 1,
-    //             label: 'Male',
-    //           },
-    //           {
-    //             key: 2,
-    //             label: 'Female',
-    //           },
-    //         ],
-    //       },
-    //       {
-    //         type: 'dropdown',
-    //         name: 'bloodGroup',
-    //         formControlName: 'bloodGroup',
-    //         label: 'Blood Group',
-    //         align: null,
-    //         value: '',
-    //         className: 'col-sm-3',
-    //         controlType: '',
-    //         multiline: true,
-    //         validations: [
-    //           {
-    //             name: 'required',
-    //             pattern: '',
-    //             message: '',
-    //           },
-    //         ],
-    //         options: [
-    //           {
-    //             key: 1,
-    //             label: 'A+',
-    //           },
-    //           {
-    //             key: 2,
-    //             label: 'A-',
-    //           },
-    //           {
-    //             key: 3,
-    //             label: 'B+',
-    //           },
-    //           {
-    //             key: 4,
-    //             label: 'B-',
-    //           },
-    //         ],
-    //       },
-    //       {
-    //         type: 'datetime-local',
-    //         name: 'dob',
-    //         formControlName: 'dob',
-    //         label: 'Date Of Birth',
-    //         align: null,
-    //         value: '',
-    //         className: 'col-sm-3',
-    //         controlType: '',
-    //         multiline: true,
-    //         validations: [
-    //           {
-    //             name: 'required',
-    //             pattern: '',
-    //             message: '',
-    //           },
-    //         ]
-    //       },
-    //     ],
-    //   },
-    //   {
-    //     type: 'textarea',
-    //     name: 'knownAllergies',
-    //     formControlName: 'knownAllergies',
-    //     label: 'Known Allergies',
-    //     align: null,
-    //     value: '',
-    //     className: '',
-    //     controlType: '',
-    //     multiline: true,
-    //     validations: [
-    //       {
-    //         name: 'required',
-    //         pattern: '',
-    //         message: '',
-    //       },
-    //     ],
-    //   },
-    //   {
-    //     type: 'textarea',
-    //     name: 'PreExsMed',
-    //     formControlName: 'PreExsMed',
-    //     label: 'Pre-existing Conditions/Medications',
-    //     align: null,
-    //     value: '',
-    //     className: '',
-    //     controlType: '',
-    //     multiline: true,
-    //     validations: [
-    //       {
-    //         name: 'required',
-    //         pattern: '',
-    //         message: '',
-    //       },
-    //     ],
-    //   },
-    // ]);
-
-    this.patientService.getMedProfileField().subscribe(response => {
+  getField(PID) {
+    this.patientService.getMedProfileField(PID).subscribe(response => {
       this.forms.push(response['result']);
     });
   }
 
   SubmitData(data) {
+    if (this.Pid != null && this.Pid != undefined && this.Pid != "") {
+      data["ID"] = this.Pid;
+      this.histservice.medicalProfileSubmit(data).subscribe(response => {
+        if (response.msg) {
+          this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
+        } else {
+          this.toast.error({ detail: "Error Message", summary: response.err, duration: ApiService.PopupTimeout });
+        }
+      });
+    }
+    else {
+      data["PID"] = this.Pid;
+      this.histservice.medicalProfileSubmit(data).subscribe(response => {
+        if (response.msg) {
+          this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
+        } else {
+          this.toast.error({ detail: "Error Message", summary: response.err, duration: ApiService.PopupTimeout });
+        }
+      });
+    }
   }
 }

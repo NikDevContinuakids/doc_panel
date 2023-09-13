@@ -14,11 +14,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Latest compiled and minified CSS -->
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.2/css/bootstrap-select.min.css"> -->
+<link href="/assets/styles/css/bootstrap-select.min.css" rel="stylesheet" type="text/css">
+<!-- <select class="form-control selectpicker my-5"  data-live-search="true" style="display:block !important;">
+  <option >Hot Dog, Fries and a Soda</option>
+  <option >Burger, Shake and a Smile</option>
+  <option >Sugar, Spice and all things nice</option>
+</select> -->
 </head>
 <body class="mat-typography">
-  <app-root></app-root>
-  <script src="/assets/styles/js/jquery.min.js"></script>
-  <script src="/assets/styles/js/bootstrap.bundle.min.js"></script>
+  <!-- <select class="form-control selectpicker my-5"  data-live-search="true" style="display:block !important;">
+    <option >Hot Dog, Fries and a Soda</option>
+    <option >Burger, Shake and a Smile</option>
+    <option >Sugar, Spice and all things nice</option>
+  </select> -->
+  <div id="loader">
+    <style>
+      .application-loading-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .application-loading-box {
+        width: 300px;
+        margin: 5px;
+        text-align: center;
+      }
+      .application-loading-box img {
+        width: 100px;
+      }
+    </style>
+    <div class="application-loading-container">
+      <div class="application-loading-box"><img  src="/assets/styles/images/load.gif"  /></div>
+    </div>
+  </div>
+  <app-root></app-rootapp-root>
+    <!-- <script src="https//checkout.razorpay.com/v1/checkout.js"></script> -->
+
+  <script src="/assets/styles/js/jquery.min.js" ></script>
+  <script src="/assets/styles/js/bootstrap.bundle.min.js" ></script>
+  <!-- Latest compiled and minified JavaScript -->
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.2/js/bootstrap-select.min.js"></script> -->
+<script src="/assets/styles/js/bootstrap-select.min.js" ></script>
+<script src="https://rawgit.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.min.js"></script>
+
+<!-- (Optional) Latest compiled and minified JavaScript translation files -->
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.2/js/i18n/defaults-*.min.js"></script> -->
   <!--
   <script src="/assets/styles/js/jquery-ui.js"></script>
   <script src="/assets/styles/js/main.js"></script> -->

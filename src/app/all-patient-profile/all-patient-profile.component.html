@@ -1,0 +1,179 @@
+<div class="pt-2" routerLink="/doctor/doctor-patient">
+    <a
+            title="Back"
+            class="backbutton"
+            >
+            <i class="bi bi-arrow-left-circle-fill"></i> Back
+</a>
+  </div>
+  <div class="row">
+    <nav class="col-md-6">
+     <ol class="breadcrumb">
+     <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+     <li class="breadcrumb-item"><a routerLink="/doctor/doctor-appointment-dashboard">Doctor Appointment</a></li>
+     <li class="breadcrumb-item"><a routerLink="/doctor/doctor-patient">Patient</a></li>
+       <li class="breadcrumb-item active" aria-current="page">Medical Profile</li>
+     </ol>
+   </nav>
+ </div>
+
+<div
+class="tab-pane fade in show active"
+id="v-pills-medical-history"
+role="tabpanel"
+aria-labelledby="v-pills-medical-history-tab"
+tabindex="0"
+>
+<div class="tab-content-new">
+  <h4>Medical Profile</h4>
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <a
+      (click)="profileRouting()"
+        class="nav-link "
+        [ngClass]="patientProfileKey2=='1'?'active':''"
+        id="profile-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#profile-tab-pane"
+        type="button"
+        role="tab"
+        aria-controls="profile-tab-pane"
+        aria-selected="true"
+        >Profile</a
+      >
+    </li>
+    <li class="nav-item">
+      <a
+      [ngClass]="patientProfileKey2=='2'?'active':''"
+      (click)="pastConsult()"
+        class="nav-link"
+        id="past-consults-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#past-consults-tab-pane"
+        type="button"
+        role="tab"
+        aria-controls="profile-tab-pane"
+        aria-selected="false"
+        >Past Consults</a
+      >
+    </li>
+    <li class="nav-item">
+      <a
+      (click)="medicalHistory()"
+      [ngClass]="patientProfileKey2=='3'?'active':''"
+        class="nav-link"
+        id="medical-history-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#medical-history-tab-pane"
+        type="button"
+        role="tab"
+        aria-controls="profile-tab-pane"
+        aria-selected="false"
+        >Medical History</a
+      >
+    </li>
+    <li class="nav-item">
+      <a
+      (click)="examinationHistory()"
+      [ngClass]="patientProfileKey2=='4'?'active':''"
+        class="nav-link"
+        id="profile-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#examination-history-tab-pane"
+        type="button"
+        role="tab"
+        aria-controls="examination-history-tab-pane"
+        aria-selected="false"
+        >Examination History</a
+      >
+    </li>
+    <li class="nav-item">
+      <a
+      (click)="sessionProgress()"
+      [ngClass]="patientProfileKey2=='5'?'active':''"
+        class="nav-link"
+        id="session-progress-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#session-progress-tab-pane"
+        type="button"
+        role="tab"
+        aria-controls="session-progress-tab-pane"
+        aria-selected="false"
+        >Session Progress</a
+      >
+    </li>
+    <li class="nav-item">
+      <a
+      (click)="provisionalDiagnosis()"
+      [ngClass]="patientProfileKey2=='6'?'active':''"
+        class="nav-link"
+        id="provisional-diagnosis-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#provisional-diagnosis-tab-pane"
+        type="button"
+        role="tab"
+        aria-controls="provisional-diagnosis-tab-pane"
+        aria-selected="false"
+        >Provisional Diagnosis</a
+      >
+    </li>
+  </ul>
+
+  <div class="tab-content border" id="myTabContent">
+    <router-outlet></router-outlet>
+    <!-- <div
+      class="tab-pane fade show active"
+      id="profile-tab-pane"
+      role="tabpanel"
+      aria-labelledby="profile-tab"
+      tabindex="0"
+    >
+      <app-medical-patient-profile></app-medical-patient-profile>
+    </div>
+    <div
+      class="tab-pane fade"
+      id="past-consults-tab-pane"
+      role="tabpanel"
+      aria-labelledby="past-consults-tab"
+      tabindex="0"
+    >
+      <app-medical-past-consults></app-medical-past-consults>
+    </div>
+    <div
+      class="tab-pane fade"
+      id="medical-history-tab-pane"
+      role="tabpanel"
+      aria-labelledby="medical-history-tab"
+      tabindex="0"
+    >
+     <app-doctor-madical-history></app-doctor-madical-history>
+    </div>
+    <div
+      class="tab-pane fade"
+      id="examination-history-tab-pane"
+      role="tabpanel"
+      aria-labelledby="examination-history-tab"
+      tabindex="0">
+      <app-doctor-examination-history></app-doctor-examination-history>
+    </div>
+    <div
+      class="tab-pane fade"
+      id="session-progress-tab-pane"
+      role="tabpanel"
+      aria-labelledby="session-progress-tab"
+      tabindex="0"
+    >
+     <app-doctor-session-progress></app-doctor-session-progress>
+    </div>
+    <div
+      class="tab-pane fade"
+      id="provisional-diagnosis-tab-pane"
+      role="tabpanel"
+      aria-labelledby="provisional-diagnosis-tab"
+      tabindex="0"
+    >
+     <app-show-provisional-diagnosis></app-show-provisional-diagnosis>
+    </div> -->
+  </div>
+</div>
+</div>

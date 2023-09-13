@@ -1,3 +1,19 @@
+<!-- <div *ngIf="showData" class="row">
+  <div class="col-md-12">
+     <app-navigation></app-navigation>
+     <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+         <li class="breadcrumb-item active" aria-current="page">User Right Details </li>
+       </ol>
+     </nav>
+   </div>
+  </div>
+  </div> -->
+
+
+
 <!-- Start Modal -->
 <div
   class="modal fade"
@@ -7,7 +23,7 @@
   aria-hidden="true"
   #AddRightsModal
 >
-  <div class="modal-dialog modal-xl modal-dialog-centered">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">
@@ -22,43 +38,67 @@
         ></button>
       </div>
       <div class="modal-body">
-        <app-user-right (closePoup)="closePoup()"></app-user-right>
+        <app-assign-policy (closePoup)="closePoup()"></app-assign-policy>
+        <!-- <app-user-right (closePoup)="closePoup()"></app-user-right> -->
       </div>
     </div>
   </div>
 </div>
 <!-- End Modal -->
 
-<div class="row">
-  <div class="col-12">
-    <h4>User Rights Details
-      <button type="button" class="btn btn-outline-primary float-end btn-sm"
-      data-bs-toggle="modal" data-bs-target="#AddRightsModal"
-      (click)="addModelHeader('User Rights')"><i class="bi bi-plus-lg"></i> Add</button>
-      <br class="clear" />
-    </h4>
+<div class="row" >
+  <div class="text-center">
+    <span class="lead text-primary">{{notRights}}</span>
   </div>
+  <!-- *ngIf="rightsDataAdd==true"
+  *ngIf="rightsDataView==true" -->
+  <div class="col-12" *ngIf="rightsDataView==true">
+     
+      <h5>User Rights Details</h5>
+  <div  class="row d-flex justify-content-between my-2">
+    <div class="col-sm-3">
+      <!-- <input id="search" class="form-control" [(ngModel)]="filterString" (ngModelChange)="getTableFields()" /> -->
+      <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
 
+  </div>
+  <div class="col-sm-3">
+    <button *ngIf="rightsDataAdd==true" type="button" class="btn btn-secondary float-end btn-sm"
+    data-bs-toggle="modal" data-bs-target="#AddRightsModal"
+    (click)="openModal('User Rights')"><i class="bi bi-plus-lg"></i> Add</button>
+  </div>
+  </div>
+</div>
+
+  <div *ngIf="rightsDataView==true">
+    <!-- <label for="search" class="col-sm-1 col-form-label">Search</label> -->
+    
+    
+
+
+
+  <!-- *ngIf="rightsDataView==true"
+  *ngIf="rightsDataEdit==true"
+  *ngIf="rightsDataDelete==true" -->
   <div class="table table-bordered" border="0" cellpadding="0" cellspacing="0">
     <table class="table table-bordered">
       <tr class="table-dark">
-        <th scope="col">S. No.</th>
+        <th scope="col">S.No.</th>
         <th scope="col" *ngFor="let column of columnData">{{column}}</th>
         <th scope="col">View Rights Details</th>
       </tr>
-      <tr *ngFor="let row of rowData; let i = index;">
+      <tr *ngFor="let row of rowData| filter: filterString; let i = index;">
         <td>{{(i+1)}}</td>
         <td *ngFor="let column of columnData"> {{row[column]}}</td>
         <td>
-          <a title="Edit Policy" class="text-primary">
+          <a *ngIf="rightsDataEdit==true" title="Edit Policy" class="text-primary">
             <i class="bi bi-pencil-square"></i>
           </a>&nbsp;
-          <a title="Delete Policy"  class="text-danger" (click)="deletePolicy(row['PolicyId'])">
+          <a *ngIf="rightsDataDelete==true" title="Delete Policy" class="text-danger" (click)="deletePolicy(row['PolicyId'])">
             <i class="bi bi-trash-fill"></i>
-          </a>&nbsp;
-          <a title="View Rigths" class="text-primary"><i class="bi bi-eye-fill"></i></a>&nbsp;
+          </a>
         </td>
       </tr>
     </table>
   </div>
+</div>
 </div>

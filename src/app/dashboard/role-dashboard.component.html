@@ -1,10 +1,23 @@
-<div class="row mt-12">
-  <div class="col-1"></div>
+
+
+<!-- <div  *ngIf="showSpinner">
+  <app-loader></app-loader>
+</div> -->
+
+<div class="row justify-content-center mt-12">
   <div class="col-10">
+    <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        </ol>
+      </nav>
+    </div>
+
     <form>
       <dynamic-cards *ngFor="let form of forms" [fields]="form">
       </dynamic-cards>
     </form>
   </div>
-  <div class="col-1"></div>
 </div>

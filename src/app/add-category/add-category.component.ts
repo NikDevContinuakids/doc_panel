@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { NgToastService } from 'ng-angular-popup';
+
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../common/services/api.service';
 import { historyService } from '../common/services/history.service';
@@ -23,6 +25,7 @@ export class AddCategoryComponent implements OnInit {
   constructor(
     private histservice: historyService,
     private route: ActivatedRoute,
+    private toast: NgToastService,
     private api: ApiService,
     private router: Router,
 
@@ -30,7 +33,6 @@ export class AddCategoryComponent implements OnInit {
 
   ngOnInit(): void {
     ApiService.categoryEdit.subscribe((data: string) => {
-      debugger;
       this.Id = data;
       this.router.navigate(
         ['.'],
@@ -64,7 +66,7 @@ export class AddCategoryComponent implements OnInit {
         this.forms.push(data['result']);
       }
 
-      // alert(JSON.stringify(data['result'])); 
+      // alert(JSON.stringify(data['result']));
     });
   }
 
@@ -76,13 +78,14 @@ export class AddCategoryComponent implements OnInit {
       } else if (data.hasOwnProperty('err')) {
 
       }
-      // alert(JSON.stringify(data['result'])); 
+      // alert(JSON.stringify(data['result']));
     });
   }
 
-  
+
 
   onFileChange(event: any) {
+    debugger;
     if (event.target.files) {
       let fileFormate = '';
       let fileformat = ['csv', 'xls', 'xlsx', 'pdf', 'jpg', 'jpeg', 'gif', 'png'];
@@ -98,7 +101,6 @@ export class AddCategoryComponent implements OnInit {
   }
 
   SubmitData(data) {
-    debugger;
     this.formData = new FormData();
     let obj = {
       'categoryName': data.categoryName,
@@ -106,22 +108,40 @@ export class AddCategoryComponent implements OnInit {
       'ID': ''
     }
 
-    if (this.Id)  
+    if (this.Id)
     obj["ID"] =this.Id;
-
     this.formData.append('data', JSON.stringify(obj));
+    // console.log(this.formData.getAll(data));
+    // this.formData.forEach((data,obj)=>{
+    //   console.log(data, obj)})
+    console.log(this.formData.getAll(data))
+
      if(this.myFiles.length > 0){
       for (var i = 0; i < this.myFiles.length; i++) {
         this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
       }
-    
+
     } else {
       this.forms;
       this.formData.append("files[]",'','');
     }
+    // this.formData.forEach((dat,obj)=>{
+       console.log(this.formData);
     this.histservice.submitServiceCategoryForm(this.formData).subscribe(response => {
-      alert(response.msg);
-      ApiService.closeModal1.next('1');
-    });
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }      ApiService.closeModal1.next('1');
+    }
+    );
+    // console.log(this.histservice.submitServiceCategoryForm(this.formData).subscribe(response => {
+    //   alert(response.msg);
+    //   ApiService.closeModal1.next('1');
+    // })
+  // )
   }
 }
+
+
+// 

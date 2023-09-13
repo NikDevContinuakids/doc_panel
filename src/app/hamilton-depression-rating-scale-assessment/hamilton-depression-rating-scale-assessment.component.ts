@@ -17,7 +17,7 @@ export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit 
   PID:string;
   title: string;
   submitButtonTitle: string;
-
+  AID;
   constructor(
     private patientAssessmentservice: PatientAssessmentsService,
     private route: ActivatedRoute,
@@ -25,18 +25,19 @@ export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit 
     ) { }
 
   ngOnInit(): void {
+    this.AID = JSON.parse(localStorage.getItem('appointmentId'));
+
       this.route.queryParams.subscribe(params =>{
-        this.ID = params['ID'];
         this.PID = params['PID'];
-        if(this.ID != null && this.ID != undefined && this.ID != ''){
-          this.EditData(this.ID);
-          this.title = 'Edit Hamilton Depression Rating Scale';
-          this.submitButtonTitle = 'Update'
-        }else{
-          this.getFormFields();
+        // if(this.ID != null && this.ID != undefined && this.ID != ''){
+        //   this.EditData(this.ID);
+        //   this.title = 'Edit Hamilton Depression Rating Scale';
+        //   this.submitButtonTitle = 'Update'
+        // }else{
+        this.getFormFields();
         this.title = 'Hamilton Depression Rating Scale';
         this.submitButtonTitle = 'Submit';
-        }
+       // }
       })
   }
 
@@ -48,7 +49,10 @@ export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit 
 
 
   getFormFields(){
-    this.patientAssessmentservice.getAddHRDSAssessmentForm().subscribe(data =>{
+    let obj = {};
+    obj['PID']=this.PID;
+    obj['Aid']=this.AID;
+    this.patientAssessmentservice.getAddHRDSAssessmentForm(obj).subscribe(data =>{
       this.forms.push(data['result']);
     })
   }
@@ -61,6 +65,8 @@ export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit 
         }else{
           this.toast.error({detail:"Error Message",summary:response.err,duration:ApiService.PopupTimeout});
         }
+        document.getElementById('closebuttonl').click();
+
       });
     }
     else {
@@ -76,6 +82,8 @@ export class HamiltonDepressionRatingScaleAssessmentComponent implements OnInit 
         }else{
           this.toast.error({detail:"Error Message",summary:response.err,duration:ApiService.PopupTimeout});
         }
+        document.getElementById('closebuttonl').click();
+
       });
 
     }

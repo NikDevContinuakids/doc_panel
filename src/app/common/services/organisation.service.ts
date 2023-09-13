@@ -64,4 +64,7 @@ export class OrganisationService {
   public searchOrgDtl(request: any):any {
     return this.apiService.post(OrganisationConstants.API.searchOrgDtl , request);
   }
+  // public googleRegister(request: any):any {
+  //   return this.apiService.post(OrganisationConstants.API.googleRegister , request);
+  // }
 }

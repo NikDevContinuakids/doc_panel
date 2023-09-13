@@ -1,0 +1,133 @@
+<div class="row">
+    <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a href="/doctor/doctor-appointment-dashboard">Doctor Appointment</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a href="/doctor/doctor-profile">Doctor Profile</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Doctor About</li>
+
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div>
+      <div>
+          <div class="card w-100">
+              <div *ngIf="imageSrc; else other_content" >
+                  <img [src]="imageSrc" style="height: 200px; width:100%; object-fit: cover;">
+                  <!-- <div style="height: 200px; width:100%; background-image: url(imageSrc); background-repeat: no-repeat; background-size: cover; background-position: center;"></div> -->
+              </div>
+              <ng-template #other_content>
+                  <div>
+                      <img [src]="API_URL+ProfilePic"  style="width:100%; height:200px; object-fit: cover;" alt="">
+                  <!-- <div style="height:200px; background-image: url('/assets/styles/images/doctor-01.jpg'); background-repeat: no-repeat; background-size: cover; background-position: center;"></div> -->
+              </div>
+              </ng-template>
+          </div>
+          <div class="mb-2">
+                  <button type="button" (click)="uploader.click()" class="btn btn-outline-primary btn-sm float-end" >
+                      <i class="bi bi-camera"></i>
+                  </button>
+                  &nbsp;
+             </div>
+
+      </div>
+      <form class="p-1" [formGroup]="forms" (ngSubmit)="submit(forms.value)">
+          <input #user1 hidden type="file" #uploader
+          (change)="onFileChange($event)" name="image" formControlName="image" />
+
+          <h3>About</h3>
+          <div class="row">
+              <div class="col-md-4">
+                  <label class="form-label">Member ID</label>
+                  <input type="text" id="memberID" name="memberID" formControlName="memberID" class="form-control">
+              </div>
+              <div class="col-md-4">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="fullName" name="fullName" formControlName="fullName" class="form-control">
+              </div>
+              <div class="col-md-4">
+                  <!-- <div class="col-md-12"> -->
+                      <label class="form-label">Mobile No.</label>
+                  <span class="input-group">
+                      <span class="input-group-text col-md-2 p-0">
+                          <select name="countryCode" id="countryCode"  formControlName="countryCode" class="form-select">
+                              <option value="91">+91</option>
+                          </select>
+                      </span>
+                          <input type="text" id="mobile" name="mobile" formControlName="mobile" class="form-control" maxlength="10">
+                  </span>
+                  <!-- </div> -->
+              </div>
+          </div>
+          <!-- <div class="col-md-4"> -->
+
+          <!-- </div> -->
+          <div class="row">
+              <div class="col-md-4">
+                  <label class="form-label">Email</label>
+                  <input type="text" id="email" name="email" formControlName="email" class="form-control">
+              </div>
+              <div class="col-md-4">
+                  <label class="form-label">Speciality</label>
+                  <select name="speciality" id="speciality" formControlName="speciality" class="form-select">
+                      <option value="Allergy">Allergy</option>
+                      <option value="Anesthesiology">Anesthesiology</option>
+                      <option value="Cardiology">Cardiology</option>
+                      <option value="Internal_Medicine">Internal Medicine</option>
+                      <option value="Neurology">Neurology</option>
+                      <option value="Pediatrics">Pediatrics</option>
+                      <option value="Psychiatry">Psychiatry</option>
+                      <option value="Surgery">Surgery</option>
+                      <option value="Therapist">Therapist</option>
+
+                  </select>
+              </div>
+              <div class="col-md-4">
+                  <label class="form-label">Medical Degree(s)</label>
+                  <input type="text" id="medicalDegree" name="medicalDegree" formControlName="medicalDegree" class="form-control">
+              </div>
+          </div>
+         <div class="row">
+          <div class="col-md-4">
+              <label class="form-label">Medical Council Registration</label>
+              <input type="text" id="councilRegistration" name="councilRegistration" formControlName="councilRegistration" class="form-control">
+          </div>
+
+          <div class="col-md-4">
+              <label class="form-label">Practicing Since(Year)</label>
+              <input type="text" id="practicingSince" name="practicingSince" formControlName="practicingSince" class="form-control">
+          </div>
+          <div class="col-md-4">
+              <label class="form-label">Languages</label>
+              <input type="text" id="language" name="language" formControlName="language" class="form-control">
+          </div>
+         </div>
+
+        <div class="row">
+          <div class="col-md-4">
+              <label class="form-label">Medical Expertise</label>
+              <textarea name="medicalExpertise" id="medicalExpertise" formControlName="medicalExpertise" cols="30" rows="3" class="form-control"></textarea>
+         </div>
+         <div class="col-md-4">
+          <label class="form-label">Awards & Recognitions</label>
+          <textarea name="awardsRecognition" id="awardsRecognition" formControlName="awardsRecognition" cols="30" rows="3" class="form-control"></textarea>
+     </div>
+
+
+          <div class="col-md-4">
+              <label class="form-label">Hospital Affiliations</label>
+              <textarea name="hospitalAffiliation" id="hospitalAffiliation" formControlName="hospitalAffiliation" cols="30" rows="3" class="form-control"></textarea>
+         </div>
+        </div>
+
+
+          <div class="d-flex justify-content-center mt-2">
+              <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+      </form>
+  </div>

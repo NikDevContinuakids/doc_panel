@@ -7,7 +7,6 @@ import { OrganisationRegistrationComponent } from './organisation-registration/o
 import { ThemeModule } from './theme/theme.module';
 import { CoreModule } from './common/core.module';
 import { SharedModule } from './common/shared.module';
-import { StartupService } from './common/services/startup.service';
 import { FamilyComponent } from './family/family.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { map, tap } from 'rxjs/operators';
@@ -24,7 +23,7 @@ import { RoomRegistrationComponent } from './room-registration/room-registration
 import { CommonFuntion } from './common/commonFunction';
 import { DynamicFormBuilderModule } from './common/dynamic-form-builder.module';
 import { TextboxComponent } from './common/atom/textbox';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { fieldBuildercomponent } from './common/field-builder.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
@@ -63,14 +62,12 @@ import { STArticulationVoiceExamComponent } from './starticulation-voice-exam/st
 import { CognitivePrerequitesComponent } from './cognitive-prerequites/cognitive-prerequites.component';
 import { STVerbalCommunicationComponent } from './stverbal-communication/stverbal-communication.component';
 import { STNonVerbalCommunicationComponent } from './stnon-verbal-communication/stnon-verbal-communication.component';
-import { OTHandFunctionsComponent } from './othand-functions/othand-functions.component';
 import { OTNonEquilibriumCoordinationExamComponent } from './otnon-equilibrium-coordination-exam/otnon-equilibrium-coordination-exam.component';
 import { OTEquilibriumCoOrdinationExamComponent } from './otequilibrium-co-ordination-exam/otequilibrium-co-ordination-exam.component';
 import { OTCognitionAndPerceptionSkillsComponent } from './otcognition-and-perception-skills/otcognition-and-perception-skills.component';
 import { OTSensoryExamComponent } from './otsensory-exam/otsensory-exam.component';
 import { OTSensoryProfileComponent } from './otsensory-profile/otsensory-profile.component';
 import { OTAdditionalInfoComponent } from './otadditional-info/otadditional-info.component';
-import { PTFunctionalAbilitiesComponent } from './ptfunctional-abilities/ptfunctional-abilities.component';
 import { PTFunctionalLimitationsComponent } from './ptfunctional-limitations/ptfunctional-limitations.component';
 import { PTPosturalSystemAlignmentComponent } from './ptpostural-system-alignment/ptpostural-system-alignment.component';
 import { PTPosturalSystemBOSComponent } from './ptpostural-system-bos/ptpostural-system-bos.component';
@@ -106,7 +103,6 @@ import { SpecialEdAssessmentTwoYearsComponent } from './special-ed-assessment-tw
 import { SpecialEdAssessmentSevenYearsComponent } from './special-ed-assessment-seven-years/special-ed-assessment-seven-years.component';
 import { SpecialEdAssessmentFourYearsComponent } from './special-ed-assessment-four-years/special-ed-assessment-four-years.component';
 import { SpecialEdAssessmentThreeYearsComponent } from './special-ed-assessment-three-years/special-ed-assessment-three-years.component';
-import { STOroperipheralExamComponent } from './st-oroperipheral-exam/st-oroperipheral-exam.component';
 import { SpecialEdAssessmentThreeFourYearsComponent } from './special-ed-assessment-three-four-years/special-ed-assessment-three-four-years.component';
 import { TestcompComponent } from './testcomp/testcomp.component';
 import { NgToastModule } from 'ng-angular-popup';
@@ -125,7 +121,6 @@ import { PHQ9AssessmentComponent } from './phq9-assessment/phq9-assessment.compo
 import { PatientUploadFileComponent } from './patient-upload-file/patient-upload-file.component';
 import { PatientReviewService } from './common/services/patient-review.service';
 import { PatientUploadFilesService } from './common/services/patient-upload-files.service';
-import { ClinicModule } from './clinic-module/clinic.module';
 import { DynamicFormBuilderComponent } from './common/dynamic-form-builder.component';
 import { DynamicSearchBuilderComponent } from './common/dynamic-search-builder.component';
 import { DynamichistorycardsComponent } from './common/dynamic-history-cards';
@@ -134,7 +129,6 @@ import { DoctorAppointmentComponent } from './doctor-appointment/doctor-appointm
 import { RoleDashboardComponent } from './dashboard/role-dashboard.component';
 import { DoctorAppointmentDashboardComponent } from './doctor-appointment-dashboard/doctor-appointment-dashboard.component';
 import { MedicalPatientProfileComponent } from './medical-patient-profile/medical-patient-profile.component';
-import { PatientService } from './common/services/patient.service';
 import { MedicalPastConsultsComponent } from './medical-past-consults/medical-past-consults.component';
 import { UserRightComponent } from './user-right/user-right.component';
 import { TypeofPipe } from './common/pipe/typeOf';
@@ -179,10 +173,111 @@ import { AddDoctorPatientServiceComponent } from './add-doctor-patient-service/a
 import { LocalStorageService } from './common/services/localStorage.service';
 import { ProductCategoriesComponent } from './product-categories/product-categories.component';
 import { AddProductCategoryComponent } from './add-product-category/add-product-category.component';
+import { AdminComponent } from './admin/admin.component';
+import { ReportsComponent } from './reports/reports.component';
+import {NgDynamicBreadcrumbModule} from "ng-dynamic-breadcrumb";
+import {MatButtonModule} from '@angular/material/button';
+import {MatTableModule} from '@angular/material/table';
+import { PrescriptionComponent } from './prescription/prescription.component';
+import { AddInvoiceComponent } from './add-invoice/add-invoice.component';
+import { AddCouponsComponent } from './add-coupons/add-coupons.component';
+import { BigModelCodeComponent } from './big-model-code/big-model-code.component';
+import { NavigationComponent } from './navigation/navigation.component';
+import { PatientinvoiceComponent } from './patientinvoice/patientinvoice.component';
+import { ShowPatientProfileComponent } from './show-patient-profile/show-patient-profile.component';
+import { PartnerOrgsComponent } from './partner-orgs/partner-orgs.component';
+import { LoyaltyPointsComponent } from './loyalty-points/loyalty-points.component';
+import { ShowCouponComponent } from './show-coupon/show-coupon.component';
+import { ShowInvoiceComponent } from './show-invoice/show-invoice.component';
+import { ShowPackageComponent } from './show-package/show-package.component';
+import { ShowAppointmentsComponent } from './show-appointments/show-appointments.component';
+import { SpinnerComponent } from './spinner/spinner.component';
+import { CollectionReportComponent } from './collection-report/collection-report.component';
+import { AddPartnerOrgsComponent } from './add-partner-orgs/add-partner-orgs.component';
+import { ClinicComponent } from './clinic-details/clinic.component';
+import { ClinicRegistrationComponent } from './clinic-registration/clinic-registration.component';
+import { Ng2SearchPipeModule } from 'ng2-search-filter';
+import { PresentPackageComponent } from './present-package/present-package.component';
+import { PackageInvoiceComponent } from './package-invoice/package-invoice.component';
+import { DoctorReferredByComponent } from './doctor-referred-by/doctor-referred-by.component';
+import { ShowReferredByDoctorComponent } from './show-referred-by-doctor/show-referred-by-doctor.component';
+import { BranchRightsComponent } from './branch-rights/branch-rights.component';
+import { WindowService } from './common/services/window.service';
+import { NewPatientVisitComponent } from './new-patient-visit/new-patient-visit.component';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { DoctorPatientComponent } from './doctor-patient/doctor-patient.component';
+import { DoctorProfileComponent } from './doctor-profile/doctor-profile.component';
+import { DoctorBankDetailsComponent } from './doctor-bank-details/doctor-bank-details.component';
+import { DoctorReportComponent } from './doctor-report/doctor-report.component';
+import { CustomerSupportComponent } from './customer-support/customer-support.component';
+import { SendMessageComponent } from './send-message/send-message.component';
+import { DoctorAboutComponent } from './doctor-about/doctor-about.component';
+import { TherapistComponent } from './therapist/therapist.component';
+import { AddTherapistComponent } from './add-therapist/add-therapist.component';
+import { StartupService } from './common/services/startup.service';
+import { PatientService } from './common/services/patient.service';
+import { AddStaffComponent } from './add-staff/add-staff.component';
+import { StaffComponent } from './staff/staff.component';
+import { OTHandFunctionsComponent } from './othand-functions/othand-functions.component';
+import { PTFunctionalAbilitiesComponent } from './ptfunctional-abilities/ptfunctional-abilities.component';
+import { STOroperipheralExamComponent } from './st-oroperipheral-exam/st-oroperipheral-exam.component';
+import { ViewInvoiceComponent } from './view-invoice/view-invoice.component';
+import { ViewVisitReasonComponent } from './view-visit-reason/view-visit-reason.component';
+import { ShowPrescriptionComponent } from './show-prescription/show-prescription.component';
+import { ViewPackageComponent } from './view-package/view-package.component';
+import { ViewPartnerOrgsComponent } from './view-partner-orgs/view-partner-orgs.component';
+import { AvailablePartnerOrgsComponent } from './available-partner-orgs/available-partner-orgs.component';
+import { DueBalanceInvoiceComponent } from './due-balance-invoice/due-balance-invoice.component';
+import { PartnerInvoiceComponent } from './partner-invoice/partner-invoice.component';
+import { PartnerOrgInvoiceComponent } from './partner-org-invoice/partner-org-invoice.component';
+import { MasterInvoiceComponent } from './master-invoice/master-invoice.component';
+import { ViewCreditComponent } from './view-credit/view-credit.component';
+import { PackageUsageComponent } from './package-usage/package-usage.component';
+import { ShowProvisionalDiagnosisComponent } from './show-provisional-diagnosis/show-provisional-diagnosis.component';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { AssignPolicyComponent } from './assign-policy/assign-policy.component';
+import { PerceptualAndVisualMotorAbilityComponent } from './perceptual-and-visual-motor-ability/perceptual-and-visual-motor-ability.component';
+import { PolicyDetailsComponent } from './policy-details/policy-details.component';
+import { WechslerIndividualAchievementTestComponent } from './wechsler-individual-achievement-test/wechsler-individual-achievement-test.component';
+import { PatientReportComponent } from './patient-report/patient-report.component';
+import { IndianScaleForAssessmentOfAutismComponent } from './indian-scale-for-assessment-of-autism/indian-scale-for-assessment-of-autism.component';
+import { HouseTreePersonTestComponent } from './house-tree-person-test/house-tree-person-test.component';
+import { HumanFormDrawingTestComponent } from './human-form-drawing-test/human-form-drawing-test.component';
+import { ScreenForChildAnxietyRelatedDisordersComponent } from './screen-for-child-anxiety-related-disorders/screen-for-child-anxiety-related-disorders.component';
+import { CenterForEpidemiologicalStudiesDepressionScaleForChildrenComponent } from './center-for-epidemiological-studies-depression-scale-for-children/center-for-epidemiological-studies-depression-scale-for-children.component';
+import { DSMVCriteriaComponent } from './dsm-v-criteria/dsm-v-criteria.component';
+import { DSMVCriteriaForASDComponent } from './dsm-v-criteria-for-asd/dsm-v-criteria-for-asd.component';
+import { DSMVCriteriaForADHDComponent } from './dsm-v-criteria-for-adhd/dsm-v-criteria-for-adhd.component';
+import { AnalyticsComponent } from './analytics/analytics.component';
+import { HighchartsChartModule } from 'highcharts-angular';
+import { DeleteAccountComponent } from './delete-account/delete-account.component';
+import { ParentsQuestionCkfuScaleComponent } from './parents-question-ckfu-scale/parents-question-ckfu-scale.component';
+import { SocialResponsivenessScaleTwoComponent } from './social-responsiveness-scale-two/social-responsiveness-scale-two.component';
+import { LoaderComponent } from './loader/loader.component';
+import { ShowArticlesComponent } from './show-articles/show-articles.component';
+import { AutismSpectrumDisorderComponent } from './autism-spectrum-disorder/autism-spectrum-disorder.component';
+import { AutismMythsAndFactsComponent } from './autism-myths-and-facts/autism-myths-and-facts.component';
+import { AdhdComponent } from './adhd/adhd.component';
+import { DyslexiaComponent } from './dyslexia/dyslexia.component';
+import { DownSyndromeComponent } from './down-syndrome/down-syndrome.component';
+import { CerebralPalsyComponent } from './cerebral-palsy/cerebral-palsy.component';
+import { CkAutismScreeningComponent } from './ck-autism-screening/ck-autism-screening.component';
+import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
+import { DiagnosticFormulationsComponent } from './diagnostic-formulations/diagnostic-formulations.component';
+import { ProvisionalDiagnosisFormComponent } from './provisional-diagnosis-form/provisional-diagnosis-form.component';
+import { ParentConcernFormComponent } from './parent-concern-form/parent-concern-form.component';
+import { LanguageExposureFormComponent } from './language-exposure-form/language-exposure-form.component';
+import { AllPatientProfileComponent } from './all-patient-profile/all-patient-profile.component';
+
+// import { WindowRefService } from './window-ref.service';
+// import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
+// import { BreadcrumbModule } from '@syncfusion/ej2-angular-navigations';
+
+
 // bind Menu Item
-export function StartupServiceFactory(startupService: StartupService) {
-  return () => startupService.load();
-}
+// export function StartupServiceFactory(startupService: StartupService) {
+//   return () => startupService.load();
+// }
 
 // get initial value from preferences.config.json
 export function getApiRoot(http: HttpClient) {
@@ -196,6 +291,18 @@ export function getApiRoot(http: HttpClient) {
     ).toPromise();
   }
 }
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBsWYn88qdmVxW96leeKJjinrO9gyxPml0",
+  authDomain: "continua-kids.firebaseapp.com",
+  projectId: "continua-kids",
+  storageBucket: "continua-kids.appspot.com",
+  messagingSenderId: "1008180579589",
+  appId: "1:1008180579589:web:75a4a64999acdc28cd3b6c",
+  measurementId: "G-2C945EZ4PS"
+};
+
 
 @NgModule({
   declarations: [
@@ -242,6 +349,7 @@ export function getApiRoot(http: HttpClient) {
     STVerbalCommunicationComponent,
     STNonVerbalCommunicationComponent,
     OTHandFunctionsComponent,
+    NavigationComponent,
     OTNonEquilibriumCoordinationExamComponent,
     OTEquilibriumCoOrdinationExamComponent,
     OTCognitionAndPerceptionSkillsComponent,
@@ -296,6 +404,8 @@ export function getApiRoot(http: HttpClient) {
     PatientProfileComponent,
     PatientSessionnoteComponent,
     AddSessionNoteComponent,
+    ClinicComponent,
+    ClinicRegistrationComponent,
     // PatientUploadFileComponent,
     AddProvisionalDiagnosisComponent,
     // PatientReviewComponent,
@@ -350,7 +460,87 @@ export function getApiRoot(http: HttpClient) {
     DoctorPatientServiceComponent,
     AddDoctorPatientServiceComponent,
     ProductCategoriesComponent,
-    AddProductCategoryComponent
+    AddProductCategoryComponent,
+    AdminComponent,
+    ReportsComponent,
+    PrescriptionComponent,
+    AddInvoiceComponent,
+    AddCouponsComponent,
+    BigModelCodeComponent,
+    PatientinvoiceComponent,
+    ShowPatientProfileComponent,
+    PartnerOrgsComponent,
+    LoyaltyPointsComponent,
+    ShowCouponComponent,
+    ShowInvoiceComponent,
+    ShowPackageComponent,
+    ShowAppointmentsComponent,
+    SpinnerComponent,
+    CollectionReportComponent,
+    AddPartnerOrgsComponent,
+    PresentPackageComponent,
+    PackageInvoiceComponent,
+    DoctorReferredByComponent,
+    ShowReferredByDoctorComponent,
+    BranchRightsComponent,
+    NewPatientVisitComponent,
+    DoctorPatientComponent,
+    DoctorProfileComponent,
+    DoctorBankDetailsComponent,
+    DoctorReportComponent,
+    CustomerSupportComponent,
+    SendMessageComponent,
+    DoctorAboutComponent,
+    TherapistComponent,
+    AddTherapistComponent,
+    AddStaffComponent,
+    StaffComponent,
+    ViewInvoiceComponent,
+    ViewVisitReasonComponent,
+    ShowPrescriptionComponent,
+    ViewPackageComponent,
+    ViewPartnerOrgsComponent,
+    AvailablePartnerOrgsComponent,
+    DueBalanceInvoiceComponent,
+    PartnerInvoiceComponent,
+    PartnerOrgInvoiceComponent,
+    MasterInvoiceComponent,
+    ViewCreditComponent,
+    PackageUsageComponent,
+    ShowProvisionalDiagnosisComponent,
+    AssignPolicyComponent,
+    PerceptualAndVisualMotorAbilityComponent,
+    PolicyDetailsComponent,
+    WechslerIndividualAchievementTestComponent,
+    PatientReportComponent,
+    IndianScaleForAssessmentOfAutismComponent,
+    HouseTreePersonTestComponent,
+    HumanFormDrawingTestComponent,
+    ScreenForChildAnxietyRelatedDisordersComponent,
+    CenterForEpidemiologicalStudiesDepressionScaleForChildrenComponent,
+    DSMVCriteriaComponent,
+    DSMVCriteriaForASDComponent,
+    DSMVCriteriaForADHDComponent,
+    AnalyticsComponent,
+    DeleteAccountComponent,
+    ParentsQuestionCkfuScaleComponent,
+    SocialResponsivenessScaleTwoComponent,
+    LoaderComponent,
+    ShowArticlesComponent,
+    AutismSpectrumDisorderComponent,
+    AutismMythsAndFactsComponent,
+    AdhdComponent,
+    DyslexiaComponent,
+    DownSyndromeComponent,
+    CerebralPalsyComponent,
+    CkAutismScreeningComponent,
+    DiagnosticFormulationsComponent,
+    ProvisionalDiagnosisFormComponent,
+    ParentConcernFormComponent,
+    LanguageExposureFormComponent,
+    AllPatientProfileComponent
+    // BreadcrumbModule
+    // BreadcrumbComponent
   ],
   imports: [
     BrowserModule,
@@ -360,24 +550,32 @@ export function getApiRoot(http: HttpClient) {
     HttpClientModule,
     CoreModule,
     SharedModule,
-    ThemeModule,
     FormsModule,
     ReactiveFormsModule,
     BrowserAnimationsModule,
     NgToastModule,
+    NgDynamicBreadcrumbModule,
+    MatButtonModule,
+    MatTableModule,
+    Ng2SearchPipeModule,
+    NgMultiSelectDropDownModule.forRoot(),
+    NgSelectModule,
+    HighchartsChartModule,
+    CKEditorModule,
+  
   ],
   schemas: [
     CUSTOM_ELEMENTS_SCHEMA,
     NO_ERRORS_SCHEMA
   ],
   providers: [
-    StartupService,
-    {
-      provide: APP_INITIALIZER,
-      useFactory: StartupServiceFactory,
-      deps: [StartupService],
-      multi: true,
-    },
+    // StartupService,
+    // {
+    //   provide: APP_INITIALIZER,
+    //   useFactory: StartupServiceFactory,
+    //   deps: [StartupService],
+    //   multi: true,
+    // },
     {
       provide: APP_INITIALIZER,
       useFactory: getApiRoot,
@@ -396,9 +594,12 @@ export function getApiRoot(http: HttpClient) {
     PatientUploadFilesService,
     PatientService,
     CRMService,
-    LocalStorageService
+    LocalStorageService,
+    WindowService,
+    DatePipe,
+    // WindowRefService
   ],
-  exports:[SharedModule],
+  exports:[SharedModule,ThemeModule],
   bootstrap: [AppComponent]
 })
 

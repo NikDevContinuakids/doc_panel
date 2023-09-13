@@ -1,0 +1,47 @@
+
+<div class="row" >
+  <div class="col-md-12">
+    <div class="pt-2" routerLink="/doctor/doctor-appointment-dashboard">
+      <a
+              title="Back"
+              class="backbutton"
+              >
+              <i class="bi bi-arrow-left-circle-fill"></i> Back
+  </a>
+    </div>    <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a routerLink="/doctor/doctor-appointment-dashboard">Doctor Appointment</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Doctor Patient</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+<div class="col-sm-3" >
+  <div>
+      <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card m-0 mt-2 p-0 btn"  *ngFor="let data of patientData| filter:filterString" [routerLink]="['/doctor/patient-profile']"
+    [queryParams]="{PID:data.patientId}">
+        <div class="d-flex justify-content-start text-start m-0 p-2">
+            <img
+              src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
+              alt=""
+              style="height: 50px; width: 50px"
+            />
+            &nbsp;
+            <div class="col"><strong>Name: &nbsp;</strong><br>{{ data.Name }}</div>
+            
+            <div class="col"><strong>UHID: &nbsp;</strong><br>{{ data.UHID }}</div>
+            <div class="col"><strong>AGE: &nbsp;</strong><br>{{ data.DOB }}</div>
+          </div>
+    </div>
+  </div>
+</div>
+

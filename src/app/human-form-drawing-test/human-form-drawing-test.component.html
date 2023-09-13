@@ -1,0 +1,66 @@
+<div  *ngIf="showHumanForm">
+    <form [formGroup]="form">
+        <table class="table-responsive" width="100%" cellpadding="0" cellspacing="0">
+            <thead>
+                <tr>
+                    <td>
+                        <table width="100% ">
+                            <tr>
+                                <td width="50%"><strong>&nbsp;Findings</strong></td>
+                                <td width="50%"><strong>Indicator</strong></td>
+                               
+                            </tr>
+                        </table>
+                    </td>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td width="100%">
+                        <table formArrayName="htpData"  id="formData" width="100%" border="0" cellspacing="5" cellpadding="5">
+                            <tr  *ngFor="let formData of htpArray.controls;let i=index" [formGroupName]="i">
+                               
+
+                                <td width="46%"><input formControlName="findings" name="anxiousScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="46%"><input formControlName="indicators" name="anxiousTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="8%">
+                                    <span (click)="addForm()"  ><a type="button"  class="text-primary"><i class="bi bi-plus-circle-fill big-icons"></i></a></span> &nbsp;
+                                    <span *ngIf="i>0" (click)="removeForm(i)"><a  type="button"  class="text-primary"><i class="bi bi-dash-circle-fill big-icons"></i></a></span>
+                                </td>
+                                   
+                            </tr>
+                         
+                           
+                           
+                           
+                                        
+                        </table>
+                    </td>
+                </tr>
+               
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center ">
+            <button type="submit" class="btn btn-primary mt-2" (click)="SubmitData(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-secondary">
+          <th *ngFor="let column of columnData">{{column}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rowData">
+          <td *ngFor="let column of columnData">{{row[column]}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

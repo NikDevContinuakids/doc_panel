@@ -15,18 +15,24 @@ export class PatientAssessmentsService {
   public getAddCKASAssessmentForm(): any {
     return this.apiService.get(AssessemntConstants.API.getAddCKASAssessmentForm);
   }
-  public getAddPHQAssessmentForm(): any{
-    return this.apiService.get(AssessemntConstants.API.getAddPHQAssessmentForm);
+  public getAddPHQAssessmentForm(data): any{
+    return this.apiService.post(AssessemntConstants.API.getAddPHQAssessmentForm,data);
   }
-  public getAddHARSAssessmentForm(): any{
-    return this.apiService.get(AssessemntConstants.API.getAddHARSAssessmentForm);
+  public viewPHQAssessmentForm(data): any{
+    return this.apiService.post(AssessemntConstants.API.viewPHQAssessmentForm,data);
   }
-  public getAddHRDSAssessmentForm(): any{
-    return this.apiService.get(AssessemntConstants.API.getAddHRDSAssessmentForm);
+  public viewHARSAssessmentForm(data): any{
+    return this.apiService.post(AssessemntConstants.API.viewHARSAssessmentForm,data);
+  }
+  public getAddHARSAssessmentForm(data): any{
+    return this.apiService.post(AssessemntConstants.API.getAddHARSAssessmentForm,data);
+  }
+  public getAddHRDSAssessmentForm(data): any{
+    return this.apiService.post(AssessemntConstants.API.getAddHRDSAssessmentForm,data);
   }
 
 
-  
+
   public submitCKASAssessmentForm(data:any): any {
     return this.apiService.post(AssessemntConstants.API.submitCKASAssessmentForm,data);
   }

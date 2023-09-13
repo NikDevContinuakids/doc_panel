@@ -4,20 +4,21 @@ import { Component, Input } from "@angular/core";
   selector: "radiobuttonCon",
   template: `
     <div [formGroup]="form">
-      <div [formGroupName]="field.name">
-        <div *ngFor="let opt of field.options" class="form-check form-check-inline">
-          <label class="form-check-label">
-            <input
-              [formControlName]="opt.key"
-              class="form-check-input"
-              type="radio"
-              [attr.id]="opt.name"
-              [attr.value]="opt.value"
-            />
+    <div
+          class="form-check form-check-inline"
+          *ngFor="let opt of field.options"
+        >
+          <input
+            class="form-check-input"
+            type="radio"
+            [formControlName]="field.name"
+            [id]="field.name"
+            [value]="opt.key"
+          />
+          <label class="form-check-label" [attr.for]="field.name">
             {{ opt.label }}
           </label>
         </div>
-      </div>
     </div>
   `,
 })

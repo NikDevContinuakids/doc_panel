@@ -12,10 +12,13 @@ export class DefaultInterceptor  implements HttpInterceptor {
   constructor(private httpClient: HttpClient) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>>{
-
     req = req.clone({
       setHeaders: {
-        'Authorization': `${localStorage.getItem('AuthToken')}`
+        'Authorization': `${localStorage.getItem('AuthToken')}`,
+        'branchId': `${localStorage.getItem('branchId')}`,
+        'fcmToken': `${localStorage.getItem('fcmToken')}`,
+        'UserType': `${localStorage.getItem('usertype')}`,
+        'doctorId': `${localStorage.getItem('doctorId')}`
       }
     });
 

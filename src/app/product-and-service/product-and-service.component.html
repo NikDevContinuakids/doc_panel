@@ -16,7 +16,7 @@
 
 <!-- Modal -->
 <div class="modal fade" id="dynamicCompModal"  #dynamicCompModal>
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">
@@ -32,10 +32,30 @@
     </div>
 </div>
 <!-- end modal -->
-<div class="row g-4">
+
+<div class="row">
+<div class="col-md-12">
+   <app-navigation></app-navigation>
+   <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+    <img src="/assets/styles/images/load.gif" />
+  </div>
+   <div class="d-flex justify-content-between">
+   <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Product And Service</li>
+    </ol>
+  </nav>
+</div>
+</div>
+</div>
+<div class="text-center">
+    <span class="lead text-primary">{{notRights}}</span>
+  </div>
+<div class="row g-4" *ngIf="rightsDataView">
     <div class="col-md-3 fullheight px-0">
         <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-            <button *ngFor="let item of products" class="nav-link" [attr.id]="item['MenuID']" data-bs-toggle="pill"
+            <button *ngFor="let item of products; let i=index;" class="nav-link" [ngClass]="i==0?'active':''" [attr.id]="item['MenuID']" data-bs-toggle="pill"
                 [attr.data-bs-target]="'#' + item['target']" [attr.type]="item['type']" role="tab"
                 [attr.aria-controls]="item['target']" aria-selected="false">
                 {{item.label}}
@@ -88,7 +108,7 @@
                     </div>
                 </div>
             </div> -->
-            <div class="tab-pane fade" id="v-pills-services" role="tabpanel" aria-labelledby="v-pills-services-tab"
+            <div class="tab-pane fade show active" id="v-pills-services" role="tabpanel" aria-labelledby="v-pills-services-tab"
                 tabindex="0">
                 <div class="tab-content-new">
                     <ul class="nav nav-tabs">
@@ -160,11 +180,11 @@
                     </ul>
                     <div class="tab-content border" id="myTabContent">
                         <div class="tab-pane fade show active" id="promotions-tab-pane" role="tabpanel"
-                            aria-labelledby="promotions-tab" tabindex="0">                            
+                            aria-labelledby="promotions-tab" tabindex="0">
                             <app-promotions (addModelHeader)="addModelHeader($event)"></app-promotions>
                         </div>
                     </div>
-                </div>     
+                </div>
                 <div
                 class="tab-pane fade"
                 id="v-pills-history"
@@ -200,7 +220,7 @@
                             aria-controls="equipments-tab-pane" aria-selected="false">EQUIPMENTS</a>
                         </li>
                     </ul>
-                    <div class="tab-content border" id="myTabContent">         
+                    <div class="tab-content border" id="myTabContent">
                         <div class="tab-pane fade show active" id="productInventory-tab-pane" role="tabpanel"
                             aria-labelledby="productInventory-tab" tabindex="0">
                             <app-inventory-products (addModelHeader)="addModelHeader($event)"></app-inventory-products>

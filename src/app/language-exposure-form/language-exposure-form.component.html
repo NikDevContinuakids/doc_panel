@@ -1,0 +1,57 @@
+<div *ngIf="showLanguage">
+    <form [formGroup]="form">
+        <div>
+            <label><strong> Language Spoken at home by the Parents</strong></label>
+            <input type="text" class="form-control" formControlName="languageSpoken" name="languageSpoken">
+        </div>
+        <div>
+            <label for=""><strong>Family Model</strong></label>
+            <select formControlName="familyModel" class="form-select" name="familyModel" id="">
+                <option value="Nuclear"> 
+                    Nuclear 
+                </option>
+                <option value="Joint"> 
+                    Joint  
+                </option>
+                <option value="Extended"> 
+                    Extended  
+                </option>
+                <option value="Single Mother"> 
+                    Single Mother 
+                </option>
+            </select>
+        </div>
+        <div>
+            <label for=""><strong>Mode of Communication</strong></label>
+            <select formControlName="modeOfCommunication" class="form-select" name="modeOfCommunication" id="">
+                <option value="Verbal"> 
+                    Verbal  
+                </option>
+                <option value="Non-verbal"> 
+                    Non-verbal 
+                </option>
+                <option value="Both"> 
+                    Both
+                </option>
+               
+            </select>
+        </div>
+        <div>
+            <button class="btn-primary mt-2"(click)="submit(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+<div *ngIf="!showLanguage" class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+        <thead>
+          <tr class="table-secondary">
+            <th *ngFor="let column of columnData">{{column}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of rowData">
+            <td *ngFor="let column of columnData">{{row[column]}}</td>
+          </tr>
+        </tbody>
+      </table>
+</div>

@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { AdBannerComponent } from '../common/dynamic-contents-files/ad-banner.component';
 import { AdService } from '../common/dynamic-contents-files/ad.service';
 import { AdItem } from '../common/dynamic-contents-files/ad-item';
+import { ApiService } from '../common/services/api.service';
 
 @Component({
   selector: 'app-showpatient-files',
@@ -22,22 +23,70 @@ export class ShowpatientFilesComponent implements OnInit {
   blob: any;
   headerName = '';
   @ViewChild(AdBannerComponent) AdBannerCom: AdBannerComponent;
+  @ViewChild('closebutton') closebutton;
 
   constructor(
     private appointmentService: PatientAppointmentService,
     private route: ActivatedRoute,
-    private adService: AdService
+    private adService: AdService,
   ) { }
-
+  API_URL;
   ngOnInit() {
+    this.API_URL=ApiService.API_URL
     this.route.queryParams.subscribe(params => {
       this.PID = params['PID'];
     });
     this.getPatientFiles(this.PID);
     this.ads = this.adService.getAds();
+    ApiService.closeModal11.subscribe((data) => {
+      if(data) {
+        this.closePoup();
+        this.getPatientFiles(this.PID);
+      }
+    });
+    this.apiJson();
   }
 
+
+
+  forms = [];
+  apiJson(){
+    this.forms = [
+      {
+        "key":1,
+        "label": "Invoice",
+        "field":"Invoice for Consult #: 213478",
+        "date":"30 April 2021",
+        "path":""
+      },
+      {
+        "key":2,
+        "label": "Consultation",
+        "field":"Consult #: 213465",
+        "date":"21 April 2021",
+        "path":""
+      },
+      {
+        "key":3,
+        "label": "Invoice",
+        "field":"Invoice for Consult #",
+        "date":"24 April 2021",
+        "path":""
+      },
+      {
+        "key":4,
+        "label": "Consultation",
+        "field":"Consult #: 133787",
+        "date":"16 April 2022",
+        "path":""
+      },
+    ]
+  }
+
+
+
   getPatientFiles(PID) {
+    
     this.appointmentService.getUploadedFile(PID).subscribe(data => {
       if(data['result'].length > 0) {
         this.columnData = Object.keys(data['result'][0]);
@@ -58,6 +107,7 @@ export class ShowpatientFilesComponent implements OnInit {
 
  public DownloadFile(ID):void {
     this.appointmentService.DownloadUploadFile(ID).subscribe(response => {
+      
     this.downloadbase64(response.fbstring,response.fname,response.fext);
     });
   }
@@ -74,6 +124,12 @@ export class ShowpatientFilesComponent implements OnInit {
     this.headerName = headerName;
     this.AdBannerCom.loadComponent(headerName);
   }
+  closePoup() {
+    if (this.closebutton) {
+      this.closebutton.nativeElement.click();
+    }
+  }
+
 }
 
 

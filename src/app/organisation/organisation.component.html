@@ -1,14 +1,41 @@
+<!-- <div *ngIf="showData" class="row">
+  <div class="col-md-12">
+    <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div>
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Organisation</li>
+        </ol>
+      </nav>
+  </div>
+  </div>
+</div> -->
+
+<div class="text-center">
+  <span class="lead text-primary">{{notRights}}</span>
+</div>
+
+<div *ngIf="rightsDataView==true">
 <dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds"
 (onSubmit)="searchData($event)">
 </dynamic-search-builder>
+</div>
 
 
 <div class="col-12">
-<h4>Organisation Details
-  <button type="button" class="btn btn-outline-primary float-end btn-sm" [routerLink]="['/master/organisation-registration']"><i class="bi bi-plus-lg"></i> Add</button>
+
+   <!-- {{hello}} -->
+  <button type="button" class="btn btn-secondary float-end btn-sm" *ngIf="rightsDataAdd==true"
+   [routerLink]="['/admin/admin-details/organisation-registration']">
+    <i class="bi bi-plus-lg"></i> Add Organisation</button>
   <br class="clear" />
+  <h4 *ngIf="rightsDataView==true">Organisation Details
 </h4>
-<div class="table-responsive">
+<div class="table-responsive" *ngIf="rightsDataView==true">
 <table class="table table-bordered textwrap mb-0">
   <thead>
   <tr class="table-dark">
@@ -22,12 +49,12 @@
         {{data[columnName]}}
       </td>
       <td>
-        <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"
-        [routerLink]="['/master/organisation-registration']" [queryParams]="{ID: data.ID}">
+        <a id="btnedit" class="text-primary" *ngIf="rightsDataEdit==true" data-toggle="tooltip" title="Edit"
+        [routerLink]="['/admin/admin-details/organisation-registration']" [queryParams]="{ID: data.ID}">
           <i class="bi bi-pencil-square"></i>
         </a>
         &nbsp;
-        <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteOrganisationDetails(data.ID)"> <i class="bi bi-trash"></i></a>
+        <a id="btndelete" class="text-danger" *ngIf="rightsDataDelete==true" data-toggle="tooltip" title="Delete" (click)="deleteOrganisationDetails(data.ID)"> <i class="bi bi-trash"></i></a>
         &nbsp;
       </td>
     </tr>

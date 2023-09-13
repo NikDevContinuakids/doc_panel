@@ -1,0 +1,106 @@
+<div class="row">
+    <div class="col-md-12">
+       <app-navigation></app-navigation>
+       <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+         <ol class="breadcrumb">
+           <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+           <li class="breadcrumb-item active" aria-current="page"><a href="/doctor/doctor-appointment-dashboard">Doctor Appointment</a></li>
+           <li class="breadcrumb-item active" aria-current="page">New Patient Visit</li>
+         </ol>
+       </nav>
+     </div>
+    </div>
+    </div>
+
+
+
+
+<form class="m-5" [formGroup]="form" (ngSubmit)="submitData(form.value)">
+    <div class="row">
+        <div class="col-md-6">
+            <label>Assigned HCP<span class="text-red">*</span></label>
+            <select name="doctorName" formControlName="doctorName" class="form-select" [ngClass]="{'is-invalid':submitted && form.controls['doctorName'].errors}">
+                <option value="" disabled selected hidden>Please Select</option>
+                <option *ngFor="let data2 of mainData4" [value]="data2.key">{{data2.label}}</option>
+              </select>
+        </div>
+
+        <div class="col-md-6">
+            <label><b>Patient Name<span class="text-red">*</span></b></label>
+            <select name="patientName" formControlName="patientName" class="form-select"
+            [ngClass]="{'is-invalid':submitted && form.controls['patientName'].errors}">
+              <option value="" disabled selected hidden>Please Select</option>
+              <option *ngFor="let data2 of mainData" [value]="data2.key">{{data2.label}}</option>
+            </select>
+    </div>
+        <!-- <div class="col-md-6">
+            <label>Mobile Number</label>
+            <div class="input-group">
+                <span class="input-group-text col-sm-2">
+                <select name="countryCode" formControlName="countryCode" class="form-select">
+                  <option *ngFor="let data2 of mainData2" [value]="data2.key">+{{data2.label}}</option>
+                </select>
+                </span>
+                <input type="text" class="form-control"  formControlName="mobileNumber" name="mobileNumber">
+            </div>
+        </div> -->
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-md-6">
+            <label>Procedure<span class="text-red">*</span></label>
+            <select name="procedure" formControlName="procedure" class="form-select"
+            [ngClass]="{'is-invalid':submitted && form.controls['procedure'].errors}" >
+                <option value="" disabled selected hidden>Please Select</option>
+                <option *ngFor="let data2 of mainData3" [value]="data2.key">{{data2.label}}</option>
+              </select>
+        </div>
+
+        <div class="col-md-6">
+            <label>Date<span class="text-red">*</span></label>
+           <input type="date" class="form-control"  formControlName="date" name="date" 
+           min="{{maxDate}}"
+           [ngClass]="{'is-invalid':submitted && form.controls['date'].errors}">
+        </div>
+    </div>
+
+
+    <div class="row mt-2">
+        <div class="col-md-6">
+            <label>Time<span class="text-red">*</span></label>
+           <input type="time" class="form-control"  formControlName="time" name="time"
+           [ngClass]="{'is-invalid':submitted && form.controls['time'].errors}" id="my-time-input" >
+        </div>
+        <div class="col-md-6">
+            <label>Duration<span class="text-red">*</span></label>
+            <!-- <input type="text" class="form-control" formControlName="duration" name="duration"> -->
+            <select name="duration" formControlName="duration" class="form-select"
+            [ngClass]="{'is-invalid':submitted && form.controls['duration'].errors}">
+                <option value="" disabled selected hidden>Select</option>
+                <!-- <option *ngFor="let data of duration" [value]="data.key">{{data.label}}</option> -->
+                <option value="519">15 Min</option>
+                <option value="520">30 Min</option>
+                <option value="521">45 Min</option>
+                <option value="522">1 Hour</option>
+                <option value="523">1:30 Hour</option>
+                <option value="524">2 Hours</option>
+              </select>
+         </div>
+     </div>
+
+         <div class="col-md-3 mt-4">
+            <label><strong>Remote</strong></label>
+            <input type="checkbox" formControlName="remote" name="remote">
+            &nbsp;&nbsp;&nbsp;
+            <label><strong>Notify</strong></label>
+            <input type="checkbox" formControlName="notify" name="notify">
+         </div>
+
+    <div class="d-flex justify-content-center mt-2">
+        <button class="btn-primary" type="submit">Submit</button>
+    </div>
+
+</form>
+
+

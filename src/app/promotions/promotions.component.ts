@@ -1,6 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { AdBannerComponent } from '../common/dynamic-contents-files/ad-banner.component';
 import { AdItem } from '../common/dynamic-contents-files/ad-item';
+import { NgToastService } from 'ng-angular-popup';
 import { AdService } from '../common/dynamic-contents-files/ad.service';
 import { ApiService } from '../common/services/api.service';
 import { historyService } from '../common/services/history.service';
@@ -23,18 +24,20 @@ export class PromotionsComponent implements OnInit {
 
   constructor(private histservice: historyService,
     private api: ApiService,
+    private toast: NgToastService,
+
     private adService: AdService
   ) { }
 
   ngOnInit(): void {
     this.ads = this.adService.getAds();
     this.getTableFields();
-    ApiService.closeModal5.subscribe((data) => {  
+    ApiService.closeModal5.subscribe((data) => {
       if(data) {
         this.closePoup();
-        this.getTableFields();  
-      }      
-    });   
+        this.getTableFields();
+      }
+    });
   }
 
   getTableFields() {
@@ -49,8 +52,12 @@ export class PromotionsComponent implements OnInit {
     try {
       if (confirm("Are you sure to delete this?")) {
         this.histservice.deletePromotions(data).subscribe(data => {
-          alert(data['msg']);
-          this.getTableFields();
+          if(data.hasOwnProperty('msg')){
+            this.toast.success({detail:"Success",summary:data['msg'],duration:ApiService.PopupTimeout});
+          } else if(data.hasOwnProperty('err')){
+            this.toast.error({detail:"Error Message",summary:data['err'],duration:ApiService.PopupTimeout});
+          }   
+                    this.getTableFields();
         });
       }
     } catch (e) { }
@@ -68,7 +75,7 @@ export class PromotionsComponent implements OnInit {
   // }
 
 
- 
+
 
   closePoup() {
     if (this.closebutton) {

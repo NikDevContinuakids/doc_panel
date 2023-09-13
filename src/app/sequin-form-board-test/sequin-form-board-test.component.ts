@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { historyService } from '../common/services/history.service'; 
-import { ActivatedRoute } from '@angular/router'; 
+import { historyService } from '../common/services/history.service';
+import { ActivatedRoute } from '@angular/router';
+import { ApiService } from '../common/services/api.service';
+import { NgToastService } from 'ng-angular-popup';
 
 @Component({
   selector: 'app-sequin-form-board-test',
@@ -8,52 +10,80 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./sequin-form-board-test.component.scss']
 })
 export class SequinFormBoardTestComponent implements OnInit {
-  public forms: any[] = [];  
-  ID: string;   
-  PID: string;   
-  title: string;  
-  submitButtonTitle: string;  
-
+  public forms: any[] = [];
+  PID: string;
+  title: string;
+  submitButtonTitle: string;
+  appointmentId;
+  public columnData:any[]=[]
+  public rowData:any[]=[]
+  showData;
   constructor(
-    private histservice: historyService,  
-    private route: ActivatedRoute  
+    private histservice: historyService,
+    private toast: NgToastService,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => { 
-      this.ID = params['ID']; 
-      this.PID = params['PID']; 
-      if (this.ID != null && this.ID != undefined && this.ID != "") { 
-        this.EditData(this.ID); 
-        this.title = 'Edit Sequin Form Board Test'; 
-        this.submitButtonTitle = 'Update'; 
-      } 
-      else { 
-        this.getFormFields(); 
-        this.title = 'Add Sequin Form Board Test';  
-        this.submitButtonTitle = 'Submit';  
-      } 
+    ApiService.historyCardData.subscribe((data:string)=>{
+      this.showData=data
+    })
+    this.appointmentId = JSON.parse(localStorage.getItem('appointmentId'));
+    this.route.queryParams.subscribe(params => {
+      this.PID = JSON.parse(localStorage.getItem('patientPid'));
+      // if (this.ID != null && this.ID != undefined && this.ID != "") {
+      //   this.EditData(this.ID);
+      //   this.title = 'Edit Sequin Form Board Test';
+      //   this.submitButtonTitle = 'Update';
+      // }
+      // else {
+       
+      // }
+    });
+    if(this.showData){
+       this.viewData()
+      
+    }else{
+      this.getFormFields();
+      this.title = 'Add Sequin Form Board Test';
+      this.submitButtonTitle = 'Submit';
+    }
+  }
+
+  viewData(){
+    let obj={}
+    obj['pid']=this.PID
+    this.histservice.viewSequinFormBoardTestForm(obj).subscribe((data)=>{
+      this.columnData=Object.keys(data['result'][0])
+      this.columnData.splice(0,1)
+      this.rowData=data['result']
     })
   }
 
-  EditData(ID) {
-    //   this.histservice.getRoomEditForm(ID).subscribe(response => { 
-    //   this.forms.push(response['result']);  
-    // });
-  }
-
+  visitId;
   getFormFields() {
-    this.histservice.getSequinFormBoardTestForm().subscribe(data => {
+    let obj = {};
+    obj['PID']=this.PID;
+    obj['Aid']=this.appointmentId;
+    this.histservice.getSequinFormBoardTestForm(obj).subscribe(data => {
+      this.visitId = data['Id'];
       this.forms.push(data['result']);
-      //alert(JSON.stringify(data['result'])); 
+      //alert(JSON.stringify(data['result']));
     });
   }
 
   SubmitData(data) {
-    if (this.ID != null && this.ID != undefined && this.ID != "") {
-      data["PID"] = this.ID;
+    if (this.PID != null && this.PID != undefined && this.PID != "") {
+      data["PID"] = this.PID;
+      data['Aid'] = this.appointmentId;
+      data['Id'] = this.visitId==undefined?'':this.visitId;
       this.histservice.submitSequinFormBoardTestForm(data).subscribe(response => {
-        alert(response.msg);
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }           document.getElementById('closebuttonl').click();
+
       });
     }
     else {
@@ -64,7 +94,12 @@ export class SequinFormBoardTestComponent implements OnInit {
         data["PID"] = "1";
       }
       this.histservice.submitSequinFormBoardTestForm(data).subscribe(response => {
-        alert(response.msg);
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }           document.getElementById('closebuttonl').click();
+
       });
 
     }

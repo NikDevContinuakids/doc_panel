@@ -21,8 +21,22 @@ import { DynamiccardsComponent } from './dynamic-cards';
 import { AdBannerComponent } from './dynamic-contents-files/ad-banner.component';
 import { AdService } from './dynamic-contents-files/ad.service';
 import { AdDirective } from './dynamic-contents-files/ad.directive';
+import { DynamicPopupBuilderComponent } from './dynamic-popup-builder';
+import { DynamicNonPopupBuilderComponent } from './dynamic-non-popup';
+import { DynamicBigPopupBuilderComponent } from './dynamic-big-popup';
+import { DynamicCategoryformBuilderComponent } from '../dynamic-categoryform-builder/dynamic-categoryform-builder.component';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { DynamicReportSearchBuilderComponent } from './dynamic-report-search-builder.component';
+import { NgSelectModule } from '@ng-select/ng-select';
+// import { AngularMultiSelectModule } from 'angular2-multiselect-dropdown';
+
+// import { NgSelectModule } from '@ng-select/ng-select';
+// import { NgSelectComponent } from '@ng-select/ng-select/public-api';
+// import { NgSelectModule } from '@ng-select/ng-select/esm5/lib/ng-select.module';
 @NgModule({
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule,
+    // AngularMultiSelectModule,
+    NgMultiSelectDropDownModule.forRoot(),NgSelectModule],
   declarations: [
     fieldBuildercomponent,
     TextboxComponent,
@@ -34,15 +48,25 @@ import { AdDirective } from './dynamic-contents-files/ad.directive';
     DateComponent,
     DynamicFormBuilderComponent,
     DynamicSearchBuilderComponent,
+    DynamicReportSearchBuilderComponent,
     DynamichistorycardsComponent,
     DynamiccardsComponent,
     AdBannerComponent,
     AdDirective,
+    DynamicPopupBuilderComponent,
+    DynamicNonPopupBuilderComponent,
+    DynamicBigPopupBuilderComponent,
+    DynamicCategoryformBuilderComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
   exports: [
     DynamicFormBuilderComponent,
     DynamicSearchBuilderComponent,
+    DynamicReportSearchBuilderComponent,
+    DynamicPopupBuilderComponent,
+    DynamicBigPopupBuilderComponent,
+    DynamicNonPopupBuilderComponent,
+    DynamicCategoryformBuilderComponent,
     DynamichistorycardsComponent,
     DynamiccardsComponent,
     CommonModule,

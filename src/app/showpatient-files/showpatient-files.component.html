@@ -15,7 +15,7 @@
         </h5>
         <button
           type="button"
-          #closebuttonl
+          #closebutton
           class="btn-close"
           data-bs-dismiss="modal"
           aria-label="Close"
@@ -30,14 +30,46 @@
 </div>
 <!-- end modal -->
 
+
+
+<!-- <div class="row">
+  <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Patient</li>
+          <li class="breadcrumb-item active" aria-current="page">Patient Files</li>
+        </ol>
+      </nav>
+  </div>
+  </div> -->
+
+  <!-- <div class="row">
+    <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Patient</li>
+            <li class="breadcrumb-item active" aria-current="page">Show-Patient-Files</li>
+          </ol>
+        </nav>
+    </div>
+    </div>
+  </div> -->
+
+
 <dynamic-search-builder
   *ngFor="let flds of searchflds"
   [fields]="flds"
   (onSubmit)="searchData($event)"
 >
 </dynamic-search-builder>
-<div class="col-12">
-  <h4>
+
+<div class="col-12 mt-2">
+  <h5>
     Patient Files
     <!-- <button type="button" class="btn btn-outline-primary float-end btn-sm" [queryParams]="{PID:PID}"
     [routerLink]="['/patient/patient-files-upload']"><i
@@ -46,13 +78,49 @@
       type="button"
       data-bs-toggle="modal"
       data-bs-target="#dynamicCModal"
-      class="btn btn-outline-primary float-end btn-sm"
-      ><i class="bi bi-plus-lg"></i> Add</a
+      class="btn btn-secondary float-end btn-sm"
+      ><i class="bi bi-plus-lg"></i> Add File</a
     >
     <br class="clear" />
-  </h4>
-  <br />
-  <div class="table-responsive">
+    </h5>
+
+
+
+      <div class="card h-100 mt-2">
+          <div class="card-body">
+              <ul class="list-group list-group-flush new-list-group">
+                  <li class="list-group-item" *ngFor="let item of rowData">
+                    <a>
+                      <!-- <img [src]="API_URL+item.Path" alt=" " height="20px" width="20px"> -->
+                      <span>
+                        File Name: {{item['File Name']}} 
+                        <br>Doccument Name: {{item['DocName']}}
+                      </span>
+                       <span class="float-end text-info"><small>{{item['Add Date']}}</small> <span (click)="DeleteRow(item.ID)"><i class="bi bi-trash"></i></span><span (click)="DownloadFile(item.ID)"><i class="bi bi-download"></i></span></span></a>
+                  </li>
+                  <!-- <li class="list-group-item">
+                    <a href="#"><i class="bi bi-image text-info"></i>
+                      Consultation <br> Consult #: 213465
+                       <span class="float-end text-info"><small>21 April 2021</small></span></a>
+                  </li>
+
+                  <li class="list-group-item">
+                    <a href="#"><i class="bi bi-image text-info"></i>
+                       Invoice <br> Invoice for Consult #: 2134678
+                       <span class="float-end text-info"><small>24 April 2021</small></span></a>
+                  </li>
+
+                  <li class="list-group-item">
+                    <a href="#"><i class="bi bi-image text-info"></i>
+                       Consultation <br> Consult #: 133787
+                       <span class="float-end text-info"><small>16 April 2022</small></span></a>
+                  </li> -->
+                </ul>
+          </div>
+        </div>
+
+
+  <!-- <div class="table-responsive mt-2">
     <table class="table table-bordered textwrap mb-0">
       <thead>
         <tr class="table-dark">
@@ -89,5 +157,5 @@
         </tr>
       </tbody>
     </table>
-  </div>
+  </div> -->
 </div>

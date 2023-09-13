@@ -1,0 +1,19 @@
+
+<div class="m-2">
+    <form [formGroup]="form">
+        <div >
+            <label>Enter your mobile number</label>
+            <input type="text" formControlName="phoneNumber" name="phoneNumber" class="form-control"maxlength="10" [ngClass]="{
+                'is-invalid': submitted && form.controls['phoneNumber'].errors}">   
+                <div *ngIf="form.controls['phoneNumber'].errors" class="invalid-feedback">
+                    <div *ngIf="form.controls.phoneNumber.errors.required">Mobile number is required</div>
+                    <div *ngIf="form.controls.phoneNumber.errors.pattern">Please, Enter 10 digit Mobile Number.</div>
+  
+                </div>
+            </div>
+                
+                <div class="mt-2">
+                    <button (click)="submitData(form.value)">Submit</button>
+                </div>
+            </form>
+</div>

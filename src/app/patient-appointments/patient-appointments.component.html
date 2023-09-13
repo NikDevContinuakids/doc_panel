@@ -1,13 +1,44 @@
-<dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds" (onSubmit)="searchData($event)">
+<div class="row">
+  <div class="col-md-12">
+    <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div>
+     <app-navigation></app-navigation>
+     <div class="d-flex justify-content-between">
+     <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+        <!-- <li class="breadcrumb-item active" aria-current="page">Patient</li> -->
+        <li class="breadcrumb-item active" aria-current="page">Patient Appointment</li>
+      </ol>
+    </nav>
+  </div>
+  </div>
+</div>
+
+<div class="text-center">
+  <span class="lead text-primary">{{notRights}}</span>
+</div>
+<div *ngIf="rightsDataView==true">
+<dynamic-search-builder
+*ngFor="let flds of searchflds"
+[fields]="flds"
+(onSubmit)="searchData($event)">
 </dynamic-search-builder>
+</div>
+
+
+
 <div class="col-12">
-  <h4>Patient Appointment Details
-    <button type="button" class="btn btn-outline-primary float-end btn-sm" [routerLink]="['/patient/add-patient-appointments']"><i
-        class="bi bi-plus-lg"></i> Add</button>
+
+    <button type="button" class="btn btn-secondary float-end btn-sm"
+     [routerLink]="['/patient/add-patient-appointments']"
+     *ngIf="rightsDataAdd==true">
+      <i class="bi bi-plus-lg"></i> Add Patient Appointment</button>
     <br class="clear" />
-  </h4>
-  <br />
-  <div class="table-responsive">
+    <h4 *ngIf="rightsDataView==true">Patient Appointment Details</h4>
+
+  <div class="table-responsive" *ngIf="rightsDataView==true">
     <table class="table table-bordered textwrap mb-0">
       <thead>
         <tr class="table-dark">
@@ -16,7 +47,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of rowData">
+        <tr *ngFor="let data of rowData2">
           <td *ngFor="let column of columnData">{{ data[column] }}</td>
           <!-- <td>
           <button id="btnedit" class="btn btn-primary" data-toggle="tooltip" title="Edit"
@@ -24,13 +55,13 @@
           &nbsp;
           <button id="btndelete" class="btn btn-danger" data-toggle="tooltip" title="Delete"
           (click)="DeleteRow(data.ID)"> <i class="bi bi-trash"></i></button>
-        </td>  -->
+        </td> -->
 
         <td>
-          <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit"
+          <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit" *ngIf="rightsDataEdit==true"
            [routerLink]="['/patient/add-patient-appointments']" [queryParams]="{ID: data.ID}"> <i class="bi bi-pencil-square"></i></a>
           &nbsp;
-          <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete"
+          <a id="btndelete" class="text-danger" *ngIf="rightsDataDelete==true" data-toggle="tooltip" title="Delete"
           (click)="DeleteRow(data.ID)"> <i class="bi bi-trash"></i></a>
           &nbsp;
         </td>

@@ -83,7 +83,7 @@
         },
         {
           "ID": 28,
-          "state": "patient-assessments",
+          "state": "patient-assessments-test",
           "name": "Assessments",
           "type": "link",
           "icon": "bi bi-person-rolodex",

@@ -1,0 +1,19 @@
+<!-- <div class="row">
+  <div class="col-md-12">
+    <app-navigation></app-navigation>
+    <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a href="/admin/admin-details">Admin</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Add Partner Orgs</li>
+        </ol>
+      </nav>
+  </div>
+  </div>
+</div> -->
+
+
+
+<dynamic-form-builder *ngFor="let form of forms" [fields]="form" (change)="onFileChange($event)"
+(onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle" ></dynamic-form-builder>

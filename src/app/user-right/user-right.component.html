@@ -1,3 +1,39 @@
+<div id="loader">
+  <style>
+    .application-loading-container {
+      width: 99%;
+	height: 88vh;
+	position: absolute;
+	z-index: 9999;
+      /* display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 78vh; */
+    }
+
+    .application-loading-box {
+      width: 300px;
+      margin: 0px;
+      text-align: center;
+    }
+    .application-loading-box img {
+      position: absolute;
+	left: 50%;
+	top: 45%;
+	margin-top: -50px;
+	margin-left: -50px;
+	width: 100px;
+    }
+  </style>
+  <!-- <div class="loader bg-light bg-opacity-50">
+    <img src="/assets/styles/images/load.gif" />
+  </div> -->
+  <div class="application-loading-container"  *ngIf="showSpinner">
+    <div class="application-loading-box">   <img src="/assets/styles/images/load.gif" /></div>
+  </div>
+</div>
+
 <!-- <div class="row mt-12">
   <div class="col-1"></div>
   <div class="col-10">
@@ -213,7 +249,7 @@
             </div>
 
             <!-- Dropdown -->
-            <select
+            <!-- <select
               class="form-control"
               [id]="child.name"
               [formControlName]="child.formControlName"
@@ -226,7 +262,23 @@
               <option *ngFor="let opt of child.options" [value]="opt.key">
                 {{ opt.label }}
               </option>
-            </select>
+            </select> -->
+
+
+            <ng-multiselect-dropdown
+            [settings]="dropdownSettings"
+            [id]="child.name"
+            [formControlName]="child.formControlName"
+            [ngClass]="{
+              'is-invalid': submitted && formControls[child.name].errors,
+              'is-Dirty': form.get(child.name).dirty
+            }"
+            *ngSwitchCase="'dropdown'"
+            [data]="child.options"
+            [value]="child.options.key">
+          </ng-multiselect-dropdown>
+
+
           </div>
         </div>
       </div>
@@ -242,10 +294,17 @@
     cellpadding="0"
     cellspacing="0"
   >
-    <table class="table table-bordered" [formArrayName]="field['name']">
+    <table class="table table-bordered"  [formArrayName]="field['name']">
       <tr class="table-dark">
-        <th scope="col" *ngFor="let item of field['children']">
+        <th scope="col" *ngFor="let item of field['children'];let i=index">
           {{ item.label }}
+        
+          <input type="checkbox"  (change)="changeView($event)" [ngClass]="i==3?'':'d-none'">
+          <input type="checkbox" (change)="changeAdd($event)" [ngClass]="i==4?'':'d-none'">
+          <input type="checkbox" (change)="changeEdit($event)" [ngClass]="i==5?'':'d-none'">
+          <input type="checkbox" (change)="changeDelete($event)" [ngClass]="i==6?'':'d-none'">
+          <input type="checkbox" (change)="changeActive($event)" [ngClass]="i==7?'':'d-none'">
+
         </th>
       </tr>
       <tr

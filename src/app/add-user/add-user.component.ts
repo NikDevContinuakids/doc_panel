@@ -16,7 +16,8 @@ export class AddUserComponent implements OnInit {
   submitButtonTitle = 'Submit';
   title: string;
   id: number;
-
+  routingUrl;
+  showData;
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -25,6 +26,15 @@ export class AddUserComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    
+    this.routingUrl=this.router.url.split('/')
+    this.routingUrl=this.routingUrl[1]
+    if(this.routingUrl=="admin"){
+      this.showData=false
+    }else{
+      this.showData=true
+
+    }
     this.route.queryParams.subscribe((params) => {
       if (params['ID']) {
         this.title = 'Edit User';
@@ -52,7 +62,13 @@ export class AddUserComponent implements OnInit {
     this.userRightsService.SubmitData(data).subscribe(response=> {
       if(response.hasOwnProperty('msg')) {
         this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
-        this.router.navigateByUrl('/CRM/user-right');
+        if(this.showData){
+          this.router.navigateByUrl('/admin/admin-details/user-details');
+
+        }else{
+          this.router.navigateByUrl('/admin/admin-details/user-details');
+
+        }
       } else {
         this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
       }
@@ -63,6 +79,8 @@ export class AddUserComponent implements OnInit {
     try {
       this.userRightsService.getFieldForEdit({'Id' : userId}).subscribe(data => {
         this.forms.push(data['result']);
+        // this.toast.success({detail:"Success",summary:data['msg'],duration:ApiService.PopupTimeout});
+        // this.router.navigateByUrl('/master/user-details');
       });
     } catch(e){}
   }

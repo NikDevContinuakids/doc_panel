@@ -1,0 +1,202 @@
+<div *ngIf="showDSMV">
+    <form [formGroup]="form">
+        <table class="table-responsive" width="100%" cellpadding="0" cellspacing="0">
+            <thead>
+                <tr>
+                    <td>
+                        <table width="100% ">
+                            <tr>
+                                <td width="40%"><strong>&nbsp;Criteria</strong></td>
+                                <td width="10%"><strong> Fulfilled: Yes/ No</strong></td>
+
+                            </tr>
+                        </table>
+                    </td>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td width="100%">
+                        <table width="100%" border="0" cellspacing="5" cellpadding="5">
+                            <tr>
+                                <td width="40%">A)  Persistent pattern of inattention and/or hyperactivity-impulsivity that interferes with functioning or development</td>
+
+                                <td width="10%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="APersistent"
+                                                value="Yes" name="APersistent" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="APersistent"
+                                                value="No" name="APersistent" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                              
+                            </tr>
+                            <tr>
+                                <td width="40%">
+                                    B)  Several inattentive or hyperactive-impulsive symptoms were present prior to age of 12 years. </td>
+
+                                <td width="10%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="BSeveral"
+                                                value="Yes" name="BSeveral" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="BSeveral"
+                                                value="No" name="BSeveral" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                              
+                            </tr>
+
+                            <tr>
+                                <td width="40%">
+                                    C)  Several inattentive or hyperactive- impulsive symptoms are present in two or more settings (e.g., at home, school, or work; with friends or relatives; in other activities. </td>
+
+                                <td width="10%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="CSeveral"
+                                                value="Yes" name="CSeveral" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="CSeveral"
+                                                value="No" name="CSeveral" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                               
+                            </tr>
+
+                            <tr>
+                                <td width="40%">
+                                    D)  There is clear evidence that the symptoms interfere with, or reduce the quality of, social, academic, or occupational functioning. </td>
+
+                                <td width="10%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="DThere"
+                                                value="Yes" name="DThere" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="DThere"
+                                                value="No" name="DThere" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                               
+                            </tr>
+
+                            <tr>
+                                <td width="40%">
+                                    E)  The symptoms do not occur exclusively during the course of schizophrenia or another psychotic disorder and are not better explained by another mental disorder (e.g., mood disorder, anxiety disorder, dissociative disorder, personality disorder, sub- stance intoxication) or withdrawn with both inattention and hyperactivity/impulsivity being dominant in the current case. </td>
+
+                                <td width="10%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Ethesymptoms"
+                                                value="Yes" name="Ethesymptoms" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Ethesymptoms"
+                                                value="No" name="Ethesymptoms" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                              
+                            </tr>
+
+                            <tr>
+                                <td width="40%">
+                                    314.01 (F90.2) Combined presentation: If both Criterion A1 (inattention) and Criterion A2 (hyperactivity-impulsivity) are met for the past 6 months. </td>
+
+                                <td width="10%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Combinedpresentation"
+                                                value="Yes" name="Combinedpresentation" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Combinedpresentation"
+                                                value="No" name="Combinedpresentation" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                              
+                            </tr>
+
+                            <tr>
+                                <td width="40%">
+                                    314.00 (F90.0) Predominantly inattentive presentation: If Criterion A1 (inattention) is met but Criterion A2 (hyperactivity-impulsivity) is not met for the past 6 months.</td>
+
+                                <td width="10%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Predominantly"
+                                                value="Yes" name="Predominantly" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Predominantly"
+                                                value="No" name="Predominantly" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                              
+                            </tr>
+
+
+
+
+
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center ">
+            <button type="submit" class="btn btn-primary mt-2" (click)="SubmitData(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+<div *ngIf="!showDSMV" class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+        <thead>
+            <tr class="table-secondary">
+                <th *ngFor="let column of columnData">{{column}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of rowData">
+                <td *ngFor="let column of columnData">{{row[column]}}</td>
+                
+            </tr>
+        </tbody>
+    </table>
+</div>

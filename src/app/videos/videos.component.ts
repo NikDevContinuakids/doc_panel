@@ -11,10 +11,10 @@ export class VideosComponent implements OnInit {
 
   public forms: any[] = [];
   public formdata: FormGroup;
- 
 
-  ID: string; 
-  PID: string; 
+
+  ID: string;
+  PID: string;
 
   constructor( private histservice: historyService) { }
 
@@ -27,24 +27,23 @@ export class VideosComponent implements OnInit {
   getFormFields() {
     this.histservice.AddServicePackageVideoLink().subscribe(data => {
       this.forms.push(data['result']);
-      // alert(JSON.stringify(data['result'])); 
+      // alert(JSON.stringify(data['result']));
     });
   }
 
-  SubmitData(data) {   
-    debugger;
-    if (this.ID != null && this.ID != undefined && this.ID != "") {  
+  SubmitData(data) {
+    if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["ID"] =this.ID;
-      this.histservice.submitServicePackageVideo(data).subscribe(response => {  
-        alert(response.msg);       
-      });     
-    }  
-    else{  
+      this.histservice.submitServicePackageVideo(data).subscribe(response => {
+        alert(response.msg);
+      });
+    }
+    else{
       data["PID"] =this.PID;
-      this.histservice.submitServicePackageVideo(data).subscribe(response => {  
-        alert(response.msg);       
-      });  
-    }      
-  } 
+      this.histservice.submitServicePackageVideo(data).subscribe(response => {
+        alert(response.msg);
+      });
+    }
+  }
 
 }

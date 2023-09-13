@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import{NgToastService} from 'ng-angular-popup'
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../common/services/api.service';
 import { historyService } from '../common/services/history.service';
@@ -20,11 +21,12 @@ export class AddProductCategoryComponent implements OnInit {
   constructor(private histservice: historyService,
     private route: ActivatedRoute,
     private api: ApiService,
+    private toast: NgToastService,
+
     private router: Router) { }
 
   ngOnInit(): void {
     ApiService.productCategoryEdit.subscribe((data: string) => {
-      debugger;
       // if (data) {
         this.Id = data;
         this.router.navigate(
@@ -48,19 +50,17 @@ export class AddProductCategoryComponent implements OnInit {
   }
 
   EditData(Id) {
-    debugger;
     this.histservice.editproductCatalogCategoryForm(Id).subscribe(data => {
       if (data.hasOwnProperty('result')) {
         this.forms = [];
         this.forms.push(data['result']);
       }
 
-      // alert(JSON.stringify(data['result'])); 
+      // alert(JSON.stringify(data['result']));
     });
   }
 
   getFormFields() {
-    debugger;
     this.histservice.AddproductCatalogCategoryForm().subscribe(data => {
       if (data.hasOwnProperty('result')) {
         this.forms = [];
@@ -68,7 +68,7 @@ export class AddProductCategoryComponent implements OnInit {
       } else if (data.hasOwnProperty('err')) {
 
       }
-      // alert(JSON.stringify(data['result'])); 
+      // alert(JSON.stringify(data['result']));
     });
   }
 
@@ -88,7 +88,6 @@ export class AddProductCategoryComponent implements OnInit {
   }
 
   SubmitData(data) {
-    debugger;
     this.formData = new FormData();
     let obj = {
       'CategoryName': data.CategoryName,
@@ -109,9 +108,12 @@ export class AddProductCategoryComponent implements OnInit {
       this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
     }
     this.histservice.submitproductCatalogCategoryForm(this.formData).subscribe(response => {
-      alert(response.msg);
-      debugger;
-      ApiService.closeModal3.next('1');
+      if(response.hasOwnProperty('msg')){
+        this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+      } else if(response.hasOwnProperty('err')){
+        this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+      }
+            ApiService.closeModal3.next('1');
 
     });
   }

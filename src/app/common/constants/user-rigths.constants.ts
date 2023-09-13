@@ -11,7 +11,10 @@ export class userRightsConstants {
     public static searchUserDtl: string = "getUsers";
     public static submitUserRights: string = "submitUserRights";
     public static getPolicyCreationForm: string = "getPolicyCreationForm";
+    public static getAssignPolicyForm: string = "getAssignPolicyForm";
+    public static AssignPolicyUserRights: string = "AssignPolicyUserRights";
     public static getPolicyDetails: string = "getPolicyDetails";
+    public static getAllPolicy: string = "getAllPolicy";
     public static deletePolicyDetails: string = "deletePolicyDetails";
   }
 }

@@ -9,11 +9,13 @@ export class OrganisationConstants {
     public static getCity: string = "getCity";
     public static getOrgDetails: string = "getOrgAllDtls";
     public static getTimePeriod: string = "getPeriod";
+    // public static getAddOrgForm: string = "sendnotification22";
     public static getAddOrgForm: string = "getAddOrgForm";
     public static getSearchOrgForm: string = "getSearchOrgForm";
     public static editOrganisation: string = "editOrganisation";
     public static deleteOrganisation: string = "DeleteOrg";
     public static getEditOrgForm: string = "getEditOrgForm";
     public static searchOrgDtl: string = "getSearchedOrg";
+    // public static googleRegister: string = "googleRegister";
   }
 }

@@ -10,10 +10,15 @@ import { NgToastService } from 'ng-angular-popup';
 })
 export class OTAdditionalInfoComponent implements OnInit {
   public forms: any[] = [];
-  ID: string;
   PID: string;
   title: string;
   submitButtonTitle: string;
+  page7=true;
+  page6=false;
+  appointmentId;
+  public columnData:any[]=[]
+  public rowData:any[]=[]
+  showData;
   constructor(
     private histservice: historyService,
     private route: ActivatedRoute,
@@ -21,37 +26,60 @@ export class OTAdditionalInfoComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    ApiService.historyCardData.subscribe((data:string)=>{
+      this.showData=data
+    })
+    this.appointmentId = JSON.parse(localStorage.getItem('appointmentId'));
     this.route.queryParams.subscribe(params => {
-      this.ID = params['ID'];
-      this.PID = params['PID'];
-      if (this.ID != null && this.ID != undefined && this.ID != "") {
-        this.EditData(this.ID);
-        this.title = 'Edit OT Additional Info-Exam';
-        this.submitButtonTitle = 'Update';
-      }
-      else {
-        this.getFormFields();
+      this.PID = JSON.parse(localStorage.getItem('patientPid'));
+      // if (this.ID != null && this.ID != undefined && this.ID != "") {
+      //   this.EditData(this.ID);
+      //   this.title = 'Edit OT Additional Info-Exam';
+      //   this.submitButtonTitle = 'Update';
+      // }
+      // else {
+       
+      // }
+    })
+    if(this.showData){
+      this.viewData()
+      
+    }else{
+      this.getFormFields();
         this.title = 'Add OT Additional Info-Exam';
         this.submitButtonTitle = 'Submit';
-      }
+    }
+  }
+
+  viewData(){
+    let obj={}
+    obj['pid']=this.PID
+    this.histservice.viewAddtionalinfoForm(obj).subscribe((data)=>{
+      this.columnData=Object.keys(data['result'][0])
+      this.columnData.splice(0,1)
+      this.rowData=data['result']
     })
   }
 
-  EditData(ID) {
-    //   this.histservice.getRoomEditForm(ID).subscribe(response => {
-    //   this.forms.push(response['result']);
-    // });
-  }
-
+  visitId;
   getFormFields() {
-    this.histservice.getAddtionalinfoForm().subscribe(data => {
+    let obj = {};
+    obj['PID']=this.PID;
+    obj['Aid']=this.appointmentId;
+    this.histservice.getAddtionalinfoForm(obj).subscribe(data => {
+      this.visitId = data['Id'];
       this.forms.push(data['result']);
     });
   }
-
-  SubmitData(data) {
-    if (this.ID != null && this.ID != undefined && this.ID != "") {
-      data["PID"] = this.ID;
+  previous(){
+    this.page7=false;
+    this.page6=true;
+  }
+    SubmitData(data) {
+    if (this.PID != null && this.PID != undefined && this.PID != "") {
+      data["PID"] = this.PID;
+      data['Aid'] = this.appointmentId;
+      data['Id'] = this.visitId==undefined?'':this.visitId;
       this.histservice.submitAddtionalinfoForm(data).subscribe(response => {
         if(response.hasOwnProperty('msg')){
           this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});

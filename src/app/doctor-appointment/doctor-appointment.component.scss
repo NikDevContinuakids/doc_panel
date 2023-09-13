@@ -7,6 +7,9 @@
 .tablenew th, .tablenew td {
   padding: 0.25rem;
 }
+.table>:not(caption)>*>* { padding: 0rem 0rem !important;}
+
+
 .sticky-col {
   position: -webkit-sticky;
   position: sticky;
@@ -14,6 +17,7 @@
   left: 0px;
   z-index: 1;
 }
+
 .tablenew th {
   font-size: 12px;
   color: #000;
@@ -28,4 +32,24 @@
 }
 .tablenew td {
   font-size: 11px;
+  height: 30px !important;
+  
+  top: 0px;
+  // width: 10% !important;
+  // width: 150px;
 }
+
+
+.tablenew td span {
+  font-size: 11px;
+ 
+  
+  // width: fit-content !important;
+  // width: 150px;
+}
+// .tablenew td {
+//   font-size: 11px;
+//   width: auto;
+//   position: relative;
+//   overflow:hidden;
+// }

@@ -1,0 +1,491 @@
+<div *ngIf="showAutism" class="container">
+    <div class="container mt-3 mb-5">
+        <div class="row">
+          <div class="col-12 assessment01">
+      
+            <div [formGroup]="form">
+              <ol class="mt-3">
+                <li>
+                  <p id="question1">
+                    Does your child have consistent eye contact during an interaction like talking, playing, dressing? For example, if you are playing puzzle with him or her, he or she will pass the pieces looking at you.
+                  </p>
+      
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      formControlName="question1"
+                      name="question1"
+                      value="Yes"
+                      id="Yes1"
+                    />
+                    <label class="form-check-label" for="Yes1">
+                        Yes
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      formControlName="question1"
+                      name="question1"
+                      value="No"
+                      id="No(score1)1"
+                    />
+                    <label class="form-check-label" for="No(score1)1">
+                    No(score1)
+                    </label>
+                  </div>
+                  
+                </li>
+    
+                <li>
+                    <p id="question2">
+                        Does your child point towards an object/ person, when asked for (index finger pointing) ? For example, pointing towards fan, mother, father etc.
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question2"
+                        name="question2"
+                        value="Yes"
+                        id="Yes2"
+                      />
+                      <label class="form-check-label" for="Yes2">
+                          Yes
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question2"
+                        name="question2"
+                        value="No"
+                        id="No(score1)2"
+                      />
+                      <label class="form-check-label" for="No(score1)2">
+                      No(score1)
+                      </label>
+                    </div>
+                    
+                </li>
+                
+                <li>
+                    <p id="question3">
+                        Does your child follow simple commands ? For example, give this spoon to your father, take this pen, keep this on the table
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question3"
+                        name="question3"
+                        value="Yes"
+                        id="Yes3"
+                      />
+                      <label class="form-check-label" for="Yes3">
+                          Yes
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question3"
+                        name="question3"
+                        value="No"
+                        id="No(score1)3"
+                      />
+                      <label class="form-check-label" for="No(score1)3">
+                      No(score1)
+                      </label>
+                    </div>
+                    
+                </li>
+                
+                <li>
+                    <p id="question4">
+                        Does your child respond when you call his or her name? For example, does he or she looks up, talks or babbles, or stop what he or she is doing when you call his or her name?
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question4"
+                        name="question4"
+                        value="Yes"
+                        id="Yes4"
+                      />
+                      <label class="form-check-label" for="Yes4">
+                          Yes
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question4"
+                        name="question4"
+                        value="No"
+                        id="No(score1)4"
+                      />
+                      <label class="form-check-label" for="No(score1)4">
+                      No(score1)
+                      </label>
+                    </div>
+                    
+                </li>
+                
+                <li>
+                    <p id="question5">
+                        Does your child try to copy or imitate your actions? For example, wave bye-bye, clap
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question5"
+                        name="question5"
+                        value="Yes"
+                        id=" Yes5"
+                      />
+                      <label class="form-check-label" for=" Yes5">
+                          Yes
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question5"
+                        name="question5"
+                        value="No"
+                        id="No(score1)5"
+                      />
+                      <label class="form-check-label" for="No(score1)5">
+                      No(score1)
+                      </label>
+                    </div>
+                    
+                </li>
+                
+                <li>
+                    <p id="question6">
+                        Does your child call out Mama and Papa meaningfully or at least look in the correct direction when asked? For example: Mama will look towards mother, Papa shall look towards father.
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question6"
+                        name="question6"
+                        value="Yes"
+                        id="Yes6"
+                      />
+                      <label class="form-check-label" for="Yes6">
+                          Yes
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question6"
+                        name="question6"
+                        value="No"
+                        id="No(score1)6"
+                      />
+                      <label class="form-check-label" for="No(score1)6">
+                      No(score1)
+                      </label>
+                    </div>
+                    
+                </li>
+    
+                <li>
+                    <p id="question7">
+                        Does your child show interest in playing with other children? For example, he knows how to play/ interact with other children .
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question7"
+                        name="question7"
+                        value="Yes"
+                        id="Yes7"
+                      />
+                      <label class="form-check-label" for="Yes7">
+                          Yes
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question7"
+                        name="question7"
+                        value="No"
+                        id="No(score1)7"
+                      />
+                      <label class="form-check-label" for="No(score1)7">
+                      No(score1)
+                      </label>
+                    </div>
+                    
+                </li>
+     
+                <li>
+                    <p id="question8">
+                        Does your child have limited use of language or only use only need based words. For example, would use words only in extreme circumstances, whenever he or she wants to get his needs fulfilled.
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question8"
+                        name="question8"
+                        value="Yes"
+                        id="Yes8"
+                      />
+                      <label class="form-check-label" for="Yes8">
+                          Yes(score1)
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question8"
+                        name="question8"
+                        value="No"
+                        id="No(score1)8"
+                      />
+                      <label class="form-check-label" for="No(score1)8">
+                      No
+                      </label>
+                    </div>
+                    
+                </li>
+                
+                
+                <li>
+                    <p id="question9">
+                        Does your child look at their fingers frequently, or look with a sideward glance, or look at the light with frequent eye blinks?
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question9"
+                        name="question9"
+                        value="Yes"
+                        id="Yes9"
+                      />
+                      <label class="form-check-label" for="Yes9">
+                          Yes(score1)
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question9"
+                        name="question9"
+                        value="No"
+                        id="No(score1)9"
+                      />
+                      <label class="form-check-label" for="No(score1)9">
+                      No
+                      </label>
+                    </div>
+                    
+                </li>
+    
+                <li>
+                    <p id="question10">
+                        Does your child like to move round and round, or want to climb on objects which are at height, without being scared? For example, he or she would like to climb on a cupboard or move in circles.
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question10"
+                        name="question10"
+                        value="Yes"
+                        id="Yes10"
+                      />
+                      <label class="form-check-label" for="Yes10">
+                          Yes(score1)
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question10"
+                        name="question10"
+                        value=" No(score1)"
+                        id="No(score1)10"
+                      />
+                      <label class="form-check-label" for="No(score1)10">
+                      No
+                      </label>
+                    </div>
+                    
+                </li>
+    
+                <li>
+                    <p id="question11">
+                        Does your child speak non-contextually, blabber incomprehensible words on his own, but would not speak anything on demand.For example, he would speak alphabets, numbers, rhymes etc. when he wants, but not on demand.
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question11"
+                        name="question11"
+                        value="Yes"
+                        id="Yes11"
+                      />
+                      <label class="form-check-label" for="Yes11">
+                          Yes(score1)
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question11"
+                        name="question11"
+                        value="No"
+                        id="No(score1)11"
+                      />
+                      <label class="form-check-label" for="No(score1)11">
+                      No
+                      </label>
+                    </div>
+                    
+                </li>
+    
+                <li>
+                    <p id="question12">
+                        Does your child indicate his or her needs by taking your hand towards the object, without any consistent eye contact? For example, taking you towards the candy jar in the kitchen, if he or she wants it, by taking your hand towards it.
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question12"
+                        name="question12"
+                        value="Yes"
+                        id="Yes12"
+                      />
+                      <label class="form-check-label" for="Yes12">
+                          Yes(score1)
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question12"
+                        name="question12"
+                        value="No"
+                        id="No(score1)12"
+                      />
+                      <label class="form-check-label" for="No(score1)12">
+                      No
+                      </label>
+                    </div>
+                    
+                </li>
+    
+                <li>
+                    <p id="question13">
+                        Does your child have regression of social and communication milestones at any age? For example, he was speaking few contextual words before, but later stopped using those words.
+                    </p>
+        
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question13"
+                        name="question13"
+                        value="Yes"
+                        id="Yes13"
+                      />
+                      <label class="form-check-label" for="Yes13">
+                          Yes(score1)
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="question13"
+                        name="question13"
+                        value="No"
+                        id="No(score1)13"
+                      />
+                      <label class="form-check-label" for="No(score1)13">
+                      No
+                      </label>
+                    </div>
+                    
+                </li>
+      
+              </ol>
+      
+              <button
+                (click)="SubmitData(form.value)"
+                class="btn btn-submit btn-primary"
+                type="submit"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <div *ngIf="!showAutism" class="table-responsive">
+    <table class="table table-bordered mb-0">
+      <thead>
+        <tr class="table-secondary">
+          <th *ngFor="let column of columnData">{{column}}</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rowData">
+          <td style="min-width: 100px;" *ngFor="let column of columnData">{{row[column]}}</td>
+          <td><button data-bs-dismiss="modal"  (click)="viewParticular(row['Appointment ID'])"  >View</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- <div *ngIf="Score==''" class="text-center">
+        <h2>Please Fill the Assessment First.</h2>
+        </div>
+        
+        <div *ngIf="Score >=0 && Score < 3">
+        <h4>As per the parent reporting and responses to the screening questionnaire, the child is not at risk of autism spectrum disorder. Monitor your child’s development by tracking their developmental milestones. No screen time till 2 years, maximize interaction and play with your child.</h4>
+        </div>
+        
+        <div *ngIf="Score >= 3">
+        <h4>Child has some warning signs in development and may be at risk of autism spectrum disorder hence warrants a detailed assessment  by a trained professional (pediatric neurologist, developmental pediatrician or child psychologist).</h4>
+        </div> -->
+  </div>

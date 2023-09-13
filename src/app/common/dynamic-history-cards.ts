@@ -64,6 +64,7 @@ export class DynamichistorycardsComponent {
     @Inject(forwardRef(() => DoctorAppointmentDashboardComponent)) private accordion: DoctorAppointmentDashboardComponent, ) {}
 
   ngOnInit() {
+    
     const fieldsCtrls = {};
     for (const f of this.fields) {
       if (f.type !== 'checkbox') {
@@ -118,7 +119,14 @@ export class DynamichistorycardsComponent {
     this.events.unsubscribe();
   }
 
-  addModelHeader(headerName) {
-    this.openModals.emit(headerName);
+  addModelHeader(headerName,id) {
+    debugger;
+   let obj={}
+   obj['headerName']=headerName
+   obj['id']=id
+    this.openModals.emit(obj);
+  }
+  viewParticular(){
+    document.getElementById('viewparticularData').click()
   }
 }

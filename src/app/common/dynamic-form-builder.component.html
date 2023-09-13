@@ -1,4 +1,5 @@
 <style>
+
   .table-dark {
     --bs-table-bg: #f08e04;
     --bs-table-striped-bg: #f08e04;
@@ -49,8 +50,16 @@
   [formGroup]="form"
   class="form-horizontal"
 >
-  <div *ngFor="let field of fields" class="mb-3">
+  <!-- <div class="mb-3 row">
+					<label for="inputPassword" class="col-sm-3 col-form-label">Password</label>
+					<div class="col-sm-9">
+					  <input type="password" class="form-control" id="inputPassword">
+					</div>
+					</div> -->
+  <div *ngFor="let field of fields" class="mb-3 row" [ngClass]="field.className" >
     <label class="form-label" [attr.for]="field.label" *ngIf="!field.align">
+      <!-- <label class="col-sm-3 col-form-label" [attr.for]="field.label" *ngIf="!field.align"> -->
+
       <b> {{ field.label }} </b>
     </label>
     <div [ngSwitch]="field.type" *ngIf="!field.align">
@@ -76,6 +85,8 @@
         class="form-control"
         [id]="field.name"
         [name]="field.name"
+        [min]="field.filterDate == 'minDate' ? todayDate:''"
+        [max]="field.filterDate == 'maxDate' ? todayDate:''"
         [formControlName]="field.name"
         autocomplete="off"
         *ngSwitchCase="'datetime-local'"
@@ -168,8 +179,7 @@
         <div
           [formArrayName]="field.name"
           *ngFor="let opt of form.get(field.name).controls; let i = index"
-          class="form-check form-check-inline"
-        >
+          class="form-check form-check-inline">
           <label class="form-check-label">
             <input
               [formControlName]="i"
@@ -214,8 +224,8 @@
       </div>
 
       <!-- dropdown -->
-      <select
-        class="form-control"
+      <!-- <select
+        class="form-select"
         [id]="field.name"
         [formControlName]="field.formControlName"
         *ngSwitchCase="'dropdown'"
@@ -227,7 +237,41 @@
         <option *ngFor="let opt of field.options" [value]="opt.key">
           {{ opt.label }}
         </option>
-      </select>
+      </select> -->
+      <ng-select  [id]="field.name"
+      
+      [formControlName]="field.formControlName"
+      *ngSwitchCase="'dropdown'">
+        <ng-option *ngFor="let opt of field.options" [value]="opt.key">{{opt.label}}</ng-option>
+     </ng-select>
+     
+
+
+      <!-- <ng-multiselect-dropdown
+            [settings]="dropdownSettings"
+            [id]="field.name"
+            [formControlName]="field.formControlName"
+            [ngClass]="{
+              'is-invalid': submitted && formControls[field.name].errors,
+              'is-Dirty': form.get(field.name).dirty
+            }"
+            *ngSwitchCase="'dropdown'"
+            [data]="field.options">
+          </ng-multiselect-dropdown> -->
+
+
+      <!-- <div>
+          <ng-multiselect-dropdown
+             [settings]="dropdownSettings"
+             [data]="field.options"
+             [ngClass]="{
+              'is-invalid': submitted && formControls[field.name].errors,
+              'is-Dirty': form.get(field.name).dirty
+            }"
+             *ngSwitchCase="'multi-dropdown'"
+             formControlName="field.formControlName">
+          </ng-multiselect-dropdown>
+      </div> -->
 
       <!-- <textbox *ngSwitchCase="'text'" [field]="field" [form]="form"></textbox>
           <textareaCon *ngSwitchCase="'textarea'" [field]="field" [form]="form"></textareaCon>
@@ -320,6 +364,8 @@
             class="form-control"
             [id]="child.name"
             [name]="child.name"
+            [min]="field.filterDate == 'minDate' ? todayDate:''"
+            [max]="field.filterDate == 'maxDate' ? todayDate:''"
             [formControlName]="child.formControlName"
             autocomplete="off"
             *ngSwitchCase="'datetime-local'"
@@ -418,8 +464,46 @@
           </div>
 
           <!-- Dropdown -->
-          <select
+            <!-- <label class="form-label">Selectpicker example</label> -->
+            <!-- <select class="form-control selectpicker"  [id]="child.name"
+            [formControlName]="child.formControlName" data-live-search="true"
+            *ngSwitchCase="'dropdown'"
+            [ngClass]="{
+              'is-invalid': submitted && formControls[child.name].errors,
+              'is-Dirty': form.get(child.name).dirty
+            }">
+            <option *ngFor="let opt of child.options" [value]="opt.key">
+              {{ opt.label }}
+            </option>
+            </select> -->
+           <!-- <div  *ngSwitchCase="'dropdown'"> -->
+            <!-- <angular2-multiselect [data]="child.options" [(ngModel)]="selectedItems"
+            [settings]="dropdownSettings"
             class="form-control"
+            [formControl]="child.formControlName"
+            [id]="child.name"
+
+   >
+            </angular2-multiselect> -->
+
+            <!-- <ng-multiselect-dropdown #multiSelect
+            [placeholder]="'Select City'"
+            [data]="child.options"
+            [id]="child.name"
+            [formControl]="child.formControlName"
+            [settings]="dropdownSettings"
+            [disabled]="false"
+            [class.is-invalid]="f?.name?.errors?.required && f?.name?.touched"
+            (onFilterChange)="onFilterChange($event)"
+            (onDropDownClose)="onDropDownClose($event)"
+            (onSelect)="onItemSelect($event)"
+            (onDeSelect)="onDeSelect($event)"
+            (onSelectAll)="onSelectAll($event)"
+            (onDeSelectAll)="onDeSelectAll($event)">
+          </ng-multiselect-dropdown> -->
+           <!-- </div> -->
+          <!-- <select
+            class="form-select"
             [id]="child.name"
             [formControlName]="child.formControlName"
             *ngSwitchCase="'dropdown'"
@@ -431,7 +515,16 @@
             <option *ngFor="let opt of child.options" [value]="opt.key">
               {{ opt.label }}
             </option>
-          </select>
+          </select> -->
+          <ng-select  [id]="child.name"
+      
+      [formControlName]="child.formControlName"
+      *ngSwitchCase="'dropdown'"  [ngClass]="{
+        'is-invalid': submitted && formControls[child.name].errors,
+        'is-Dirty': form.get(child.name).dirty
+      }">
+        <ng-option *ngFor="let opt of child.options" [value]="opt.key">{{opt.label}}</ng-option>
+     </ng-select>
         </div>
       </div>
     </div>
@@ -749,7 +842,7 @@
                         <label>Payment Mode</label>
                         <select
                           type="dropdown"
-                          class="form-control"
+                          class="form-select"
                           [id]="data['Day'] + i"
                           [name]="data['Day'] + i"
                           formControlName="paymentmode"
@@ -861,7 +954,7 @@
                 </label>
                 <!-- dropdown -->
                 <select
-                  class="form-control"
+                  class="form-select"
                   [id]="ctrl.name"
                   [formControlName]="ctrl.type + '_' + ind"
                   *ngSwitchCase="'dropdown'"
@@ -946,7 +1039,7 @@
     </div>
   </div>
   <div class="col-auto" *ngIf="submitButtonTitle">
-    <button type="submit" class="btn btn-primary">
+    <button type="submit" class="btn btn-primary"   [disabled]="isButtonDisabled">
       {{ submitButtonTitle }}
     </button>
     &nbsp;

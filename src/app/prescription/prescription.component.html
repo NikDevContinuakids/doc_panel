@@ -1,0 +1,92 @@
+<div class="d-flex justify-content-between">
+    <h5>Prescription</h5>
+<a style="text-decoration: none;" [routerLink]="['/doctor-appointment/view-prescription']"[queryParams]="{ID:AID}" target="_blank" >
+    <button
+    class="btn btn-warning btn-xs"
+    >View Prescription</button>
+</a>
+</div>
+<!--
+<div class="mt-2">
+<dynamic-form-builder *ngFor="let form of forms" [fields]="form" (change)="onFileChange($event)"
+(onSubmit)="SubmitData($event)" [submitButtonTitle]="submitButtonTitle">
+</dynamic-form-builder>
+</div> -->
+
+<div>
+
+    <form [formGroup]="form" >
+        <div formArrayName="prescription" id="prescriptionDetails" class="card mt-3 p-0 desc">
+            <div class="card-body py-0 mb-1" *ngFor="let prescriptionDetails of prescription().controls; let i=index" [formGroupName]="i">
+              <div *ngFor="let data of forms2" class="card mt-1">
+                <div class="row card-body" >
+                    <div class="col-md-4">
+                        <label>Name of Medication&nbsp; {{i+1}}</label>
+                        <input type="text" formControlName="medication" id="medication" name="medication" class="form-control">
+                    </div>
+                    <div class="col-md-4"  >
+                        <label>Type</label>
+                        <select formControlName="type" id="type" name="type" class="form-select">
+                            <option value="" disabled selected hidden>Please Select</option>
+                            <option *ngFor="let data2 of data.type" [value]="data2.key">{{data2.label}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Route</label>
+                        <select formControlName="route" id="route" name="route"   class="form-select">
+                            <option value="" disabled selected hidden>Please Select</option>
+                            <option *ngFor="let data2 of data.route" [value]="data2.key">{{data2.label}}</option>
+                          </select>
+                    </div>
+                    <div class="col-md-4" >
+                        <label>Times a day</label>
+                        <select formControlName="times" id="times" name="times"   class="form-select">
+                            <option value="" disabled selected hidden>Please Select</option>
+                            <option *ngFor="let data2 of data.times" [value]="data2.key">{{data2.label}}</option>
+                          </select>
+                    </div>
+                    <div class="col-md-4" >
+                        <label>Duration(Days)</label>
+                        <select formControlName="duration" id="duration" name="duration"   class="form-select">
+                            <option value="" disabled selected hidden>Please Select</option>
+                            <option *ngFor="let data2 of data.duration" [value]="data2.key">{{data2.label}}</option>
+                          </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Dosage</label>
+                        <input type="text" formControlName="dosage" id="type" name="type" class="form-control">
+                    </div>
+                    <div class="col-md-10">
+                        <label>Comments</label>
+                        <input type="text" formControlName="comments" id="type" name="type" class="form-control">
+                    </div>
+                    <div class="col-md-1 text-center mt-4">
+                        <div (click)="addForm()" ><a   class="text-primary"><i class="bi bi-plus-circle-fill big-icons"></i></a></div>
+                      </div>
+                    <div *ngIf="i>0" class="col-md-1 text-center mt-4">
+                        <div (click)="removeForm(i)" ><a    class="text-primary"><i class="bi bi-dash-circle-fill big-icons"></i></a></div>
+                    </div>
+
+
+                </div>
+              </div>
+            </div>
+        </div>
+        <button type="submit" (click)="submit(0,form.value)" class="btn btn-outline-primary float-middle btn-sm mt-1">
+            Save
+        </button>&nbsp;
+        <button type="submit" (click)="submit(1,form.value)" class="btn btn-outline-primary float-middle btn-sm mt-1">
+            Submit
+        </button>
+    </form>
+</div>
+<div class="mt-2">
+    <form [formGroup]="formComment">
+        <textarea name="commentText" cols="30" class="form-control" formControlName="commentText" rows="5"></textarea>
+        <div class="mt-2">
+            <button (click)="submit2(0,formComment.value)" class="btn btn-outline-primary">Save</button> &nbsp;
+            <button (click)="submit2(1,formComment.value)"class="btn btn-outline-primary">Submit</button>
+        </div>
+    </form>
+</div>
+

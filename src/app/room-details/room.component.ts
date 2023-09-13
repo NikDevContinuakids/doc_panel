@@ -6,6 +6,8 @@ import { RoomService } from '../common/services/room.service';
 import { NgToastService } from 'ng-angular-popup';
 import { ApiService } from '../common/services/api.service';
 import { RoomregistrationService } from '../common/services/room-registration.service';
+import { DoctorService } from '../common/services/doctor.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-room',
@@ -14,6 +16,7 @@ import { RoomregistrationService } from '../common/services/room-registration.se
 })
 export class RoomComponent implements OnInit {
   clinicForm: FormGroup;
+  public showData=true;
   submitted = true;
   orgData = [];
   countryData = [];
@@ -26,14 +29,52 @@ export class RoomComponent implements OnInit {
   columnData = [];
   rowData = [];
   public searchflds: any[] = [];
+  showSpinner = false;
+
 
   constructor(private roomService: RoomService,
+    private obj_DoctorService: DoctorService,
+    private router: Router,
     private toast: NgToastService,
     private roomRegService: RoomregistrationService) { }
 
   ngOnInit() {
+    this.showSpinner = true;
+    let routingDetails=this.router.url
+    if(routingDetails=="/admin/admin-details"){
+      this.showData=false
+    }
     this.getRoomDtls();
     this.getSearchClinicForm();
+    this.userRightsData();
+  }
+
+  rightsData;
+  rightsDataView;
+  rightsDataAdd;
+  rightsDataDelete;
+  rightsDataActive;
+  rightsDataEdit;
+  notRights;
+  userRightsData() {
+    let pageUrl;
+    pageUrl = this.router.url.split('/');
+    pageUrl = pageUrl[2];
+    let obj = {};
+    obj['pageUrl'] = "room";
+    this.obj_DoctorService.userRightsData(obj).subscribe((response) => {
+      this.rightsData = response['result'];
+      this.rightsDataView = response['result'][0]['Assign'];
+      this.rightsDataAdd = response['result'][1]['Assign'];
+      this.rightsDataEdit = response['result'][2]['Assign'];
+      this.rightsDataDelete = response['result'][3]['Assign'];
+      this.rightsDataActive = response['result'][4]['Assign'];
+
+      if(this.rightsDataView==false && this.rightsDataAdd==false
+        && this.rightsDataDelete==false && this.rightsDataActive==false && this.rightsDataEdit==false){
+          this.notRights = 'You are not allowed to this page';
+      }
+    });
   }
 
   getSearchClinicForm(){
@@ -44,7 +85,9 @@ export class RoomComponent implements OnInit {
 
   getRoomDtls() {
     this.roomService.getRoomDetails().subscribe(data => {
+      this.showSpinner = false;
       this.columnData = Object.keys(data['result'][0]);
+      this.columnData.splice(0,1);
       this.rowData = data['result'];
     });
   }

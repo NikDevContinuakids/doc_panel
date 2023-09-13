@@ -18,31 +18,47 @@
 </div>
 <!-- end modal -->
 
-<div class="table-responsive">
 
-    <button type="button" (click)="openModals('Service','')" data-bs-toggle="modal" data-bs-target="#dynamicServiceModal"
-        class="btn btn-outline-primary float-end btn-sm">
-        <i class="bi bi-plus-lg"></i>Add
-    </button>
-    <table class="table table-bordered textwrap mb-0">
+
+<div class="text-center">
+    <span class="lead text-primary">{{notRights}}</span>
+</div>
+<div class="row d-flex justify-content-between">
+    <div class="col-sm-3" *ngIf="rightsDataView==true">
+        <div >
+            <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
+        </div>
+    </div>
+   <div class="col-sm-3">
+    <button type="button" (click)="openModal('Service','')" *ngIf="rightsDataAdd==true"
+    data-bs-toggle="modal" data-bs-target="#dynamicServiceModal"
+           class="btn btn-secondary float-end btn-sm mb-2">
+           <i class="bi bi-plus-lg"></i>Add Service
+       </button>
+   </div>
+      
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0" *ngIf="rightsDataView==true">
         <thead>
-            <tr class="table-info">
+            <tr class="table-dark">
                 <th scope="col" *ngFor="let columnName of columnData">
                     {{columnName}}
                 </th>
                 <th>
-                    view
+                    Action
                 </th>
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let rowName of rowData">
+            <tr *ngFor="let rowName of rowData | filter:filterString ">
                 <td *ngFor="let columnName of columnData; let ind = index;">{{rowName[columnName]}}</td>
                 <td>
-                    <a id="btnEdit" class="text-primary" data-toggle="tooltip" title="Edit" (click)="openModals('Service', rowName.Id)" data-bs-toggle="modal" data-bs-target="#dynamicServiceModal">
+                    <!-- <a id="btnEdit" class="text-primary" title="Edit" (click)="openModal('Service', rowName.Id)" data-bs-toggle="modal" data-bs-target="#dynamicServiceModal">
                         <i class="bi bi-pencil-square"></i></a>
-                    &nbsp;
-                    <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteServicePackage(rowName['Id'])">
+                    &nbsp; -->
+                    <a id="btndelete" *ngIf="rightsDataDelete==true" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteServicePackage(rowName['Id'])">
                         <i class="bi bi-trash"></i>
                     </a>
                 </td>
@@ -50,5 +66,7 @@
         </tbody>
     </table>
 </div>
+
+
 
 <!-- <app-about display=  [childProperty]="parent"></app-about> -->

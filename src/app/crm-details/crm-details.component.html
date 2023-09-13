@@ -1,4 +1,26 @@
 <!-- Modal -->
+
+<div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalLabel" aria-hidden="true"
+    #importModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Import File
+                </h5>
+                <button type="button" #closebutton2 class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form [formGroup]="form2">
+                <input type="file" formControlName="file" name="file" (change)="secondFileChange($event)">
+                <button type="submit"(click)="submit(form2.value)" class="btn-primary">Submit</button>
+            </form>
+
+            </div>
+        </div>
+    </div>
+</div>
 <div class="modal fade" id="dynamicCompModal" tabindex="-1" aria-labelledby="dynamicCompModalLabel" aria-hidden="true"
     #dynamicCompModal>
     <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -7,14 +29,17 @@
                 <h5 class="modal-title">
                     Broadcast
                 </h5>
-                <button type="button" #closebuttonl class="btn-close" data-bs-dismiss="modal"
+                <button type="button" #closebutton class="btn-close" data-bs-dismiss="modal"
                     aria-label="Close"></button>
             </div>
             <div class="modal-body">
               <div class="mb-5">
+                <div class="d-flex justify-content-center">Write a message to broadcast to all your registered patients.
+                </div>
                 <dynamic-form-builder
                   *ngFor="let form of forms"
                   [fields]="form"
+                  (change)="BroadcastFileSelected($event)"
                   (onSubmit)="SubmitData($event)"
                   [submitButtonTitle] = "submitButtonTitle"
                 >
@@ -25,10 +50,78 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="dynamicCompModal3" tabindex="-1" aria-labelledby="dynamicCompModalLabel2" aria-hidden="true"
+    #dynamicCompModal3>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Article
+                </h5>
+                <button type="button" #closebutton1 class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-5">
+
+                <form [formGroup]="form3" (ngSubmit)="SubmitData2(form3.value)">
+                <!-- <form [formGroup]="form"> -->
+                  <div class="form-group">
+                   <strong> <label for="title">Title:</label></strong>
+                    <input type="text" id="title"  name="title" formControlName="title"  class="form-control">
+                  </div>
+
+                  <div class="form-group">
+                    <strong><label for="image">Image:</label></strong>
+                    <input type="file" id="image" name="thumbnail" (change)="onFileSelected($event)" accept="image/*" formControlName="thumbnail" class="form-control">
+                  </div>
+
+                  <div class="form-group">
+                   <strong><label for="description">Description:</label></strong>
+                   <ckeditor id="description" name="description"
+                   formControlName="description" [editor]="editor"
+                   ></ckeditor>
+                    <!-- <textarea id="description" name="description" formControlName="description" class="form-control"></textarea> [data]="data"-->
+                  </div>
+
+                  <button type="submit" class="btn btn-primary mt-2">Submit</button>
+                </form>
+
+                <!-- <dynamic-form-builder
+                  *ngFor="let form of forms"
+                  [fields]="form"
+                  (onSubmit)="SubmitData($event)"
+                  [submitButtonTitle] = "submitButtonTitle"
+                >
+                </dynamic-form-builder> -->
+              </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 <!-- end modal -->
 
-
-<div class="row g-4">
+<div class="row">
+  <div class="col-md-12">
+     <app-navigation></app-navigation>
+     <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div>
+     <div class="d-flex justify-content-between">
+     <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">CRM Details</li>
+      </ol>
+    </nav>
+  </div>
+  </div>
+</div>
+<div class="text-center">
+  <span class="lead text-primary">{{notRights}}</span>
+</div>
+<div class="row g-4"  *ngIf="rightsDataView==true">
   <div class="col-md-3 fullheight px-0">
     <div
     class="nav flex-column nav-pills"
@@ -37,8 +130,9 @@
     aria-orientation="vertical"
   >
     <button
-      *ngFor="let item of MenuItem"
+      *ngFor="let item of MenuItem;let i=index;"
       class="nav-link"
+      [ngClass]="i==0?'active':''"
       [attr.id]="item['MenuID']"
       data-bs-toggle="pill"
       [attr.data-bs-target]="'#' + item['target']"
@@ -55,28 +149,28 @@
   <div class="col-md-9">
     <div class="tab-content" id="v-pills-tabContent">
       <div
-        class="tab-pane fade"
+        class="tab-pane fade show active"
         id="v-pills-dashboard"
         role="tabpanel"
         aria-labelledby="v-pills-dashboard-tab"
         tabindex="0"
       >
-        <h4>Dashboard</h4>
-        <div class="row g-4 card-01-design mb-5 mt-2">
+        <h5>Dashboard</h5>
+        <div class="row g-4 mb-5 mt-2">
           <div class="col-sm-6 col-md-4" *ngFor="let field of fields">
             <!-- (click)="addModelHeader(field.label)" -->
             <a data-bs-toggle="modal">
-              <div class="card h-100">
+              <div class="card h-100" style="cursor: cell;">
                 <div class="card-body">
                   <div class="row">
-                    <div class="col-md-6">
-                      <h2>
-                        <small>{{ field.label }}</small><br />
-                        <small class="text-muted">{{field.linkTitle}}</small>
-                      </h2>
+                    <div class="col-md-9">
+                      <h4>
+                        <strong><small class="text-success">{{ field.label }}</small></strong><br />
+                      </h4>
+                      <span class="text-muted">{{field.linkTitle}}</span>
 
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-3 text-end">
                       <h5 class="card-title"><i class="text-right" [ngClass]="field.className"></i></h5>
                     </div>
                   </div>
@@ -94,19 +188,38 @@
         tabindex="0"
       >
         <div class="col-12">
-          <h4>
-            Broadcast Details
+
+          <div class="float-end">
             <button
-              type="button"
-              class="btn btn-outline-primary float-end btn-sm"
-              data-bs-toggle="modal"
-              data-bs-target="#dynamicCompModal"
-            >
-              <i class="bi bi-plus-lg"></i> Add
-            </button>
+            type="button"
+            class="btn btn-secondary  btn-sm"
+            data-bs-toggle="modal"
+            data-bs-target="#importModal"
+            (click)="getBroadcastForm()"
+            *ngIf="rightsDataAdd==true"
+          >
+          <i class="bi bi-plus-lg"></i> Import Files
+          </button> &nbsp;
+            <button
+            type="button"
+            class="btn btn-secondary  btn-sm"
+            data-bs-toggle="modal"
+            data-bs-target="#dynamicCompModal"
+            (click)="getBroadcastForm()"
+            *ngIf="rightsDataAdd==true"
+          >
+          <i class="bi bi-plus-lg"></i> Add Broadcast
+          </button>
+
+          </div>
             <br class="clear"/>
-          </h4>
-          <div class="table-responsive">
+            <h5 *ngIf="rightsDataView==true">
+              Broadcast Details
+            </h5>
+            <div class="text-center">
+              <span class="lead text-primary">{{notRights}}</span>
+            </div>
+          <div class="table-responsive mt-2" *ngIf="rightsDataView==true">
             <table class="table table-bordered textwrap mb-0">
               <thead>
                 <tr class="table-dark">
@@ -123,11 +236,11 @@
                     <a
                       id="btnedit"
                       class="text-primary"
-                      data-toggle="tooltip"
                       title="Edit"
                       data-bs-toggle="modal"
-                      data-bs-target="#dynamicCompModal"
+                      data-bs-target="#dynamicCompModal2"
                       (click)="getEditBroadcastForm(data.Id)"
+                      *ngIf="rightsDataEdit==true"
                     >
                       <i class="bi bi-pencil-square"></i>
                     </a>&nbsp;
@@ -137,6 +250,7 @@
                       data-toggle="tooltip"
                       title="Delete"
                       (click)="deleteBroadcast(data.Id)"
+                      *ngIf="rightsDataDelete==true"
                     >
                       <i class="bi bi-trash"></i
                     ></a>&nbsp;
@@ -147,6 +261,91 @@
           </div>
         </div>
       </div>
+      <div
+      class="tab-pane fade"
+      id="v-pills-analytics"
+      role="tabpanel"
+      aria-labelledby="v-pills-analytics-tab"
+      tabindex="0"
+    >
+    <app-analytics></app-analytics>
+    </div>
+
+    <div
+    class="tab-pane fade"
+    id="v-pills-articals"
+    role="tabpanel"
+    aria-labelledby="v-pills-articals-tab"
+    tabindex="0"
+  >
+    <div class="col-12">
+
+        <button
+          type="button"
+          class="btn btn-secondary float-end btn-sm"
+          data-bs-toggle="modal"
+          data-bs-target="#dynamicCompModal3"
+          (click)="getArticalsForm()"
+          *ngIf="rightsDataAdd==true"
+        >
+        <i class="bi bi-plus-lg"></i> Add Article
+        </button>
+        <br class="clear"/>
+        <h5 *ngIf="rightsDataView==true">
+          Article Details
+        </h5>
+        <div class="text-center">
+          <span class="lead text-primary">{{notRights}}</span>
+        </div>
+      <div class="table-responsive mt-2" *ngIf="rightsDataView==true">
+        <table class="table table-bordered textwrap mb-0">
+          <thead>
+            <tr class="table-dark">
+              <th scope="col" *ngFor="let columnName of columnData2">
+                {{ columnName }}
+              </th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of rowData2">
+              <td *ngFor="let columnName of columnData2">{{ data[columnName] }}</td>
+              <td>
+                <a
+                  id="btnedit"
+                  class="text-primary"
+                  title="Edit"
+                  data-bs-toggle="modal"
+                  data-bs-target="#dynamicCompModal3"
+                  (click)="getEditBroadcastForm(data.Id)"
+                  *ngIf="rightsDataEdit==true"
+                >
+                  <i class="bi bi-pencil-square"></i>
+                </a>&nbsp;
+                <a
+                  id="btndelete"
+                  class="text-danger"
+                  data-toggle="tooltip"
+                  title="Delete"
+                  (click)="deleteArticle(data.Id)"
+                  *ngIf="rightsDataDelete==true"
+                >
+                  <i class="bi bi-trash"></i
+                ></a>&nbsp;
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
     </div>
   </div>
 </div>
+
+
+
+
+
+
+

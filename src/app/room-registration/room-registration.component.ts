@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgToastService } from 'ng-angular-popup';
 import { RoomregistrationService } from 'src/app/common/services/room-registration.service';
+import { ApiService } from '../common/services/api.service';
 
 @Component({
   selector: 'app-room-registration',
@@ -15,6 +17,8 @@ export class RoomRegistrationComponent implements OnInit {
   submitButtonTitle: string;
   constructor(
     private roomService: RoomregistrationService,
+    private toast: NgToastService,
+    private router: Router,
     private route: ActivatedRoute
   ) { }
 
@@ -51,12 +55,23 @@ export class RoomRegistrationComponent implements OnInit {
     if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["ID"] =this.ID;
       this.roomService.submitData(data).subscribe(response => {
-        alert(response.msg);
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+          this.router.navigate(['/admin/admin-details/room'])
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
       });
     }
     else{
       this.roomService.submitData(data).subscribe(response => {
-        alert(response.data.RoomId + ' : ' + response.msg);
+        if(response.hasOwnProperty('msg')){
+          this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
+          this.router.navigate(['/admin/admin-details/room'])
+        } else if(response.hasOwnProperty('err')){
+          this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
+        }
+        // alert(response.data.RoomId + ' : ' + response.msg);
       });
     }
   }

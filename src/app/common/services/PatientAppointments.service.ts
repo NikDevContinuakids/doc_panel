@@ -12,16 +12,20 @@ import { ApiService } from "./api.service";
     public submitData(data: any):any{
         return this.apiService.post(patientAppointmentConstants.API.submitData, data);
     }
+    public copyAppointment(data: any):any{
+        return this.apiService.post(patientAppointmentConstants.API.copyAppointment, data);
+    }
+
       public getAppointmentForm(data: any): any {
         return this.apiService.post(patientAppointmentConstants.API.getAppointmentForm, data);
       }
       public getAppointmentFormGet(): any {
         return this.apiService.get(patientAppointmentConstants.API.getAppointmentFormGet);
-      } 
+      }
       public getAppointment(): any {
         return this.apiService.get(patientAppointmentConstants.API.getAppointment);
       }
-      public getSearchPatientAppointmentForm(): any {  
+      public getSearchPatientAppointmentForm(): any {
         return this.apiService.get(patientAppointmentConstants.API.getSearchPatientAppointmentForm);
       }
       public getpatientAppointmentSearchDtls(data: any): any {
@@ -31,7 +35,7 @@ import { ApiService } from "./api.service";
         return this.apiService.post(patientAppointmentConstants.API.DeletePatientAppointment, data);
       }
       public getPatientAppointmentEditForm(data: any): any {
-        return this.apiService.post(patientAppointmentConstants.API.getPatientAppointmentEditForm, data);  
+        return this.apiService.post(patientAppointmentConstants.API.getPatientAppointmentEditForm, data);
       }
       public getUploadedFile(data: any): any {
         return this.apiService.post(patientAppointmentConstants.API.getUploadedFile,data);
@@ -42,8 +46,10 @@ import { ApiService } from "./api.service";
       public DownloadUploadFile(data: any): any {
         return this.apiService.post(patientAppointmentConstants.API.DownloadUploadFile, data);
       }
-      
-}   
+      public blankCellAppointment(data): any {
+        return this.apiService.post(patientAppointmentConstants.API.blankCellAppointment,data);
+      }
+}
 
-    
+
 

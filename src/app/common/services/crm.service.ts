@@ -16,6 +16,9 @@ export class CRMService {
   public getBroadcastDetails(): any {
     return this.apiService.get(CRMConstants.API.getBroadcastdtls);
   }
+  public getAllArticles(): any {
+    return this.apiService.get(CRMConstants.API.getAllArticles);
+  }
 
   public AddBrodcastForm(): any {
     return this.apiService.get(CRMConstants.API.AddBrodcastForm);
@@ -31,6 +34,9 @@ export class CRMService {
 
   public deleteBroadcast(request: any): any {
     return this.apiService.post(CRMConstants.API.deleteBroadcast, request);
+  }
+  public deleteArticle(request: any): any {
+    return this.apiService.post(CRMConstants.API.deleteArticle, request);
   }
 
   public EditBrodcastForm(request: any): any {

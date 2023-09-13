@@ -18,7 +18,8 @@ export class InventoryEquipmentsComponent implements OnInit {
   columnData:any[]=[];
   rowData:any[]=[];
   headerName: string;
-
+  filtered;
+  filterString= "";
   constructor(    private histservice: historyService,
     private api: ApiService,
     private adService: AdService
@@ -28,12 +29,12 @@ export class InventoryEquipmentsComponent implements OnInit {
   ngOnInit(): void {
     this.ads = this.adService.getAds();
    this.getTableFields();
-   ApiService.closeModal7.subscribe((data) => {  
+   ApiService.closeModal7.subscribe((data) => {
     if(data) {
       this.closePoup();
-      this.getTableFields();  
-    }      
-  }); 
+      this.getTableFields();
+    }
+  });
   }
 
   getTableFields() {
@@ -41,8 +42,16 @@ export class InventoryEquipmentsComponent implements OnInit {
       this.columnData = Object.keys(data['result'][0]);
       this.columnData.splice(0,1);
       this.rowData = data['result'];
+      // this.filtered = this.rowData.filter((item) => this.isMatch(item));
     });
   }
+  // isMatch(item) {
+  //   if (item instanceof Object) {
+  //     return Object.keys(item).some((hk) => this.isMatch(item[hk]));
+  //   } else {
+  //     return item.toString().indexOf(this.filterString) > -1
+  //   }
+  // }
 
   openModal(headerName, id) {
     ApiService.deductQuantity.next(id);

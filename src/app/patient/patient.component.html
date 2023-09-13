@@ -1,54 +1,165 @@
-<dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds" (onSubmit)="searchData($event)">
-</dynamic-search-builder>
+
+
+
+
+
+
+
+
+<!-- <style>
+  .newtable tbody td a.newlink { display:block; color:black; text-decoration: none;}
+  .newtable tbody td:first-child a.newlink { color:blue;}
+  .newtable tbody td a.newlink:hover { color:blue; text-decoration: underline;}
+</style> -->
+
+
+<div *ngIf="showData" class="row">
+  <div class="col-md-12">
+    <!-- <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div> -->
+    <app-navigation></app-navigation>
+    <div class="d-flex justify-content-between">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Patient</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+</div>
+
+
 
 <div class="col-12">
-  <h4>Patient Details
-    <button type="button" class="btn btn-outline-primary float-end btn-sm" [routerLink]="['/patient/patient-registration']"><i
-        class="bi bi-plus-lg"></i> Add</button>
-    <br class="clear" />
-  </h4>
-  <div class="table-responsive">
-    <table class="table table-bordered textwrap mb-0">
+  <div class="text-center">
+  <span class="lead text-primary">{{notRights}}</span>
+</div>
+  <div *ngIf="rightsDataView==true">
+  <dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds" (onSubmit)="searchData($event)">
+  </dynamic-search-builder>
+</div>
+<div  *ngIf="rightsDataView==true">
+  <h5 class="my-1">Patient Details</h5>
+      <div  class="row d-flex justify-content-between">
+        <div class="col-sm-3">
+              <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
+      </div>
+        <div class="col-sm-3">
+          <button type="button" class="btn btn-secondary float-end btn-sm mb-2" *ngIf="rightsDataAdd==true"
+       (click)="sendData('addPatient','UHID','patientName')"
+      [routerLink]="['/patient/patient-registration']">
+      <i class="bi bi-plus-lg"></i>  Patient</button>
+        </div>
+      </div>
+    </div>
+
+
+   
+  <div class="table-responsive"  *ngIf="rightsDataView==true" style="overflow: inherit !important;">
+    <table class="table table-bordered  mb-0 newtable newtablenew">
       <thead>
         <tr class="table-dark">
           <th scope="col" *ngFor="let columnName of columnData">{{columnName}}</th>
-          <th>Action</th>
+          <th >Action</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of rowData">
-          <td *ngFor="let column of columnData">{{ data[column] }}</td>
+        <tr *ngFor="let data of rowData| filter:filterString" style="font-size: 15px;" >
+          <td *ngFor="let column of columnData; let i=index" style="font-size: 11px;" data-toggle="tooltip"
+          title="Edit Patient Details"
+          
+         (click)="patientRouting('editProfile',data.ID,i,data.UHID,data.Name)"
+          ><a [ngClass]="i==0?'newlink':'' ">{{ data[column] }}</a></td>
+          <!-- <td *ngFor="let column of columnData; let i=index;" style="font-size: 11px;" data-toggle="tooltip" title="Edit Patient Details" (click)="sendData('editProfile')" [routerLink]="['/patient/show-patient-profile']" [queryParams]="{PID: data.ID}"><a [ngClass]="i==0?'newlink':'' ">{{ data[column] }}</a></td> -->
           <td>
-          <a id="btnedit" class="text-primary" data-toggle="tooltip" title="Edit Profile"
-          [routerLink]="['/patient/patient-registration']" [queryParams]="{ID: data.ID}"> <i class="bi bi-pencil-square"></i></a>
+          <!-- <a id="btnedit" class="text-primary" *ngIf="rightsDataEdit==true"  data-toggle="tooltip" title="Edit Profile" (click)="sendData('addPatient')"
+          [routerLink]="['/patient/patient-registration']" [queryParams]="{PID: data.ID}"> <i class="bi bi-pencil-square p-1"></i></a>
           &nbsp;
-          <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete"
+          <a id="btndelete" class="text-danger" *ngIf="rightsDataDelete==true" data-toggle="tooltip" title="Delete"
           (click)="DeleteRow(data.ID)" style="cursor:pointer;"> <i class="bi bi-trash"></i></a>
+          &nbsp; -->
+          <!-- <a id="btnappointment" class="text-info" data-toggle="tooltip" title="Add Appointment" [routerLink]="['/patient/show-appointments']"
+           [queryParams]="{PID: data.ID}"><i class="bi bi-calendar-check p-1"></i></a>
+          &nbsp; -->
+          <!-- <a id="btnappointment" class="text-info" data-toggle="tooltip" title="Add Appointment"
+          [routerLink]="['/patient/show-appointments']" [queryParams]="{PID: data.ID}"> <i class="bi bi-calendar-check"></i></a> -->
+          <a (click)="copyText(data.UHID)" data-toggle="tooltip" title="Copy UHID"><i class="bi bi-clipboard-check"></i></a>
+&nbsp;
+          <a id="btnappointment" *ngIf="rightsDataActive==true" class="text-info" data-toggle="tooltip" title="Add Appointment"
+           [routerLink]="['/patient/show-patient-profile']"
+           (click)="sendData('appoint',data.UHID,data.Name)" [queryParams]="{PID: data.ID}"> <i class="bi bi-calendar-check"></i></a>
           &nbsp;
-          <a id="btnappointment" class="text-info" data-toggle="tooltip" title="Add Appointment"
-          [routerLink]="['/patient/add-patient-appointments']" [queryParams]="{PID: data.ID}"> <i class="bi bi-calendar-check"></i></a>
+          <!-- <a id="btnuploadfiles" *ngIf="rightsDataActive==true" class="text-primary" data-toggle="tooltip" title="Upload Files"
+          [routerLink]="['/patient/show-patient-profile']"
+          (click)="sendData('files')" [queryParams]="{PID: data.ID}"><i class="bi bi-upload"></i></a>
+          &nbsp; -->
+          <a id="btnaddcredit" *ngIf="rightsDataActive==true" class="text-primary" data-toggle="tooltip" title="Add Credit"
+          [routerLink]="['/patient/show-patient-profile']"
+          (click)="sendData('credit',data.UHID,data.Name)" [queryParams]="{PID: data.ID}"><i class="bi bi-credit-card p-1"></i></a>
           &nbsp;
-          <a id="btnuploadfiles" class="text-primary" data-toggle="tooltip" title="Upload Files"
-          [routerLink]="['/patient/showpatient-files']" [queryParams]="{PID: data.ID}"><i class="bi bi-upload"></i></a>
+          <!-- <a id="btnconsentforms" *ngIf="rightsDataActive==true" class="text-primary" data-toggle="tooltip" title="Consent Forms"
+          [routerLink]="['/patient/show-patient-profile']"
+          (click)="sendData('consentForm')" [queryParams]="{PID: data.ID}"><i class="bi bi-info-circle "></i></a>
+          &nbsp; -->
+          <a id="btnaddpckg" *ngIf="rightsDataActive==true" class="text-primary" data-toggle="tooltip" title="Add Package"
+          [routerLink]="['/patient/show-patient-profile']"
+          (click)="sendData('package',data.UHID,data.Name)" [queryParams]="{PID: data.ID}"><i class="bi bi-box p-1"></i></a>
           &nbsp;
-          <a id="btnaddcredit" class="text-primary" data-toggle="tooltip" title="Add Credit"
-          [routerLink]="['/patient/patient-credit']" [queryParams]="{PID: data.ID}"><i class="bi bi-credit-card"></i></a>
-          &nbsp;
-          <a id="btnconsentforms" class="text-primary" data-toggle="tooltip" title="Consent Forms"
-          [routerLink]="['/patient/consent-forms']" [queryParams]="{PID: data.ID}"><i class="bi bi-info-circle"></i></a>
-          &nbsp;
-          <a id="btnaddpckg" class="text-primary" data-toggle="tooltip" title="Add Package"
-          [routerLink]="['/patient/add-package']" [queryParams]="{PID: data.ID}"><i class="bi bi-box"></i></a>
-          &nbsp;
-          <a id="btnaddpckg" class="text-primary" data-toggle="tooltip" title="Add Invoice"
-          [routerLink]="['/patient/patient-invoice']" [queryParams]="{PID: data.ID}"><i class="bi bi-receipt"></i></a> &nbsp;
+          <!-- <a id="btnaddpckg" *ngIf="rightsDataActive==true" class="text-primary" data-toggle="tooltip" title="Add Invoice"
+          [routerLink]="['/patient/show-patient-profile']"
+          (click)="sendData('invoice')" [queryParams]="{PID: data.ID}"><i class="bi bi-receipt"></i></a> &nbsp; -->
 
-          <a class="text-primary" data-toggle="tooltip" title="Profile" [routerLink]="['/patient/patient-profile']"
-          [queryParams]="{PID: data.ID}"><i class="bi bi-person-circle"></i></a>
+          <!-- <a class="text-primary" data-toggle="tooltip" title="Profile" [routerLink]="['/patient/patient-profile']"
+          [queryParams]="{PID: data.ID}"><i class="bi bi-person-circle"></i></a> -->
+          <!-- <a class="text-primary" *ngIf="rightsDataActive==true" data-toggle="tooltip" title="Profile"
+           [routerLink]="['/master/doctor-appointments-details']"
+          [queryParams]="{queryParams: getStringifyObject(data.ID)}"><i class="bi bi-person-circle p-1"></i></a> &nbsp; -->
+          <!-- <a id="btncoupons" class="text-primary" *ngIf="rightsDataActive==true" data-toggle="tooltip" title="Add Coupon"
+          [routerLink]="['/patient/show-patient-profile']"
+          (click)="sendData('coupon')" [queryParams]="{PID: data.ID}"><i class="bi bi-credit-card"></i></a>
+          &nbsp;
+          <a id="btnpartner" class="text-primary" *ngIf="rightsDataActive==true" data-toggle="tooltip" title="View Partner Orgs"
+          [routerLink]="['/patient/show-patient-profile']"
+          (click)="sendData('partner')" [queryParams]="{PID: data.ID}"><i class="bi bi-building p-1"></i></a>
+          &nbsp;
+          <a id="btnloyaltypoints" class="text-primary" *ngIf="rightsDataActive==true" data-toggle="tooltip" title="Loyalty Points"
+          [routerLink]="['/patient/show-patient-profile']"
+          (click)="sendData('loyalty')" [queryParams]="{PID: data.ID}"><i class="bi bi-award"></i></a>
+          &nbsp; -->
         </td>
         </tr>
       </tbody>
     </table>
   </div>
 </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

@@ -23,6 +23,8 @@ export class AdBannerComponent implements OnInit, OnDestroy {
   @Input() ads: AdItem[] = [];
   @Input() componentName: string = '';
   @Output() closePoup = new EventEmitter();
+  @Output() closePoup2 = new EventEmitter();
+
 
   currentAdIndex = -1;
 
@@ -35,6 +37,7 @@ export class AdBannerComponent implements OnInit, OnDestroy {
   ngOnDestroy() {}
 
   loadComponent(componentName) {
+    
     // this.currentAdIndex = (this.currentAdIndex + 1) % this.ads.length;
     // const adItem = this.ads[0];
     let adItems = this.ads.filter((x) => x['componentName'] === componentName);

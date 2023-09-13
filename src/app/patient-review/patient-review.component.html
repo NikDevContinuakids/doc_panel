@@ -1,15 +1,46 @@
 <div class="row mt-12">
     <div class="col-1"></div>
     <div class="col-10">
+      <h5>{{title}}</h5>
         <div class="card h-100">
             <div class="card-body">
-                <h5 class="card-title">{{title}}</h5>
-                <form>
-                  <dynamic-form-builder
+                <form [formGroup]="form">
+                  <div>Follow-up After</div>
+                  <div class="form-check form-check-inline">
+
+                    <input class="form-check-input"type="radio" (change)="onChange($event)" formControlName="followUpAfter" value="1month" name="followUpAfter"  id="1month">
+                    <label class="form-check-label" for="medicine">1 Month</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio"  formControlName="followUpAfter" (change)="onChange($event)" value="3month"  name="followUpAfter" id="3month" >
+                    <label class="form-check-label" for="other">3 Month</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio"  formControlName="followUpAfter" (change)="onChange($event)" value="6month"  name="followUpAfter" id="6month" >
+                    <label class="form-check-label" for="other">6 Month</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio"  formControlName="followUpAfter" (change)="onChange($event)" value="1year"  name="followUpAfter" id="1year" >
+                    <label class="form-check-label" for="other">1 Year</label>
+                  </div>
+                  <div>
+                    <label>Follow-up Date</label>
+                    <input type="date" class="form-control" (change)="changeDate($event)" formControlName="followUpDate" min="{{currentDate}}">
+                  </div>
+                  <div>
+
+                  <label>Comments</label>
+
+                  <input type="text" class="form-control" formControlName="comments">
+                </div>
+               <div class="mt-2">
+                <button class="btn btn-primary" (click) =SubmitData(form.value)>Submit</button> &nbsp;
+                <button type="reset" class="btn btn-danger">Reset</button>
+               </div>
+                  <!-- <dynamic-form-builder
                     *ngFor="let form of forms"
-                    [fields]="form"  (change)="onFileChange($event)"
-                    (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle">
-                  </dynamic-form-builder>
+                    [fields]="form"  (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle">
+                  </dynamic-form-builder> -->
             </form>
             </div>
         </div>

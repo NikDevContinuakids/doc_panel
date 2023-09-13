@@ -18,11 +18,21 @@
 </div>
 <!-- end modal -->
 
+<div class="d-flex justify-content-between">
 
+    <div class="col-3">
+        <div >
+            <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
+        </div>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-secondary float-end btn-sm mb-2" (click)="openModal('Product Category','')"  data-bs-toggle="modal" data-bs-target="#dynamicProductCategoryModal">
+            <i class="bi bi-plus-lg"></i>Add Category
+          </button>
+    </div>
+    </div>
 <div class="table-responsive">
-    <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('Product Category','')"  data-bs-toggle="modal" data-bs-target="#dynamicProductCategoryModal">
-            <i class="bi bi-plus-lg"></i>Add
-    </button>
+   
     <table class="table table-bordered textwrap mb-0">
         <thead>
             <tr class="table-dark">
@@ -36,7 +46,7 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let rowName of rowData; ">
+            <tr *ngFor="let rowName of rowData| filter:filterString; ">
                 <td *ngFor="let columnName of columnData; let ind = index;">{{rowName[columnName]}}</td>
                 <td>
                     <a id="btnedit" class="text-primary" title="Edit"
@@ -46,11 +56,11 @@
                 &nbsp;
                 <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteproductCatalogCategory(rowName['Id'])"> <i class="bi bi-trash"></i></a>
                 &nbsp;
-                <a id="btnActive" *ngIf="rowName['Active']" class="text-danger" data-toggle="tooltip" title="Active" (click)="ActivateproductCatalogCategory(rowName['Id'])"><i
-                        class="bi bi-x-circle"></i></a>
+                <a id="btnActive" *ngIf="rowName['Active']" class="text-danger" data-toggle="tooltip" title="Active" (click)="ActivateproductCatalogCategory(rowName['Id'])">
+                  <i class="bi bi-check-square-fill"></i></a>
                 &nbsp;
-                <a id="btnInActive" *ngIf="!rowName['Active']" class="text-success" data-toggle="tooltip" title="Inactive" (click)="ActivateproductCatalogCategory(rowName['Id'])"><i
-                        class="bi bi-check-circle"></i></a>
+                <a id="btnInActive" *ngIf="!rowName['Active']" class="text-success" data-toggle="tooltip" title="Inactive" (click)="ActivateproductCatalogCategory(rowName['Id'])">
+                  <i  class="bi bi-check-circle"></i></a>
                 </td>
             </tr>
         </tbody>

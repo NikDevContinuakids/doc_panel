@@ -1,0 +1,32 @@
+<div class="row">
+    <div class="col-md-12">
+      <!-- <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+        <img src="/assets/styles/images/load.gif" />
+      </div> -->
+       <app-navigation></app-navigation>
+       <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+         <ol class="breadcrumb">
+           <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+           <li class="breadcrumb-item active" aria-current="page"><a href="/patient/patient-details">Patient</a></li>
+           <li class="breadcrumb-item active" aria-current="page"><a routerLink="/patient/show-patient-profile" [queryParams]="{PID:PID}" >Show Patient Profile</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Package Usage</li>
+         </ol>
+       </nav>
+     </div>
+    </div>
+    </div>
+<div class="d-flex justify-content-center">
+    <div class="col-6">
+        <header class="d-flex justify-content-between bg-info p-1 text-white">
+          <span>NAME: {{packageName}}</span><span>Total: {{TotalSessions}} </span><span> Availed : {{UsedSessions}}</span>
+        </header>
+        <div *ngFor="let data of packageData" class="px-1">
+            <div>Service Name: &nbsp;{{data.ServiceName}}</div>
+            <div>Scheduled Time: &nbsp;{{data.ConsultTime}}</div>
+            <div>HCP Name: &nbsp;{{data.DoctorName}}</div>
+            <div>Session: &nbsp;{{data.sessionNo}}</div>
+            <hr/>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+<form [formGroup]="form" >
+   <div class="card p-1">
+    <div>
+        <label>Policy Name<span class="text-red">*</span></label>
+        <ng-select 
+        [ngClass]="{
+            'is-invalid':submitted &&  form.controls['PolicyName'].errors
+          }"
+        formControlName="PolicyName"
+       >
+          <ng-option *ngFor="let user of policyDropdownData" [value]="user.key">{{user.label}}</ng-option>
+       </ng-select>
+       <div *ngIf="submitted && form.controls['PolicyName'].errors" class="invalid-feedback">
+        <div *ngIf="form.controls.PolicyName.errors.required">Policy Name  is required</div>
+
+    </div>
+       
+        <!-- <select  class="form-control">
+            <option value="user.key" *ngFor="let user of policyDropdownData">{{user.label}}</option>
+        </select> -->
+        </div>
+        <div>
+            <label>User Name<span class="text-red">*</span></label>
+           <ng-multiselect-dropdown
+           [ngClass]="{
+            'is-invalid':submitted &&  form.controls['User'].errors
+          }"
+            [settings]="dropdownSettings"
+           
+            formControlName="User"
+           
+            [data]="userDropdownData"
+            [value]="userDropdownData.keys">
+          </ng-multiselect-dropdown>
+          <div *ngIf="submitted && form.controls['User'].errors" class="invalid-feedback">
+            <div *ngIf="form.controls.User.errors.required">User Name  is required</div>
+    
+        </div>
+        </div>
+        <div>
+            <label>Branch<span class="text-red">*</span></label>
+            <ng-multiselect-dropdown
+            [ngClass]="{
+                'is-invalid':submitted &&  form.controls['Branch'].errors
+              }"
+            [settings]="dropdownSettings"
+           
+            formControlName="Branch"
+           
+            [data]="branchDropdownData"
+            [value]="branchDropdownData.keys">
+          </ng-multiselect-dropdown>
+          <div *ngIf="submitted && form.controls['Branch'].errors" class="invalid-feedback">
+            <div *ngIf="form.controls.Branch.errors.required">Branch Name  is required</div>
+    
+        </div>
+        </div>
+        <div class="d-flex justify-content-center ">
+            <button type="submit" class="btn btn-primary mt-2"(click)="submitData(form.value)">Submit</button>
+        </div>
+   </div>
+</form>

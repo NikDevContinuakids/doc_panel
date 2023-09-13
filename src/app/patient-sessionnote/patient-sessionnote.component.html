@@ -7,8 +7,9 @@
                 <form >
                     <dynamic-history-cards
                     *ngFor="let form of forms"
-                    [fields]="form">
-                  </dynamic-history-cards>
+                    [fields]="form"
+                    (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle"
+                    ></dynamic-history-cards>
             </form>
             </div>
         </div>

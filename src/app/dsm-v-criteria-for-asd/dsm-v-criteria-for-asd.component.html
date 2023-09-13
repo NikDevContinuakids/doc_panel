@@ -1,0 +1,185 @@
+
+<div *ngIf="showDSMV">
+    <form [formGroup]="form">
+        <table class="table-responsive" width="100%" cellpadding="0" cellspacing="0">
+            <thead>
+                <tr>
+                    <td>
+                        <table width="100% ">
+                            <tr>
+                                <td width="40%"><strong>&nbsp;Criteria</strong></td>
+                                <td width="20%"><strong> Yes/ No</strong></td>
+                                <td width="40%"><strong>Comment</strong></td>
+                            </tr>
+                        </table>
+                    </td>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td width="100%">
+                        <table width="100%" border="0" cellspacing="5" cellpadding="5">
+                            <tr>
+                                <td width="40%">Persistent deficit in social communication and social interaction across multiple contexts, as manifested by the following, Currently or by history.</td>
+
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="persistentDeficit"
+                                                value="Yes" name="persistentDeficit" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="persistentDeficit"
+                                                value="No" name="persistentDeficit" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="40%">
+                                    <textarea rows="4" formControlName="persistentDeficitComment" name="persistentDeficitComment"
+                                    class="form-control">
+
+                                    </textarea>
+                                   </td>
+                            </tr>
+                            <tr>
+                                <td width="40%">
+                                    Restricted, repetitive patterns of behavior, interests, or activities, as manifested by at least two of the following, currently or by history (examples are illustrative, not exhaustive; see text</td>
+
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="restrictedRepetitive"
+                                                value="Yes" name="restrictedRepetitive" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="restrictedRepetitive"
+                                                value="No" name="restrictedRepetitive" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="40%">
+                                    <textarea rows="4" formControlName="restrictedRepetitiveComment" name="restrictedRepetitiveComment"
+                                    class="form-control">
+
+                                    </textarea>
+                                   </td>
+                            </tr>
+                           
+                            <tr>
+                                <td width="40%">
+                                    Symptoms must be present in the early developmental period (but may not become fully manifest until social demands exceed limited capacities or may be masked by learned strategies in later life).</td>
+
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="symptomsMust"
+                                                value="Yes" name="symptomsMust" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="symptomsMust"
+                                                value="No" name="symptomsMust" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="40%">
+                                    <textarea rows="4" formControlName="symptomsMustComment" name="symptomsMustComment"
+                                    class="form-control">
+
+                                    </textarea>
+                                   </td>
+                            </tr>
+                           
+                            <tr>
+                                <td width="40%">
+                                Symptoms cause clinically significant impairment in social, occupational, or other important areas of current functioningE </td>
+
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="symptomsCause"
+                                                value="Yes" name="symptomsCause" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="symptomsCause"
+                                                value="No" name="symptomsCause" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="40%">
+                                    <textarea rows="4" formControlName="symptomsCauseComment" name="symptomsCauseComment"
+                                    class="form-control">
+
+                                    </textarea>
+                                   </td>
+                            </tr>
+                           
+                            <tr>
+                                <td width="40%">
+                                These disturbances are not better explained by intellectual disability (intellectual developmental disorder) or global developmental delay. Intellectual disability and autism spectrum disorder frequently co-occur; to make comorbid diagnoses of autism spectrum disorder and intellectual disability, social communication should be below that expected for general developmental level.                                </td>
+
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="theseDisturbances"
+                                                value="Yes" name="theseDisturbances" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="theseDisturbances"
+                                                value="No" name="theseDisturbances" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="40%">
+                                    <textarea rows="4" formControlName="theseDisturbancesComment" name="theseDisturbancesComment"
+                                    class="form-control">
+
+                                    </textarea>
+                                   </td>
+                            </tr>
+                           
+                           
+                           
+                          
+                           
+                           
+                          
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center ">
+            <button type="submit" class="btn btn-primary mt-2" (click)="SubmitData(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-secondary">
+          <th *ngFor="let column of columnData">{{column}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rowData">
+          <td *ngFor="let column of columnData">{{row[column]}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

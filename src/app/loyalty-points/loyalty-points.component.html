@@ -1,0 +1,38 @@
+<!-- <div class="row">
+  <div class="col-md-12">
+    <app-navigation></app-navigation>
+    <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Patient</li>
+          <li class="breadcrumb-item active" aria-current="page">Loyalty Points</li>
+        </ol>
+      </nav>
+  </div>
+  </div>
+</div> -->
+<!-- <input  type="text"value={{checkDate}}>
+<input class="col-sm-1" (change)="change2($event)" style="visibility: hidden; margin-left: -80px;" type="date" #datePicker>
+<i (click)="datePicker.showPicker()" class="bi bi-calendar-date"></i> -->
+
+<div  class="table-responsive">
+  <table class="table table-bordered textwrap mb-0">
+     <thead>
+      <tr class="table-dark">
+          <th class="border border-1 p-1 m-1" *ngFor="let columnName of columnData">
+            {{columnName.headername}}
+          </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr *ngFor = "let data of rowData">
+        <!-- <td *ngFor="let columnName of columnData;">{{data.columnName}}</td> -->
+        <td>{{data.date}}</td>
+        <td>{{data.item}}</td>
+        <td>{{data.points}}</td>
+        <td>{{data.status}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

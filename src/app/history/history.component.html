@@ -1,20 +1,33 @@
-<!-- <div class="row mt-12">
-  <div class="col-1"></div>
-  <div class="col-10">
-    <div class="card h-100">
-      <div class="card-body">
-        <h5 class="card-title">History</h5>
-        <dynamic-history-cards
-          *ngFor="let form of forms"
-          [fields]="form"
-          (openModals)="openModal($event)"
-        >
-        </dynamic-history-cards>
+<div
+  class="modal fade"
+  id="dynamicCompModal"
+  tabindex="-1"
+  aria-labelledby="dynamicCompModalLabel"
+  aria-hidden="true"
+  #dynamicCompModal
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <!-- {{ headerName }} -->
+        </h5>
+        <button
+          id="closebuttonl"
+          type="button"
+          #closebuttonl
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        
+        <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
       </div>
     </div>
   </div>
-  <div class="col-1"></div>
-</div> -->
+</div>
 
 <div class="row mt-12">
   <div class="col-12">

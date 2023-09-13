@@ -16,11 +16,47 @@
     </div>
     <div class="col-1"></div>
 </div> -->
-
+<div *ngIf="page6">
+  <div class="d-flex justify-content-between">
+    <a (click)="previous()" class="mt-1"><i _ngcontent-det-c163=""
+    class="bi bi-arrow-left-circle-fill"
+    style="font-size: 18px; color: #0d6efd;"></i></a>
+      <button class="btn-primary " (click)="next()">Next</button>
+</div>
+<h6>
+  Speech Development History
+</h6>
 <dynamic-form-builder
-  *ngFor="let form of forms"
-  [fields]="form"
-  (onSubmit)="SubmitData($event)"
-  [submitButtonTitle]="submitButtonTitle"
+*ngFor="let form of forms"
+[fields]="form"
+(onSubmit)="SubmitData($event)"
+[submitButtonTitle]="submitButtonTitle"
 >
 </dynamic-form-builder>
+<div class="d-flex justify-content-between">
+  <a (click)="previous()" class="mt-1"><i _ngcontent-det-c163=""
+  class="bi bi-arrow-left-circle-fill"
+  style="font-size: 18px; color: #0d6efd;"></i></a>
+    <button class="btn-primary " (click)="next()">Next</button>
+</div>
+<div class="table-responsive">
+  <table class="table table-bordered textwrap mb-0">
+    <thead>
+      <tr class="table-secondary">
+        <th *ngFor="let column of columnData">{{column}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of rowData">
+        <td *ngFor="let column of columnData">{{row[column]}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+<div *ngIf="page5">
+  <app-patient-developmental-history></app-patient-developmental-history>
+</div>
+<div *ngIf="page7">
+  <app-socialhistory></app-socialhistory>
+</div>

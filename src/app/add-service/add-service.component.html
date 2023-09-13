@@ -1,52 +1,252 @@
-<div class="tab-content-new">
-    <ul class="nav nav-tabs">
-        <li class="nav-item">
-            <a class="nav-link active" id="about-tab" data-bs-toggle="tab"
-                data-bs-target="#about-tab-pane" type="button" role="tab"
-                aria-controls="about-tab-pane" aria-selected="true">ABOUT</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" id="pre-tab" data-bs-toggle="tab"
-                data-bs-target="#pre-tab-pane" type="button" role="tab"
-                aria-controls="pre-tab-pane" aria-selected="false">PRE-TREATMENT</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" id="post-tab" data-bs-toggle="tab"
-                data-bs-target="#post-tab-pane" type="button" role="tab"
-                aria-controls="post-tab-pane" aria-selected="false">POST-TREATMENT</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" id="images-tab" data-bs-toggle="tab"
-                data-bs-target="#images-tab-pane" type="button" role="tab"
-                aria-controls="images-tab-pane" aria-selected="false">IMAGES</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" id="videos-tab" data-bs-toggle="tab"
-                data-bs-target="#videos-tab-pane" type="button" role="tab"
-                aria-controls="videos-tab-pane" aria-selected="false">VIDEOS</a>
-        </li>
-    </ul>
-    <div class="tab-content border" id="myTabContent">
-        <div class="tab-pane fade show active" id="about-tab-pane" role="tabpanel"
-            aria-labelledby="about-tab" tabindex="0">
 
-            <app-about></app-about>            
-        </div>
-        <div class="tab-pane fade show" id="pre-tab-pane" role="tabpanel"
-            aria-labelledby="pre-tab" tabindex="0">
-            <app-pre-treatment></app-pre-treatment>
-        </div>
-        <div class="tab-pane fade show" id="post-tab-pane" role="tabpanel"
-            aria-labelledby="post-tab" tabindex="0">
-            <app-post-treatment></app-post-treatment>
-        </div>
-        <div class="tab-pane fade show" id="images-tab-pane" role="tabpanel"
-            aria-labelledby="images-tab" tabindex="0">
-            <app-images></app-images>
-        </div>
-        <div class="tab-pane fade show" id="videos-tab-pane" role="tabpanel"
-            aria-labelledby="videos-tab" tabindex="0">
-            <app-videos></app-videos>
-        </div>
-    </div>
-</div>             
+
+<!-- <div class="d-flex justify-content-center ">
+    <button class="btn btn-outline-primary" (click)="SubmitData()">Submit</button>
+</div> -->
+
+<form [formGroup]="formGlobal" (ngSubmit)="SubmitData(formGlobal.value)" >
+  <div class="card p-1">
+      <div class="tab-content-new">
+          <ul class="nav nav-tabs">
+             <li class="nav-item">
+                 <a class="nav-link active" id="about-tab" data-bs-toggle="tab"
+                     data-bs-target="#about-tab-pane" type="button" role="tab"
+                     aria-controls="about-tab-pane" aria-selected="true">ABOUT</a>
+             </li>
+             <li class="nav-item">
+                 <a class="nav-link" id="pre-tab" data-bs-toggle="tab"
+                     data-bs-target="#pre-tab-pane" type="button" role="tab"
+                     aria-controls="pre-tab-pane" aria-selected="false">PRE-TREATMENT</a>
+             </li>
+             <li class="nav-item">
+                 <a class="nav-link" id="post-tab" data-bs-toggle="tab"
+                     data-bs-target="#post-tab-pane" type="button" role="tab"
+                     aria-controls="post-tab-pane" aria-selected="false">POST-TREATMENT</a>
+             </li>
+             <li class="nav-item">
+                 <a class="nav-link" id="images-tab" data-bs-toggle="tab"
+                     data-bs-target="#images-tab-pane" type="button" role="tab"
+                     aria-controls="images-tab-pane" aria-selected="false">IMAGES</a>
+             </li>
+             <li class="nav-item">
+                 <a class="nav-link" id="videos-tab" data-bs-toggle="tab"
+                     data-bs-target="#videos-tab-pane" type="button" role="tab"
+                     aria-controls="videos-tab-pane" aria-selected="false">VIDEOS</a>
+             </li>
+         </ul>
+
+
+
+         <div class="tab-content boaboutrder" id="myTabContent">
+
+             <!-- About form -->
+             <div class="tab-pane fade show active" id="about-tab-pane" role="tabpanel"
+                 aria-labelledby="about-tab" tabindex="0">
+
+                  <!-- <form [formGroup]="form">
+                     <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (change)="onFileChange($event)"  ngDefaultControl name="about" formControlName={ABOUT,HELLO,ABOUT2}
+                     [submitButtonTitle]="submitButtonTitle">
+                     </dynamic-form-builder>
+                  </form>     -->
+
+                  <!-- <form [formGroup]="form" [submitButtonTitle]="submitButtonTitle" > -->
+                     <!-- <button type="button" class=" btn btn-outline-primary float-middle btn-sm" >
+                         <i class="bi bi-plus-lg"></i>Add
+                        </button> -->
+
+                         <!-- &nbsp; -->
+
+                         <!-- <dynamic-form-builder *ngFor="let form of forms" [fields]="form" ngDefaultControl name="about" formControlName="about">
+
+                         </dynamic-form-builder> -->
+                         <span class="p-0 m-0">(Note*)
+                        </span>
+                        <br>
+                        <span>1.File size less than 1 MB
+                          </span>
+                          <br>
+                          <span>2. Aspect Ratio 1:1 (h:w)</span>
+                        <div class="form-inline d-flex  justify-content-between">
+                        <div>
+                            <input type="file" class="col-sm-4 pt-4" name="filectrl"
+                            formControlName="filectrl" (change)="uploadFile($event)"
+                            [ngClass]="{
+                               'is-invalid': submitted &&  formGlobal.controls['filectrl'].errors
+                             }"
+                            >
+                            <div *ngIf="submitted && formGlobal.controls['filectrl'].errors" class="invalid-feedback">
+                               <div *ngIf="formGlobal.controls.filectrl.errors.required">File  is required</div>
+                 
+                           </div>
+                        </div>
+                         <span class="col-sm-4">
+                          <label for="serviceId">Services<span class="text-red">*</span></label>
+                          <select name="serviceId" id="serviceId" formControlName="serviceId" class="form-select" [ngClass]="{
+                           'is-invalid': submitted &&  formGlobal.controls['serviceId'].errors
+                         }">
+                         <option value="" disabled selected hidden>--Select--</option>
+                         <option *ngFor="let data of forms5" [value]="data.key">{{data.label}}</option>
+
+                          </select>
+                         </span>
+                        </div>
+
+                        <!-- <span class="col-sm-4">
+                         <label for="branch">Branch</label>
+                         <select name="Branch" id="Branch" formControlName="Branch" class="form-select" [ngClass]="{
+                            'is-invalid': submitted &&  formGlobal.controls['Branch'].errors
+                          }">
+                        <option value="" disabled selected hidden>Please Select</option>
+                        <option *ngFor="let data of forms4" [value]="data.key">{{data.label}}</option>
+
+                         </select>
+                        </span> -->
+                         <div class="form-inline d-flex  justify-content-between">
+                            <span class="column pr-1">
+                             <label for="fee">Fee<span class="text-red">*</span></label>
+                             <input  type="text" id="fee" class="form-control" name="fee" formControlName="fee" [ngClass]="{
+                                'is-invalid': submitted &&  formGlobal.controls['fee'].errors
+                              }">
+                              <div class="text-red" *ngIf="formGlobal.controls['fee'].hasError('pattern')">Enter a valid number</div>
+                            </span>
+                             <span class="column px-1">
+                                 <label for="duration">Duration<span class="text-red">*</span></label>
+                             <input  type="text" id="duration" class="form-control" name="duration" formControlName="duration"  [ngClass]="{
+                                'is-invalid': submitted &&  formGlobal.controls['duration'].errors
+                              }">
+                              <div class="text-red" *ngIf="formGlobal.controls['duration'].hasError('pattern')">Enter a valid number</div>
+                             </span>
+                             <span class="column pl-1">
+                                 <label  for="bonus">Loyality Bonus</label>
+                             <input  type="text" id="bonus" class="form-control" name="bonus" formControlName="bonus"
+                              [ngClass]="{
+                                'is-invalid':formGlobal.controls['bonus'].errors
+                              }">
+                             </span>
+                         </div>
+                         <div>
+                             <label  for="suitedFor">Best Suited For</label>
+                             <input  type="text" id="suitedFor" class="form-control" name="suitedFor" formControlName="suitedFor">
+                         </div>
+                         <div class="column">
+                             <label for="categories">Categories</label>
+                             <input  type="text" id="categories" class="form-control" name="categories" formControlName="categories">
+                             <!-- <select name="categories" class="form-control" id="categories" formControlName="categories">
+                                 <option value="Category1">Category1</option>
+                                 <option value="Category2">Category2</option>
+                                 <option value="Category3">Category3</option>
+                             </select> -->
+                         </div>
+                         <div>
+                             <label  for="serviceOptions">Service Options</label>
+                             <input  type="text" id="serviceOptions" class="form-control" name="serviceOptions" formControlName="serviceOptions">
+                         </div>
+                     <!-- </form> -->
+             </div>
+
+
+             <!-- Pre form -->
+             <div class="tab-pane fade show" id="pre-tab-pane" role="tabpanel"
+                 aria-labelledby="pre-tab" tabindex="0">
+
+                 <div class="mb-1">
+                     <!-- <form [formGroup]="form2" > -->
+                         <button  (click)="addForm()" type="button" class="btn btn-outline-primary float-middle btn-sm mb-2" >
+                             <i class="bi bi-plus-lg"></i>Add
+                         </button>
+                         <div class="row" *ngFor="let PreTreatmentForm of getPreTreatmentFormControls(); let i = index">
+
+                             <div class="col-11 mb-1">
+                                 <!-- <dynamic-form-builder [submitButtonTitle]="submitButtonTitle" *ngFor="let form of PreTreatmentForms" [fields]="form" ngDefaultControl  [formControl]="PreTreatmentForm">
+
+                                 </dynamic-form-builder> -->
+                                 <input  type="text" id="PreTreatmentForm" class="form-control" name="PreTreatmentForm" ngDefaultControl [formControl]="PreTreatmentForm">
+
+                             </div>
+                             <div class="col-1 mt-1">
+                                 <button  (click)="removeForm(i)"><i class="bi bi-trash"></i></button>
+                             </div>
+                         </div>
+                     <!-- </form> -->
+                 </div>
+             </div>
+
+
+             <!-- Post form -->
+             <div class="tab-pane fade show" id="post-tab-pane" role="tabpanel"
+                 aria-labelledby="post-tab" tabindex="0">
+                 <!-- <app-post-treatment></app-post-treatment> -->
+                 <div class="mb-1">
+                     <!-- <form [formGroup]="formPost"> -->
+                         <button  (click)="addPostForm()" type="button" class=" btn btn-outline-primary float-middle btn-sm mb-2" >
+                             <i class="bi bi-plus-lg"></i>Add
+                         </button>
+                         <div class="row " *ngFor="let PostTreatmentForm of getPostTreatmentFormControls(); let i = index">
+
+                             <div class="col-11 mb-1">
+                                 <!-- <dynamic-form-builder *ngFor="let form of PostTreatmentForms" [fields]="form" ngDefaultControl  [formControl]="postTreatmentForm">
+
+                                 </dynamic-form-builder> -->
+                                 <input  type="text" id="PostTreatmentForm" class="form-control" name="PostTreatmentForm" ngDefaultControl [formControl]="PostTreatmentForm">
+
+                             </div>
+                             <div class="col-1 mt-1">
+                                 <button  (click)="removePostForm(i)"><i class="bi bi-trash"></i></button>
+                             </div>
+                         </div>
+                     <!-- </form> -->
+                 </div>
+
+
+
+
+             </div>
+
+
+             <!-- Image form -->
+             <div class="tab-pane fade show" id="images-tab-pane" role="tabpanel"
+                 aria-labelledby="images-tab" tabindex="0">
+                 <!-- <app-images></app-images>uploadFile2(user1.value) -->
+                 <div class="mb-2">
+
+                  <!-- <form [formGroup]="formdata2" > -->
+                      <input #user1 hidden type="file" #uploader   (change)="uploadFile($event); uploadFile2(user1.value)"  name="image" formControlName="image" />
+                      <!-- (input) = " user2.value = user1.value " -->
+                      <button type="button" (click)="uploader.click()" class="btn btn-outline-primary btn-sm" >
+                          <i class="bi bi-plus"></i> Add
+                      </button>
+                      &nbsp;
+                      <button type="button" class="btn btn-outline-secondary btn-sm">
+                          <i class="bi bi-save mr-1"></i> SIZE < 1 MB AND ASPECT RATIO 1:1(H:W)
+                      </button>
+                      <input #user2 type="text" value ="{{splits}}" placeholder="Photos not avilable." class="form-control mt-2" name="image" formControlName="image" readonly>
+                      <!-- (input) = " user1.value = user2.value " -->
+                  <!-- </form> -->
+
+                 </div>
+             </div>
+
+            <!-- Videos form -->
+             <div class="tab-pane fade show" id="videos-tab-pane" role="tabpanel"
+                 aria-labelledby="videos-tab" tabindex="0">
+                 <!-- <app-videos></app-videos> -->
+                  <div class="mb-2">
+                     <!-- <form [formGroup]="formdata" > -->
+                            <!-- <dynamic-form-builder *ngFor="let form of videoForms" [fields]="form" ngDefaultControl name="video" formControlName="video">
+                            </dynamic-form-builder>                      -->
+                     <!-- </form> -->
+                     <input  type="text" id="video" class="form-control" name="video" formControlName="video">
+
+                  </div>
+             </div>
+         </div>
+     </div>
+     <div class="d-flex justify-content-center ">
+      <button type="submit" class="btn btn-outline-primary">Submit</button>
+  </div>
+  </div>
+
+  <!-- <div class="d-flex justify-content-center ">
+      <button class="btn btn-outline-primary" (click)="SubmitData()">Submit</button>
+  </div> -->
+</form>

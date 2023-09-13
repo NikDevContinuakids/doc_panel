@@ -1,0 +1,836 @@
+<div *ngIf="showckfu">
+  <form [formGroup]="form">
+    <table class="table-responsive"  width="100%" cellpadding="0" cellspacing="0">
+      <!-- <thead>
+        <tr>
+          <td>
+            <table width="100% ">
+              <tr>
+                <td width="20%"><strong>&nbsp;Question</strong></td>
+                <td width="20%"><strong>&nbsp;0-25%<br>
+                    (kabhi kabhi)= 1
+                    </strong></td>
+                <td width="20%"><strong>&nbsp;26-50% <br>
+                    (aksar) = 2
+                    </strong></td>
+                <td width="20%"><strong>&nbsp;51-75% <br>
+                    (zyaada baar)=3
+                    </strong></td>
+                <td width="20%"><strong>&nbsp;76-100% <br>
+                   (hamesha) = 4
+                    </strong></td>
+              </tr>
+            </table>
+          </td>
+  
+        </tr>
+      </thead> -->
+      <tbody>
+  
+        <tr>
+          <td width="100%">
+           1. Non contextual blabbering present
+          </td>
+        </tr>
+     <tr>
+      <td>
+        <table>
+          <tr>
+            <td width="25%"><input formControlName="question1" name="question1" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+            <td width="25%"><input formControlName="question1" name="question1" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+            <td width="25%"><input formControlName="question1" name="question1" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+            <td width="25%"><input formControlName="question1" name="question1" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+          </tr>
+        </table>
+      </td>
+     </tr>
+    <br>
+        <tr>
+          <td width="100%">
+            2. Pica present/ mouthing present
+          </td>
+        </tr>
+     <tr>
+      <td>
+        <table>
+          <tr>
+            <td width="25%"><input formControlName="question2" name="question2" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+            <td width="25%"><input formControlName="question2" name="question2" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+            <td width="25%"><input formControlName="question2" name="question2" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+            <td width="25%"><input formControlName="question2" name="question2" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+          </tr>
+        </table>
+      </td>
+     </tr>
+  <br>
+     <tr>
+      <td width="100%">
+        3. Response to sound present but not to name
+      </td>
+    </tr>
+  <tr>
+  <td>
+    <table>
+      <tr>
+        <td width="25%"><input formControlName="question3" name="question3" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question3" name="question3" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question3" name="question3" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question3" name="question3" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+      </tr>
+    </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   4. Indicate potty needs
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question4" name="question4" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question4" name="question4" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question4" name="question4" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question4" name="question4" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   5. Gives attention where others look/listen
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question5" name="question5" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question5" name="question5" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question5" name="question5" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question5" name="question5" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+    6. Indicate urine needs
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question6" name="question6" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question6" name="question6" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question6" name="question6" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question6" name="question6" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   7. Walks between people who are talking
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question7" name="question7" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question7" name="question7" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question7" name="question7" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question7" name="question7" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   8. Sleep Problems initiation/ continuation
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question8" name="question8" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question8" name="question8" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question8" name="question8" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question8" name="question8" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   9. Does Not Understand tone/facial expression
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question9" name="question9" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question9" name="question9" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question9" name="question9" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question9" name="question9" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   10. Overtly sensitive to weird sounds
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question10" name="question10" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question10" name="question10" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question10" name="question10" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question10" name="question10" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+    11. Is not imaginative, bad at pretending
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question11" name="question11" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question11" name="question11" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question11" name="question11" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question11" name="question11" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   12.Overtly sensitive to textures
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+        <td width="25%"><input formControlName="question12" name="question12" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question12" name="question12" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question12" name="question12" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question12" name="question12" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   13. Overtly sensitive to smell
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+        <td width="25%"><input formControlName="question13" name="question13" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question13" name="question13" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question13" name="question13" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question13" name="question13" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   14. Toe walking present
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question14" name="question14" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question14" name="question14" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question14" name="question14" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question14" name="question14" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   15. Not able to communicate feelings
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+        <td width="25%"><input formControlName="question15" name="question15" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question15" name="question15" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question15" name="question15" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question15" name="question15" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+  16.  Avoids or unusual eye contact
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question16" name="question16" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question16" name="question16" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question16" name="question16" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question16" name="question16" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   17. Likes shadows, sideward lookin
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+        <td width="25%"><input formControlName="question17" name="question17" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question17" name="question17" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question17" name="question17" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question17" name="question17" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   18. Not able to imitate others actions
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question18" name="question18" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question18" name="question18" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question18" name="question18" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question18" name="question18" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   19. Does not play properly with children of same age
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+        <td width="25%"><input formControlName="question19" name="question19" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question19" name="question19" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question19" name="question19" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question19" name="question19" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   20. Does not offer comfort to others when they are sad
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question20" name="question20" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question20" name="question20" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question20" name="question20" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question20" name="question20" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   21. Difficulty relating to adults
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question21" name="question21" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question21" name="question21" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question21" name="question21" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question21" name="question21" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   22. Difficulty relating to peers
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question22" name="question22" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question22" name="question22" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question22" name="question22" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question22" name="question22" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+  23. Does not respond appropriately to others moods
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+        <td width="25%"><input formControlName="question23" name="question23" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question23" name="question23" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question23" name="question23" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question23" name="question23" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   24. Wanders aimlessly between activities
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question24" name="question24" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question24" name="question24" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question24" name="question24" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question24" name="question24" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   25. Too silly or laughs inappropriately
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question25" name="question25" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question25" name="question25" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question25" name="question25" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question25" name="question25" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+  26. Difficulty answering questions directly
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question26" name="question26" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question26" name="question26" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question26" name="question26" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question26" name="question26" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   27. Talks with unusual tone of voice
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question27" name="question27" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question27" name="question27" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question27" name="question27" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question27" name="question27" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   28. Emotionally distant, doesn’t show feelings
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question28" name="question28" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question28" name="question28" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question28" name="question28" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question28" name="question28" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+  29. Moving in circles present
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question29" name="question29" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question29" name="question29" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question29" name="question29" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question29" name="question29" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   30. Seems more fidgety in social situations
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question30" name="question30" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question30" name="question30" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question30" name="question30" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question30" name="question30" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   31. Would rather be alone than with others
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question31" name="question31" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question31" name="question31" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question31" name="question31" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question31" name="question31" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   32. Likes parallel play, than group play
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question32" name="question32" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question32" name="question32" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question32" name="question32" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question32" name="question32" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   33. Avoids starting social interactions with others
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question33" name="question33" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question33" name="question33" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question33" name="question33" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question33" name="question33" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   34. Stares or gazes off into space
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question34" name="question34" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question34" name="question34" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question34" name="question34" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question34" name="question34" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   35. Feeding/ chewing is a concern
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question35" name="question35" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question35" name="question35" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question35" name="question35" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question35" name="question35" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   36. Hyperactivity present
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question36" name="question36" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question36" name="question36" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question36" name="question36" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question36" name="question36" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   37. Behaves in ways that seem strange/bizarre
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question37" name="question37" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question37" name="question37" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question37" name="question37" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question37" name="question37" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   38. Shows unusual sensory interests
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question38" name="question38" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question38" name="question38" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question38" name="question38" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question38" name="question38" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   39. Thinks or talks about same thing repeatedly
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question39" name="question39" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question39" name="question39" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question39" name="question39" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question39" name="question39" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   40. Has an unusually narrow range of interests
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question40" name="question40" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question40" name="question40" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question40" name="question40" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question40" name="question40" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   41. Does extremely well at few tasks
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+         <td width="25%"><input formControlName="question41" name="question41" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question41" name="question41" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question41" name="question41" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question41" name="question41" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   42. Has repetitive odd behaviours
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question42" name="question42" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question42" name="question42" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question42" name="question42" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question42" name="question42" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+  43. Dislikes being held/cuddled
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question43" name="question43" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+        <td width="25%"><input formControlName="question43" name="question43" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+        <td width="25%"><input formControlName="question43" name="question43" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+        <td width="25%"><input formControlName="question43" name="question43" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  <br>
+  <tr>
+  <td width="100%">
+   44. Doesn’t respond to No or Stop
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <table>
+  <tr>
+    <td width="25%"><input formControlName="question44" name="question44" value="1" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="0-25%">0-25%</label></td>
+    <td width="25%"><input formControlName="question44" name="question44" value="2" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="26-50%">26-50%</label></td>
+    <td width="25%"><input formControlName="question44" name="question44" value="3" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="51-75%">51-75%</label></td>
+    <td width="25%"><input formControlName="question44" name="question44" value="4" class="form-check-input" type="radio">&nbsp;&nbsp;<label for="76-100%">76-100%</label></td>
+  </tr>
+  </table>
+  </td>
+  </tr>
+  
+  
+      </tbody>
+    </table>
+     <div class="d-flex justify-content-center ">
+              <button type="submit" class="btn btn-primary mt-2"(click)="SubmitData(form.value)">Submit</button>
+          </div>
+  </form>
+</div>
+<div *ngIf="!showckfu">
+  <div *ngIf="!score">
+    <h3 class="text-center">Please Fill the Assessment First.</h3>
+</div >
+  <h4 *ngIf="score">As per the parent reporting and responses to the CK-Follow Up Scale score : <h2 style="font-size: 50px; text-align:center;">{{score}}</h2></h4>
+
+</div>

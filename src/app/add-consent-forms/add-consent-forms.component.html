@@ -1,16 +1,31 @@
-<div class="row mt-12">
-    <div class="col-1"></div>
-    <div class="col-10">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">Add Consent Forms</h5>
-                <form >
-                    <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (change)="onFileChange($event)"
-                        (onSubmit)="SubmitData($event)" [submitButtonTitle]="submitButtonTitle">
-                    </dynamic-form-builder>
-                </form>
-            </div>
-        </div>
+<div class="row">
+    <div class="col-md-12">
+        <app-navigation></app-navigation>
+        <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a href="/patient/patient-details">Patient</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a routerLink="/patient/show-patient-profile" [queryParams]="{PID:PID}">Show Patient Profile</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Add Consent</li>
+          </ol>
+        </nav>
     </div>
-    <div class="col-1"></div>
-</div>
+  </div>
+  </div>
+  <div class="row mt-12">
+      <div class="col-1"></div>
+      <div class="col-10">
+          <div class="card h-100">
+              <div class="card-body">
+                  <h5 class="card-title">Add Consent Forms</h5>
+                  <form >
+                      <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (change)="onFileChange($event)"
+                          (onSubmit)="SubmitData($event)" [submitButtonTitle]="submitButtonTitle">
+                      </dynamic-form-builder>
+                  </form>
+              </div>
+          </div>
+      </div>
+      <div class="col-1"></div>
+  </div>

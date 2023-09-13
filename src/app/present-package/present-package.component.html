@@ -1,0 +1,33 @@
+<div class="row">
+  <div class="col-md-12">
+    <!-- <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div> -->
+     <app-navigation></app-navigation>
+     <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+         <li class="breadcrumb-item active" aria-current="page"><a href="/patient/patient-details">Patient</a></li>
+         <li class="breadcrumb-item active" aria-current="page"><a routerLink="/patient/show-patient-profile" [queryParams]="{PID:PID}">Show Patient Profile</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Present Package</li>
+       </ol>
+     </nav>
+   </div>
+  </div>
+  </div>
+
+<div class="row-cols-1 row-cols-md-1 g-4">
+  <div  class="card mb-2" *ngFor = "let data of form; let i=index">
+    <div class="card-body">
+      <h6 class="mb-0">
+        <a class="btn btn-outline-primary float-end" (click)="getPackageDetails(i)" routerLink="/patient/add-package" [queryParams]="{Id: data.Id}">Select</a>
+        <strong>Package Name:</strong> {{data.name}} &nbsp;&nbsp;&nbsp;&nbsp; <br><br>
+        <strong>Total Sessions:</strong> {{data.sessions}}  <br><br>
+        <strong>Package Type:</strong> {{data.type}} <br><br>
+        <strong>Price:</strong> {{data.price}} &nbsp;&nbsp;
+        <strong>Validity:</strong> {{data.Validity}} Month(s)
+    </h6>
+  </div>
+</div>
+</div>

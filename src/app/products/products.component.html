@@ -18,25 +18,35 @@
 </div>
 <!-- end modal -->
 
+
+
 <div class="table-responsive">
+   <div class="d-flex justify-content-between">
+    <div class="col-sm-3">
+        <!-- <input id="search" class="form-control" [(ngModel)]="filterString" (ngModelChange)="getTableFields()" /> -->
+        <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString"/>
+
+    </div>
+   <div class="col-sm-3">
     <button type="button" (click)="openModal('Product','')" data-bs-toggle="modal"
-                        data-bs-target="#dynamicProductModal" class="btn btn-outline-primary float-end btn-sm">
-                        <i class="bi bi-plus-lg"></i>Add
-                    </button>
+    data-bs-target="#dynamicProductModal" class="btn btn-secondary float-end btn-sm mb-2">
+    <i class="bi bi-plus-lg"></i> Add Product
+</button>
+   </div>
+   </div>
     <table class="table table-bordered textwrap mb-0">
         <thead>
-            <tr class="table-info">
+            <tr class="table-dark">
                 <th scope="col" *ngFor="let columnName of columnData">
                     {{columnName}}
                 </th>
                 <th>
-                    view
-                    
+                    Action
                 </th>
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let rowName of rowData">
+            <tr *ngFor="let rowName of rowData | filter:filterString">
                 <td *ngFor="let columnName of columnData; let ind = index;">{{rowName[columnName]}}</td>
                 <td>
                     <a id="btnEdit" class="text-primary" data-toggle="tooltip" title="Edit" (click)="openModal('Product', rowName.Id)" data-bs-toggle="modal" data-bs-target="#dynamicProductModal">

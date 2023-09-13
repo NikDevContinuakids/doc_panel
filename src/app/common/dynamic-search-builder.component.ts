@@ -1,4 +1,4 @@
-import {
+ import {
   Component,
   DebugElement,
   EventEmitter,
@@ -17,28 +17,31 @@ import { BehaviorSubject } from 'rxjs';
       class="form-horizontal"
     >
       <div class="col-12">
-        <div class="card mb-4 rounded-3 shadow-sm p-0">
-          <div class="card-header py-3 bg-light">
+        <div class="card mb-2 rounded-3 shadow-sm p-0">
+          <div class="card-header py-1 bg-light">
             <h6
               class="my-0 fw-normal arrowicons"
               data-bs-toggle="collapse"
               data-bs-target="#collapseSearchbox"
               aria-expanded="false"
               aria-controls="collapseSearchbox"
+              style="cursor: pointer;"
             >
               Search
             </h6>
           </div>
-          <div class="card-body collapse" id="collapseSearchbox">
+          <div class="card-body py-1 collapse" id="collapseSearchbox">
             <div class="row">
-              <div *ngFor="let field of fields" class="mb-3 col-md-2">
+              <div *ngFor="let field of fields" class="col-md-2">
                 <field-builder [field]="field" [form]="form"></field-builder>
               </div>
-            </div>
-            <hr />
-            <div class="col-12 text-end">
-              <button type="submit" class="btn btn-primary me-2">Search</button>
-              <button type="Reset" class="btn btn-danger">Reset</button>
+
+              <div class="col-md-2 mt-1">
+                <div class="searchbuttons">
+                  <button type="submit" class="btn btn-primary me-2">Search</button>
+                  <button type="Reset" class="btn btn-danger">Reset</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -55,7 +58,6 @@ export class DynamicSearchBuilderComponent {
   constructor() {}
 
   ngOnInit() {
-    debugger;
     const fieldsCtrls = {};
     for (const f of this.fields) {
       if (f.type !== 'checkbox') {

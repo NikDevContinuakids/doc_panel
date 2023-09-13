@@ -12,8 +12,8 @@ export class SessionNoteService {
   public getSessionNoteFormbox():any{
     return this.apiServie.get(SessionNote.API.getSessionNoteFormbox);
   }
-  public getAddSessionNotesForm():any{
-    return this.apiServie.get(SessionNote.API.getAddSessionNotesForm);
+  public getAddSessionNotesForm(data):any{
+    return this.apiServie.post(SessionNote.API.getAddSessionNotesForm,data);
   }
 
   public submitSessionNotesForm(data:any):any{

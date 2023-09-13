@@ -3,7 +3,7 @@ import { Component, Input } from "@angular/core";
 @Component({
   selector: "checkboxCon",
   template: `
-    <div [formGroup]="form">
+    <form [formGroup]="form">
       <div [formGroupName]="field.name">
         <div *ngFor="let opt of field.options" class="form-check form-check-inline">
           <label class="form-check-label">
@@ -18,7 +18,7 @@ import { Component, Input } from "@angular/core";
           </label>
         </div>
       </div>
-    </div>
+    </form>
   `,
 })
 export class CheckboxComponent {

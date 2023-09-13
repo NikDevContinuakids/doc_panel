@@ -1,26 +1,150 @@
-<!-- <div class="row mt-12">
-    <div class="col-1"></div>
-    <div class="col-10">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">{{title}}</h5>
-                <form >
-                    <dynamic-form-builder
-                    *ngFor="let form of forms"
-                    [fields]="form"
-                    (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle">
-                  </dynamic-form-builder>
-            </form>
-            </div>
-        </div>
-    </div>
-    <div class="col-1"></div>
-</div> -->
 
+<div *ngIf="malinIntelligence">
+    <form [formGroup]="form">
+        <table class="table-responsive" width="100%" cellpadding="0" cellspacing="0">
+            <thead>
+                <tr>
+                    <td>
+                        <table width="100% ">
+                            <tr>
+                                <td width="25%"><strong>&nbsp;Verbal Quotient</strong></td>
+                                <td width="25%"><strong>Scores</strong></td>
+                                <td width="25%"><strong>Performance Quotient</strong></td>
+                                <td width="25%"><strong>Scores</strong></td>
+                            </tr>
+                        </table>
+                    </td>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td width="100%">
+                        <table width="100%" border="0" cellspacing="5" cellpadding="5">
+                            <tr>
+                                <td width="25%">Information Test</td>
+
+                                <td width="25%"><input formControlName="informationTestScores" name="informationTestScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%">Picture Completion Test</td>
+                                <td width="25%"><input formControlName="pictureCompletionTestScores" name="pictureCompletionTestScores"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%">General Comprehension Test</td>
+
+                                <td width="25%"><input formControlName="generalComprehensionTestScores" name="generalComprehensionTestScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%">Block Design Test</td>
+                                <td width="25%"><input formControlName="blockDesignTestScores" name="blockDesignTestScores"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%">Arithmetic Test</td>
+
+                                <td width="25%"><input formControlName="arithmeticTestScores" name="arithmeticTestScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%">Object Assembly Test</td>
+                                <td width="25%"><input formControlName="objectAssemblyTestScores" name="objectAssemblyTestScores"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                           
+                            <tr>
+                                <td width="25%">Vocabulary Test.</td>
+
+                                <td width="25%"><input formControlName="vocabularyTestScores" name="vocabularyTestScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%">Maze Test</td>
+                                <td width="25%"><input formControlName="mazeTestScores" name="mazeTestScores"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                           
+                            <tr>
+                                <td width="25%">Analogies and Similarities Test</td>
+
+                                <td width="25%"><input formControlName="analogiesAndSimilaritiesTestScores" name="analogiesAndSimilaritiesTestScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%">Coding</td>
+                                <td width="25%"><input formControlName="codingScores" name="codingScores"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%">VQ</td>
+                                <td width="25%"><input formControlName="VQ" name="VQ"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%">PQ</td>
+                                <td width="25%"><input formControlName="PQ" name="PQ"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>   
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                  <td>
+                    <table  width="100%" border="0" cellspacing="5" cellpadding="5">
+                      <tr>
+                        <td width="25%">Full Scale IQ</td>
+
+                        <td width="75%">
+                          <textarea  formControlName="fullScaleIQ" name="fullScaleIQ"
+                          class="form-control">
+
+                          </textarea >
+                          
+                        </td>
+                      </tr>      
+                      <tr>
+                        <td width="25%">Comment / Remarks</td>
+
+                        <td width="75%">
+                          <textarea  formControlName="comment" name="comment"
+                          class="form-control">
+
+                          </textarea >
+                          
+                        </td>
+                      </tr>      
+                    </table>
+                  </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center ">
+            <button type="submit" class="btn btn-primary mt-2" (click)="SubmitData(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+<!-- 
 <dynamic-form-builder
   *ngFor="let form of forms"
   [fields]="form"
   (onSubmit)="SubmitData($event)"
   [submitButtonTitle]="submitButtonTitle"
 >
-</dynamic-form-builder>
+</dynamic-form-builder> -->
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-secondary">
+          <th *ngFor="let column of columnData">{{column}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rowData">
+          <td *ngFor="let column of columnData">{{row[column]}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

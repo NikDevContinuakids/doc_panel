@@ -27,7 +27,7 @@ export class AppointmentsDetailsComponent implements OnInit {
   getPatientDetails() {
     this.appointmentService.getAppointment().subscribe((data) => {
       this.columnData = Object.keys(data['result'][0]);
-      this.columnData.splice(0, 1);
+      // this.columnData.splice(0, 1);
       this.rowData = data['result'];
     });
   }
@@ -45,7 +45,7 @@ export class AppointmentsDetailsComponent implements OnInit {
       .getpatientAppointmentSearchDtls(data)
       .subscribe((response) => {
         this.columnData = Object.keys(response['result'][0]);
-        this.columnData.splice(0, 1);
+        // this.columnData.splice(0, 1);
         this.rowData = response['result'];
       });
   }

@@ -1,32 +1,238 @@
-<!-- <div class="row mt-12">
-    <div class="col-1"></div>
-    <div class="col-10">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">Examination</h5>
-                <form >
-                    <dynamic-history-cards
-                    *ngFor="let form of forms"
-                    [fields]="form"
-                    (openModals)="openModal($event)">
-                  </dynamic-history-cards>
-            </form>
-            </div>
-        </div>
-    </div>
-    <div class="col-1"></div>
-</div> -->
 
-<div class="row mt-12">
+<div
+  class="modal fade"
+  id="dynamicCompModal"
+  tabindex="-1"
+  aria-labelledby="dynamicCompModalLabel"
+  aria-hidden="true"
+  #dynamicCompModal
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ headerName2 }}
+        </h5>
+        <button
+          id="closebuttonl"
+          type="button"
+          #closebuttonl
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        
+        <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="row mt-12" *ngIf="showcards == true">
   <div class="col-12">
     <h5>Examination</h5>
-    <form>
-      <dynamic-history-cards
-        *ngFor="let form of forms"
-        [fields]="form"
-        (openModals)="openModal($event)"
-      >
-      </dynamic-history-cards>
-    </form>
+
+    <div class="row g-4 card-01-design mb-5 mt-2">
+     <div class="col-sm-4 col-md-3" (click)="navigatePageSpeech()">
+      <div>
+        <div class="card h-100">
+          <div class="card-body">
+            <span class="middlefont"> Speech & Language Therapy</span><br />
+            <div>
+              <h5 class="card-title"><i></i></h5>
+            </div>
+          </div>
+          <!-- <div class="card-footer"><span class="text-primary">Add details</span></div> -->
+          <div class="card-footer"></div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="col-sm-4 col-md-3" (click)="navigatePageOt()">
+        <div class="card h-100">
+          <div class="card-body">
+            <span class="middlefont"> Occupational Therapy </span><br />
+            <div>
+              <h5 class="card-title"><i></i></h5>
+            </div>
+          </div>
+          <div class="card-footer"></div>
+        </div>
+    </div>
+
+
+    <div class="col-sm-4 col-md-3" (click)="navigatePagePt()">
+      <div class="card h-100">
+        <div class="card-body">
+          <span class="middlefont"> Physical Therapy </span><br />
+          <div>
+            <h5 class="card-title"><i></i></h5>
+          </div>
+        </div>
+        <div class="card-footer"></div>
+      </div>
   </div>
+
+  <!-- <div class="col-sm-4 col-md-3" (click)="navigatePageLanguage()">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="middlefont"> Language Assessment </span><br />
+        <div>
+          <h5 class="card-title"><i></i></h5>
+        </div>
+      </div>
+      <div class="card-footer"></div>
+    </div>
+  </div> -->
+  <div class="col-sm-4 col-md-3" (click)="navigatePageEducation()">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="middlefont"> Special Education </span><br />
+        <div>
+          <h5 class="card-title"><i></i></h5>
+        </div>
+      </div>
+      <div class="card-footer"></div>
+    </div>
+  </div>
+  <div class="col-sm-4 col-md-3" (click)="navigatePagePsychology()">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="middlefont">  Assessments & Psychology </span><br />
+        <div>
+          <h5 class="card-title"><i></i></h5>
+        </div>
+      </div>
+      <div class="card-footer"></div>
+    </div>
+  </div>
+
+
+  <form>
+    <dynamic-history-cards
+      *ngFor="let form of forms"
+      [fields]="form"
+      (openModals)="openModal($event)"
+      (click)="nextPage()"
+    >
+    </dynamic-history-cards>
+  </form>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="row mt-12" *ngIf="speechCard == true">
+  <a (click)="back()"> <i class="bi bi-arrow-left-circle-fill" style="font-size: 18px; color: #0d6efd;"></i>
+  </a>
+  <div class="col-12">
+    <h5>Speech & Language Therapy</h5>
+
+
+<form>
+  <dynamic-history-cards
+    *ngFor="let form of forms2"
+    [fields]="form"
+    (openModals)="openModal($event)"
+  >
+  </dynamic-history-cards>
+</form>
+
+</div>
+</div>
+<div class="row mt-12" *ngIf="otCard == true">
+  <a (click)="back()"> <i class="bi bi-arrow-left-circle-fill" style="font-size: 18px; color: #0d6efd;"></i>
+  </a>
+  <div class="col-12">
+    <h5>Occupational Therapy</h5>
+
+
+<form>
+  <dynamic-history-cards
+    *ngFor="let form of forms3"
+    [fields]="form"
+    (openModals)="openModal($event)"
+  >
+  </dynamic-history-cards>
+</form>
+
+</div>
+</div>
+<div class="row mt-12" *ngIf="ptCard == true">
+  <a (click)="back()"> <i class="bi bi-arrow-left-circle-fill" style="font-size: 18px; color: #0d6efd;"></i>
+  </a>
+  <div class="col-12">
+    <h5>Physical Therapy</h5>
+
+
+<form>
+  <dynamic-history-cards
+    *ngFor="let form of forms4"
+    [fields]="form"
+    (openModals)="openModal($event)"
+  >
+  </dynamic-history-cards>
+</form>
+
+</div>
+</div>
+<div class="row mt-12" *ngIf="languageCard == true">
+  <a (click)="back()"> <i class="bi bi-arrow-left-circle-fill" style="font-size: 18px; color: #0d6efd;"></i>
+  </a>
+  <div class="col-12">
+    <h5>Language Assessment</h5>
+
+
+<form>
+  <dynamic-history-cards
+    *ngFor="let form of forms5"
+    [fields]="form"
+    (openModals)="openModal($event)"
+  >
+  </dynamic-history-cards>
+</form>
+
+</div>
+</div>
+<div class="row mt-12" *ngIf="specialEducationCard == true">
+  <a (click)="back()"> <i class="bi bi-arrow-left-circle-fill" style="font-size: 18px; color: #0d6efd;"></i>
+  </a>
+  <div class="col-12">
+    <h5>Special  Education</h5>
+
+
+<form>
+  <dynamic-history-cards
+    *ngFor="let form of forms6"
+    [fields]="form"
+    (openModals)="openModal($event)"
+  >
+  </dynamic-history-cards>
+</form>
+
+</div>
+</div>
+<div class="row mt-12" *ngIf="psychologyCard == true">
+  <a (click)="back()"> <i class="bi bi-arrow-left-circle-fill" style="font-size: 18px; color: #0d6efd;"></i>
+  </a>
+  <div class="col-12">
+    <h5>Assessments & Psychology</h5>
+
+
+<form>
+  <dynamic-history-cards
+    *ngFor="let form of forms7"
+    [fields]="form"
+    (openModals)="openModal($event)"
+  >
+  </dynamic-history-cards>
+</form>
+
+</div>
 </div>

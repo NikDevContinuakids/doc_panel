@@ -1,0 +1,328 @@
+<div *ngIf="perceptualProfile">
+    <form [formGroup]="form">
+        <table class="table-responsive" width="100%" cellpadding="0" cellspacing="0">
+            <thead>
+                <tr>
+                    <td>
+                        <table width="100% ">
+                            <tr>
+                                <td width="30%"><strong>&nbsp;Bender Gestalt visual motor test:</strong></td>
+                                <td width="20%"><strong>Deficit: Yes/ No</strong></td>
+                                <td width="50%"><strong>Comment</strong></td>
+                            </tr>
+                        </table>
+                    </td>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td width="100%">
+                        <table width="100%" border="0" cellspacing="5" cellpadding="5">
+                            <tr>
+                                <td width="30%">Visual Discrimination</td>
+
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="VisualDiscrimination"
+                                                value="Yes" name="VisualDiscrimination" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="VisualDiscrimination"
+                                                value="No" name="VisualDiscrimination" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="VisualDiscriminationComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr class="mt-1">
+                                <td width="30%">Visual memory test</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="VisualMemoryTest"
+                                                value="Yes" name="VisualMemoryTest" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="VisualMemoryTest"
+                                                value="No" name="VisualMemoryTest" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="VisualMemoryTestComments" name="VisualMemoryTestComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr class="mt-1">
+                                <td width="30%">Auditory memory test</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="AuditoryMemorytest"
+                                                value="Yes" name="AuditoryMemorytest" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="AuditoryMemorytest"
+                                                value="No" name="AuditoryMemorytest" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="AuditoryMemorytestComments" name="AuditoryMemorytestComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Attention</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Attention"
+                                                value="Yes" name="Attention" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Attention"
+                                                value="No" name="Attention" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="AttentionComments" name="AttentionComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Double number cancellation</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="DoubleNumberCancellation"
+                                                value="Yes" name="DoubleNumberCancellation" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="DoubleNumberCancellation"
+                                                value="No" name="DoubleNumberCancellation" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="DoubleNumberCancellationComments" name="DoubleNumberCancellationComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Language</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Language"
+                                                value="Yes" name="Language" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Language"
+                                                value="No" name="Language" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="LanguageComments" name="LanguageComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Reading</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Reading"
+                                                value="Yes" name="Reading" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Reading"
+                                                value="No" name="Reading" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="ReadingComments" name="ReadingComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Comprehension</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Comprehension"
+                                                value="Yes" name="Comprehension" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Comprehension"
+                                                value="No" name="Comprehension" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="ComprehensionComments" name="ComprehensionComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Spelling</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Spelling"
+                                                value="Yes" name="Spelling" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Spelling"
+                                                value="No" name="Spelling" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="SpellingComments" name="SpellingComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Writing and copying</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="WritingAndCopying"
+                                                value="Yes" name="WritingAndCopying" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="WritingAndCopying"
+                                                value="No" name="WritingAndCopying" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="WritingAndCopyingComments" name="WritingAndCopyingComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Writing skills</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="WritingSkills"
+                                                value="Yes" name="WritingSkills" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="WritingSkills"
+                                                value="No" name="WritingSkills" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="WritingSkillsComments" name="WritingSkillsComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Expressive Writing</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="ExpressiveWriting"
+                                                value="Yes" name="ExpressiveWriting" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="ExpressiveWriting"
+                                                value="No" name="ExpressiveWriting" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="ExpressiveWritingComments" name="ExpressiveWritingComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Copying</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Copying"
+                                                value="Yes" name="Copying" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Copying"
+                                                value="No" name="Copying" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="CopyingComments" name="CopyingComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                            <tr>
+                                <td width="30%">Arithmetic</td>
+                                <td width="20%">
+                                    <div>
+                                        <span class="form-check form-check-inline">
+
+                                            <input class="form-check-input" type="radio" formControlName="Arithmetic"
+                                                value="Yes" name="Arithmetic" id="yes">
+                                            <label class="form-check-label" for="yes">Yes</label>
+                                        </span>
+                                        <span class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" formControlName="Arithmetic"
+                                                value="No" name="Arithmetic" id="no">
+                                            <label class="form-check-label" for="no">No</label>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td width="50%"><input formControlName="ArithmeticComments" name="ArithmeticComments"
+                                        class="form-control" type="text"></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center ">
+            <button type="submit" class="btn btn-primary mt-2" (click)="SubmitData(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+
+
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-secondary">
+          <th *ngFor="let column of columnData">{{column}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rowData">
+          <td *ngFor="let column of columnData">{{row[column]}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

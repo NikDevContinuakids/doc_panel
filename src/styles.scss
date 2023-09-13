@@ -2,6 +2,12 @@
 @import "assets/styles/css/bootstrap.min.css";
 @import "assets/styles/css/bootstrap-icons.css";
 @import "assets/styles/css/main.css";
+
+@import "~@ng-select/ng-select/themes/default.theme.css";
+body {
+  padding: 0px;
+  margin: 0px;
+}
 /* @import "assets/styles/css/jquery-ui.css"; */
 html, body { height: 100%; }
 body { margin: 0;}
@@ -16,4 +22,69 @@ a label {
 }
 
 html, body { height: 100%; }
-/*body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif !important; }*/
+
+.backbutton {
+  color: #0d6efd;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.backbutton:hover {
+  color: #333;
+}
+.backbutton i {
+  font-size: 1rem;
+}
+.searchbuttons {
+  padding-top:3px;
+}
+.weblinks h5 {
+  font-size: 15px !important;
+  margin-bottom: 10px !important;
+}
+h5 {
+  font-size: 16px !important;
+    margin: 0px !important;
+}
+.big-icon {
+  font-size: 1.6rem;
+}
+.breadcrumb {
+  background-color: #fff3cd;
+  padding: 0px 10px;
+}
+@media screen and (max-width: 600px) {
+  .fullheight {
+      min-height: auto;
+      max-height: auto;
+  }
+}
+
+.newtable tbody td a.newlink { display:block; color:black; text-decoration: none;}
+.newtable tbody td:first-child a.newlink { color:blue;}
+.newtable tbody td a.newlink:hover { color:blue; text-decoration: underline;}
+
+.newtablenew tbody td { font-size: 100% !important;}
+.newtablenew tbody td:last-child a { font-size: 130% !important;}
+
+.largeicon4 { font-size: 130% !important;}
+
+.validate label::after {
+	content: "*";
+	color: #ff0000;
+}
+// #collapseSearchbox {
+ .downloadAppointmentParentDiv{
+  max-height: calc(100vh - 210px);
+   overflow: auto
+ }
+// }
+
+
+.ck-toolbar__items .ck-button:nth-child(5), .ck-toolbar__items .ck-file-dialog-button { display: none !important;}
+.ck-editor__main .ck-editor__editable { min-height: 300px;}
+
+/* Importing Bootstrap SCSS file. */
+@import '~bootstrap/scss/bootstrap';
+
+/* Importing Bootstrap SCSS file. */
+@import '~bootstrap/scss/bootstrap';

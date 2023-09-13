@@ -23,7 +23,7 @@
         <thead>
             <dynamic-form-builder *ngFor="let form of forms" [fields]="form">
             </dynamic-form-builder>
-        
+
         </thead>
         <tbody>
 
@@ -31,11 +31,22 @@
     </table>
 </div>
 
-
-<div class="table-responsive">
-    <button class="btn btn-outline-primary float-end btn-sm" (click)="openModal('Category','')"  data-bs-toggle="modal" data-bs-target="#dynamicCategoryModal">
-            <i class="bi bi-plus-lg"></i>Add
-    </button>
+<div class="text-center">
+    <span class="lead text-primary">{{notRights}}</span>
+  </div>
+<div class="d-flex justify-content-between">
+    <div class="col-sm-3" *ngIf="rightsDataView==true">
+        <div >
+            <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
+        </div>
+    </div>
+    <div class="col-sm-3">
+    <button class="btn btn-secondary float-end btn-sm mb-2" *ngIf="rightsDataAdd==true" (click)="openModal('Category','')"  data-bs-toggle="modal" data-bs-target="#dynamicCategoryModal">
+        <i class="bi bi-plus-lg"></i>Add Category
+      </button>
+    </div>
+</div>
+<div class="table-responsive" *ngIf="rightsDataView==true">
     <table class="table table-bordered textwrap mb-0">
         <thead>
             <tr class="table-dark">
@@ -45,22 +56,22 @@
                 <th>
                     Action
                 </th>
-               
+
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let rows of rowData; ">
+            <tr *ngFor="let rows of rowData| filter:filterString ">
                 <td *ngFor="let columns of columnData; let ind = index;">{{rows[columns]}}</td>
                 <td>
-                    <a id="btnedit" class="text-primary" title="Edit"
+                    <a id="btnedit" *ngIf="rightsDataEdit==true" class="text-primary" title="Edit"
                     (click)="openModal('Category', rows.Id)" data-bs-toggle="modal" data-bs-target="#dynamicCategoryModal">
                     <i class="bi bi-pencil-square"></i>
                 </a>
                 &nbsp;
-                <a id="btndelete" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteOrganiationDetails(rows['Id'])"> <i class="bi bi-trash"></i></a>
+                <a id="btndelete" *ngIf="rightsDataDelete==true" class="text-danger" data-toggle="tooltip" title="Delete" (click)="deleteOrganiationDetails(rows['Id'])"> <i class="bi bi-trash"></i></a>
                 &nbsp;
-                <a id="btnActive" *ngIf="rows['Active']" class="text-danger" data-toggle="tooltip" title="Active" (click)="changeUserStatus(rows['Id'])"><i
-                        class="bi bi-x-circle"></i></a>
+                <a id="btnActive" *ngIf="rows['Active'] || rightsDataActive==true" class="text-success" data-toggle="tooltip" title="Active" (click)="changeUserStatus(rows['Id'])">
+                  <i class="bi bi-check-square-fill"></i></a>
                 &nbsp;
                 <!-- <a id="btnInActive" *ngIf="!rows['Active']" class="text-success" data-toggle="tooltip" title="Inactive" (click)="changeUserStatus(rows['Id'])"><i
                         class="bi bi-check-circle"></i></a> -->

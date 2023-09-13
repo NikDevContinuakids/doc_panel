@@ -15,6 +15,13 @@ export class SocialhistoryComponent implements OnInit {
   PID: string;
   title: string;
   submitButtonTitle: string;
+  appointmentId;
+  public columnData:any[]=[]
+  public rowData:any[]=[]
+  showData;
+  page6=false;
+  page7=true;
+  page8=false;
   constructor(
     private histservice: historyService,
     private route: ActivatedRoute,
@@ -22,37 +29,67 @@ export class SocialhistoryComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    ApiService.historyCardData.subscribe((data:string)=>{
+      this.showData=data
+    })
+    this.appointmentId = JSON.parse(localStorage.getItem('appointmentId'));
     this.route.queryParams.subscribe(params => {
-      this.ID = params['ID'];
-      if (this.ID != null && this.ID != undefined && this.ID != "") {
-        this.EditData(this.ID);
-        this.title = 'Edit Social History';
-        this.submitButtonTitle = 'Update';
-      }
-      else {
-        this.getFormFields();
+     // this.ID = params['ID'];
+      this.PID = JSON.parse(localStorage.getItem('patientPid'));
+      // if (this.ID != null && this.ID != undefined && this.ID != "") {
+      //   this.EditData(this.ID);
+      //   this.title = 'Edit Social History';
+      //   this.submitButtonTitle = 'Update';
+      // }
+      // else {
+       
+     // }
+    })
+    if(this.showData){
+      this.viewData()
+      
+    }else{
+      this.getFormFields();
         this.title = 'Add Social History';
         this.submitButtonTitle = 'Submit';
-      }
+    }
+  }
+  next(){
+    this.page7=false;
+    this.page8=true;
+  }
+  previous(){
+    this.page7=false;
+    this.page6=true;
+  }
+  viewData() {
+    let obj={}
+    obj['pid']=this.PID
+    this.histservice.viewsocialhistoryForm(obj).subscribe((data)=>{
+      this.columnData=Object.keys(data['result'][0])
+      this.columnData.splice(0,1)
+      this.rowData=data['result']
     })
   }
 
-  EditData(ID) {
-    //   this.histservice.getRoomEditForm(ID).subscribe(response => {
-    //   this.forms.push(response['result']);
-    // });
-  }
 
+  visitId;
   getFormFields() {
-    this.histservice.getsocialhistoryForm().subscribe(data => {
+    let obj = {};
+    obj['PID']=this.PID;
+    obj['Aid']=this.appointmentId;
+    this.histservice.getsocialhistoryForm(obj).subscribe(data => {
+      this.visitId = data['Id'];
       this.forms.push(data['result']);
       //alert(JSON.stringify(data['result']));
     });
   }
 
   SubmitData(data) {
-    if (this.ID != null && this.ID != undefined && this.ID != "") {
-      data["ID"] =this.ID;
+    if (this.PID != null && this.PID != undefined && this.PID != "") {
+      data["PID"] =this.PID;
+      data['Aid'] = this.appointmentId;
+      data['Id'] = this.visitId == undefined?'':this.visitId;
       this.histservice.submitsocialhistoryForm(data).subscribe(response => {
         if(response.hasOwnProperty('msg')){
           this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});

@@ -14,9 +14,9 @@ export class AddSessionNoteComponent implements OnInit {
   public forms: any[] = [];
   submitButtonTitle: string;
   title: string;
-  ID: string;
+  Id: string;
   PID: string;
-
+  AID;
   constructor(
     private SessionnotesService: SessionNoteService,
     private route: ActivatedRoute,
@@ -24,35 +24,44 @@ export class AddSessionNoteComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    
+    this.AID=localStorage.getItem('appointmentId')
+    this.PID=localStorage.getItem('patientPid')
+
     this.route.queryParams.subscribe(params => {
-      this.ID = params['ID'];
+      this.AID = params['AID'];
       this.PID = params['PID'];
-      if (this.ID != null && this.ID != undefined && this.ID != "") {
-        this.EditData(this.ID);
-        this.title = 'Edit Add Session Note';
-        this.submitButtonTitle = 'Update';
-      }
-      else {
+      // if (this.AID != null && this.AID != undefined && this.AID != "") {
+      //   this.EditData();
+      //   this.title = 'Add Session Note';
+      //   this.submitButtonTitle = 'Submit';
+      // }
+      // else {
         this.getFormFields();
         this.title = 'Add Session Note';
         this.submitButtonTitle = 'Submit';
-      }
+      // }
     })
   }
 
-  EditData(ID) {
-     //   this.histservice.getRoomEditForm(ID).subscribe(response => {
-    //   this.forms.push(response['result']);
-    // });
-  }
+ 
   getFormFields() {
-    this.SessionnotesService.getAddSessionNotesForm().subscribe(data => {
+    let obj={}
+    obj['Aid']=this.AID
+    obj['PID']=this.PID
+    this.SessionnotesService.getAddSessionNotesForm(obj).subscribe(data => {
+      
+
       this.forms.push(data['result']);
+      this.Id=data.Id
     });
   }
   SubmitData(data) {
-    if (this.ID != null && this.ID != undefined && this.ID != "") {
-      data["PID"] = this.ID;
+    
+    if (this.Id != null && this.Id != undefined && this.Id != "") {
+      data["PID"] = this.PID;
+      data["AID"] = this.AID;
+      data["ID"] = this.Id;
       this.SessionnotesService.submitSessionNotesForm(data).subscribe(response => {
         if (response.msg) {
           this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });
@@ -62,12 +71,8 @@ export class AddSessionNoteComponent implements OnInit {
       });
     }
     else {
-      if (this.PID != null && this.PID != undefined && this.PID != "") {
-        data["PID"] = this.PID;
-      }
-      else {
-        data["PID"] = "1";
-      }
+      data["PID"] = this.PID;
+      data["AID"] = this.AID;
       this.SessionnotesService.submitSessionNotesForm(data).subscribe(response => {
         if (response.msg) {
           this.toast.success({ detail: "Success", summary: response.msg, duration: ApiService.PopupTimeout });

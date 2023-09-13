@@ -1,58 +1,91 @@
-<div class="row g-4">
-  <div class="col-md-4 fullheight px-0">
-    <div class="row g-2 m-1 mt-0 mb-2">
-      <div class="col-md-6 col-6">
-        <div class="newdropdownmaindiv">
-          <button
-            class="btn btn-secondary dropdown-toggle dropdown-toggle-new"
-            type="button"
-            id="dropdownMenu2"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-          >
-            All Appointments
-          </button>
-          <ul
-            class="dropdown-menu dropdown-menu-new"
-            aria-labelledby="dropdownMenu2"
-          >
-            <li>
-              <button class="dropdown-item active" type="button">
-                All Appointments
-              </button>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button">
-                Dr. Himani Narula
-              </button>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button">Dr. Pooja</button>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button">Dr. Aarti</button>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button">Dr. Reetu</button>
-            </li>
-          </ul>
-        </div>
-      </div>
+<div class="row">
+  <div class="col-md-12">
+    <!-- <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div> -->
+     <!-- <app-navigation></app-navigation> -->
+     
+     <div class="pt-2">
+      <a
+              title="Back"
+               (click)="goBack()"
+              class="backbutton"
+              >
+              <i class="bi bi-arrow-left-circle-fill"></i> Back
+  </a>
+  
+  
+    </div>
 
-      <div class="col-md-6 col-6">
-        <input
-          type="text"
-          id="datepicker"
-          class="form-control"
-          placeholder="Select Date"
-        />
+     <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+         <li class="breadcrumb-item active" aria-current="page">Doctor Appointment</li>
+       </ol>
+     </nav>
+   </div>
+  </div>
+  </div>
+  <div class="row" >
+    <div class="col-md-4">
+        <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
+    </div>
+  </div>
+ <div class="text-center"><span class="text-center lead text-primary">{{notRights}}</span></div> 
+<div class="row mt-2" *ngIf="rightsDataView==true">
+ 
+  <div class="col-md-4">
+  <div class="row"  [formGroup]="form">
+    
+    <div class="col-6 ps-0">
+      <div class="newdropdownmaindiv"  *ngIf="rightsDataView==true && userType!='2'">
+        <select name="doctorName" formControlName="doctorName" class="form-select mb-1" (change)="setName($event)">
+          <option value="" disabled selected hidden>--Select--</option>
+          <option *ngFor="let data2 of mainData" [value]="data2.key">{{data2.label}}</option>
+        </select>
       </div>
     </div>
 
-    <div class="card cardlinks" *ngFor="let item of patientData">
+    <div class="col-6 ps-0"  *ngIf="rightsDataView==true">
+      <input
+        type="date"
+        id="datepicker"
+        class="form-control mb-1"
+        formControlName="date"
+        name="date"
+        placeholder="Select Date"
+        (change)="setDate($event)"
+      />
+    </div>
+    <div class="col-6">
+      <label class="me-5"> <input class="me-1" type="checkbox" formControlName="online" name="online" (change)="onlineAppointment($event)"> <strong>Online</strong></label>
+      <label><input class="me-1"  type="checkbox" formControlName="Offline" name="Offline" (change)="offlineAppointment($event)"> <strong>Offline</strong></label>
+   </div>
+    <div class="col-6 ps-0 pe-0 text-end">
+    <button *ngIf="userType=='1'||userType=='2'" routerLink="/doctor/doctor-profile" class="btn btn-sm btn-outline-primary"
+    [queryParams]="{ID:doctorId}">My Profile</button>
+    &nbsp;
+   <button *ngIf="userType=='1'||userType=='2'" routerLink="/doctor/doctor-patient" class="btn btn-sm btn-primary"
+   [queryParams]="{ID:patientId}">My Patient</button>
+  </div>
+
+
+
+  </div>
+
+
+  <div class="row fullheight fullheightnew">
+
+    <div class="col-md-12 px-0 mx-0">
+    <span class="text-center lead text-primary">{{notRights}}</span>
+
+    <div *ngIf="rightsDataView==true">
+    <div class="card cardlinks" *ngFor="let item of patientData | filter:filterString">
       <div class="row g-2 m-0">
         <div class="col-md-2 col-2">
-          <a [routerLink]="['/doctor/doctor-appointments-details']" [queryParams]="{queryParams: getStringifyObject(item.consultId, item.patientId, 'add')}"
+          <a [routerLink]="['/doctor/doctor-appointments-details']"
+          [queryParams]="{queryParams: getStringifyObject(item.consultId, item.patientId, 'add')}"
             ><img
               [src]="'assets/styles/images/user-icon.png'"
               class="img-fluid mt-4"
@@ -60,7 +93,10 @@
           /></a>
         </div>
         <div class="col-md-7 col-7">
-          <a [routerLink]="['/doctor/doctor-appointments-details']" [queryParams]="{queryParams: getStringifyObject(item.consultId, item.patientId, 'add')}">
+          <a [routerLink]="['/doctor/doctor-appointments-details']" (click)="showIds(item.consultId,item.patientName)"
+          [queryParams]="{AID:item.consultId,PID:item.patientId,Mode:'add'}">
+            <!-- <a [routerLink]="['/doctor/doctor-appointments-details']" (click)="showIds(item.consultId)" [queryParams]="{ID:item.consultId,PID: item.patientId,Mode: 'add'}"> -->
+
             <div class="card-body p-1 mb-0 pb-0">
               <h5 class="card-title mb-0">{{ item.patientName }}</h5>
               <p class="card-text mb-1">
@@ -76,23 +112,47 @@
         <div class="col-md-3 col-3">
           <p class="card-text mt-1 text-end">
             <a href="#" title="Consult ID"
-              ><small class="text-primary">ID: {{ item.consultId }}</small></a
+              ><small class="text-primary">Consult ID: {{ item.consultId }}</small></a
             >
           </p>
           <div class="mt-2 text-end">
-            <a href="#" title="Edit" [routerLink]="['/doctor/doctor-appointments-details']" [queryParams]="{queryParams: getStringifyObject(item.consultId, item.patientId, 'edit')}"
+            <a id="btnedit" class="text-primary mobileicons me-3" *ngIf="rightsDataEdit==true" data-toggle="tooltip" title="Edit"
+            [routerLink]="['/doctor/add-patient-appointments']" [queryParams]="{ID: item.consultId}"> <i class="bi bi-pencil-square"></i></a>
+           &nbsp;
+           <a id="btndelete" class="text-danger mobileicons" *ngIf="rightsDataDelete==true" data-toggle="tooltip" title="Delete"
+           (click)="DeleteRow(item.consultId)"> <i class="bi bi-trash"></i></a>
+           &nbsp;
+            <!-- <a href="#" title="Edit" [routerLink]="['/doctor/doctor-appointments-details']"
+            [queryParams]="{queryParams: getStringifyObject(item.consultId, item.patientId, 'edit')}"
               ><i class="bi bi-pencil text-primary me-2"></i
             ></a>
             <a href="#" title="Delete"
               ><i class="bi bi-x-circle-fill text-danger me-2"></i
-            ></a>
+            ></a> -->
           </div>
         </div>
         <div class="col-md-12 col-12 text-end">
           <small>{{ item.visitTimeFrom }} -{{ item.visitTimeTo }}</small> &nbsp;
+
+          <!-- <small>{{timeFrom}} -{{timeFrom+getDuration}}</small> &nbsp; -->
+
         </div>
+
       </div>
     </div>
   </div>
-  <div class="col-md-8"></div>
+</div>
+  </div>
+
+
+
+
+  <!-- <div class="row text-end" *ngIf="rightsDataAdd==true">
+    <span  routerLink="/doctor/new-patient-visit" class="float-end">
+      <i style="font-size: 32px;" class="bi bi-plus-circle-fill"></i>
+    </span>
+  </div> -->
+
+  </div>
+
 </div>

@@ -100,7 +100,6 @@ export class DynamicFormBuilderComponent {
   submitData(event: Event) {
     event.preventDefault();
     event.stopPropagation();
-    debugger;
     if (this.form.valid) {
       this.onSubmit.emit(this.form.value);
     } else {
@@ -110,7 +109,6 @@ export class DynamicFormBuilderComponent {
 
   validateAllFormFields(formGroup: FormGroup) {
     Object.keys(formGroup.controls).forEach(field => {
-      debugger;
       const control = formGroup.get(field);
       control.markAsTouched({ onlySelf: true });
     });

@@ -11,10 +11,16 @@ import { ApiService } from '../common/services/api.service';
 
 export class STArticulationVoiceExamComponent implements OnInit {
   public forms: any[] = [];
-  ID: string;
   PID: string;
   title: string;
   submitButtonTitle: string;
+  page2=false;
+  page3=true;
+  page4=false;
+  appointmentId;
+  public columnData:any[]=[]
+  public rowData:any[]=[]
+  showData;
   constructor(
     private histservice: historyService,
     private route: ActivatedRoute,
@@ -22,45 +28,73 @@ export class STArticulationVoiceExamComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    ApiService.historyCardData.subscribe((data:string)=>{
+      this.showData=data
+    })
+    this.appointmentId = JSON.parse(localStorage.getItem('appointmentId'));
     this.route.queryParams.subscribe(params => {
-      this.ID = params['ID'];
-      this.PID = params['PID'];
-      if (this.ID != null && this.ID != undefined && this.ID != "") {
-        this.EditData(this.ID);
-        this.title = 'Edit ST-ArticulationVoice Exam';
-        this.submitButtonTitle = 'Update';
-      }
-      else {
-        this.getFormFields();
+      this.PID = JSON.parse(localStorage.getItem('patientPid'));
+      // if (this.ID != null && this.ID != undefined && this.ID != "") {
+      //   this.EditData(this.ID);
+      //   this.title = 'Edit ST-ArticulationVoice Exam';
+      //   this.submitButtonTitle = 'Update';
+      // }
+      // else {
+       
+     // }
+    })
+    if(this.showData){
+      this.viewData()
+      
+    }else{
+      this.getFormFields();
         this.title = 'Add ST-ArticulationVoice Exam';
         this.submitButtonTitle = 'Submit';
-      }
+    }
+  }
+  next(){
+    this.page3=false;
+    this.page4=true;
+  }
+  previous(){
+    this.page3=false;
+    this.page2=true;
+  }
+
+  viewData(){
+    let obj={}
+    obj['pid']=this.PID
+    this.histservice.viewSTArticulationVoiceForm(obj).subscribe((data)=>{
+      this.columnData=Object.keys(data['result'][0])
+      this.columnData.splice(0,1)
+      this.rowData=data['result']
     })
   }
 
-  EditData(ID) {
-    //   this.histservice.getRoomEditForm(ID).subscribe(response => {
-    //   this.forms.push(response['result']);
-    // });
-  }
-
+  visitId;
   getFormFields() {
-    this.histservice.getAddSTArticulationVoiceForm().subscribe(data => {
+    let obj = {};
+    obj['PID']=this.PID;
+    obj['Aid']=this.appointmentId;
+    this.histservice.getAddSTArticulationVoiceForm(obj).subscribe(data => {
+      this.visitId = data['Id'];
       this.forms.push(data['result']);
       //alert(JSON.stringify(data['result']));
     });
   }
 
   SubmitData(data) {
-    if (this.ID != null && this.ID != undefined && this.ID != "") {
-      data["PID"] = this.ID;
+    if (this.PID != null && this.PID != undefined && this.PID != "") {
+      data["PID"] = this.PID;
+      data['Aid'] = this.appointmentId;
+      data['Id'] = this.visitId == undefined ? '': this.visitId;
       this.histservice.submitSTArticulationVoiceForm(data).subscribe(response => {
         if(response.hasOwnProperty('msg')){
           this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
         } else if(response.hasOwnProperty('err')){
           this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
         }
-        document.getElementById('closebuttonl').click();
+        // document.getElementById('closebuttonl').click();
       });
     }
     else {
@@ -76,7 +110,7 @@ export class STArticulationVoiceExamComponent implements OnInit {
         } else if(response.hasOwnProperty('err')){
           this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
         }
-        document.getElementById('closebuttonl').click();
+        // document.getElementById('closebuttonl').click();
       });
 
     }

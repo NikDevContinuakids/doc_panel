@@ -34,7 +34,6 @@ export class PatientFilesUploadComponent implements OnInit {
   }
 
   onFileChange(event: any) {  
-    debugger;
     let fileFormate = '';
     let fileformat = ['csv','xls', 'xlsx','pdf','jpg','jpeg','gif'];
     for (var i = 0; i < event.target.files.length; i++) {
@@ -46,7 +45,6 @@ export class PatientFilesUploadComponent implements OnInit {
   }
 
   SubmitData(data) { 
-    debugger
     //alert(JSON.stringify(data));
     //alert(this.myFiles.length);   
      this.formData = new FormData();

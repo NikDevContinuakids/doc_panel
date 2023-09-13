@@ -1,0 +1,291 @@
+<!-- <div class="row">
+  <div class="col-md-12">
+    <app-navigation></app-navigation>
+    <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><a href="/master/clinic">Clinic</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Clinic Registration</li>
+        </ol>
+      </nav>
+  </div>
+  </div>
+</div> -->
+<div class="row mt-12">
+  <div class="col-1"></div>
+  <div class="col-10">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Add Clinic</h5>
+
+        <div class="mb-5">
+          <dynamic-form-builder
+            *ngFor="let form of forms"
+            [fields]="form"
+            (onSubmit)="SubmitData($event)"
+            [submitButtonTitle] = "submitButtonTitle"
+          >
+          </dynamic-form-builder>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-1"></div>
+</div>
+
+        <!-- <div class="mb-5" [formGroup]="clinicForm">
+          <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label" >Organisation Name</label>
+            <input
+              class="form-control"
+              list="OrgNamedatalistOptions"
+              id="OrgNameDataList"
+              placeholder="Type to search..."
+              (change)="selectedOrg($event)"
+              formControlName="OrgName"
+              [ngClass]="{
+                'is-invalid': submitted && clinicControls['OrgName'].errors,
+                'is-Dirty': clinicForm.get('OrgName').dirty
+              }">
+            <datalist id="OrgNamedatalistOptions">
+                <option *ngFor="let item of orgData" [value]="item.MO_Name"> {{item.MO_Name}}</option>
+            </datalist>
+          </div>
+          <div class="mb-3">
+            <label
+              for="exampleFormControlInput1"
+              class="form-label"
+              >Name</label
+            >
+            <input
+              type="name"
+              class="form-control"
+              id="exampleFormControlInput1"
+              placeholder="Name"
+              formControlName="Name"
+              [ngClass]="{
+                'is-invalid': submitted && clinicControls['Name'].errors,
+                'is-Dirty': clinicForm.get('Name').dirty
+              }"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label"
+              >Email</label
+            >
+            <input
+              type="email"
+              class="form-control"
+              id="exampleFormControlInput1"
+              placeholder="name@example.com"
+              formControlName="Email"
+              [ngClass]="{
+                'is-invalid': submitted && clinicControls['Email'].errors,
+                'is-Dirty': clinicForm.get('Email').dirty
+              }"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label"
+              >Mobile</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="exampleFormControlInput1"
+              placeholder="Mobile"
+              formControlName="Mobile"
+              [ngClass]="{
+                'is-invalid': submitted && clinicControls['Mobile'].errors,
+                'is-Dirty': clinicForm.get('Mobile').dirty
+              }"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label"
+              >Address</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="exampleFormControlInput1"
+              placeholder="Address"
+              formControlName="Address"
+              [ngClass]="{
+                'is-invalid': submitted && clinicControls['Address'].errors,
+                'is-Dirty': clinicForm.get('Address').dirty
+              }"
+            />
+          </div>
+          <div class="mb-3">
+              <div class="row">
+                <div class="col-sm-3">
+                  <label for="exampleDataList" class="form-label">Country</label>
+                  <input class="form-control" list="countrydatalistOptions" id="countryDataList"
+                  (change)="selectedCountry($event)" placeholder="Type to search..."
+                  formControlName="Country"
+                    [ngClass]="{
+                      'is-invalid': submitted && clinicControls['Country'].errors,
+                      'is-Dirty': clinicForm.get('Country').dirty
+                    }">
+                  <datalist id="countrydatalistOptions">
+                      <option *ngFor="let item of countryData" [value]="item.TD_Name"> {{ item.TD_Name }}</option>
+                  </datalist>
+                </div>
+
+                <div class="col-sm-3">
+                  <label for="exampleDataList" class="form-label">State</label>
+                  <input class="form-control" list="statedatalistOptions" id="stateDataList"
+                  (change)="selectedState($event)" placeholder="Type to search..."
+                  formControlName="State"
+                    [ngClass]="{
+                      'is-invalid': submitted && clinicControls['State'].errors,
+                      'is-Dirty': clinicForm.get('State').dirty
+                    }">
+                  <datalist id="statedatalistOptions">
+                      <option *ngFor="let item of stateData" [value]="item.TD_Name"> {{ item.TD_Name }}</option>
+                  </datalist>
+                </div>
+
+                <div class="col-sm-3">
+                  <label for="exampleDataList" class="form-label">City</label>
+                  <input class="form-control" list="citydatalistOptions" id="cityDataList"
+                  (change)="selectedCity($event)" placeholder="Type to search..."
+                  formControlName="City"
+                    [ngClass]="{
+                      'is-invalid': submitted && clinicControls['City'].errors,
+                      'is-Dirty': clinicForm.get('City').dirty
+                    }">
+                  <datalist id="citydatalistOptions">
+                      <option *ngFor="let item of cityData" [value]="item.TD_Name"> {{ item.TD_Name }}</option>
+                  </datalist>
+                </div>
+
+                <div class="col-sm-3">
+                  <label for="exampleFormControlInput1" class="form-label">Pin Code</label>
+                  <input
+                    class="form-control"
+                    placeholder="Pin Code"
+                    formControlName="Pin"
+                    [ngClass]="{
+                      'is-invalid': submitted && clinicControls['closeTime'].errors,
+                      'is-Dirty': clinicForm.get('closeTime').dirty
+                    }">
+                </div>
+              </div>
+          </div>
+          <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">Clinic Timing</label>
+              <div class="row">
+                <div class="col mb-1">
+                  <input
+                    class="form-control"
+                    list="openTimedatalistOptions"
+                    id="openTimeDataList"
+                    placeholder="Type to search..."
+                    formControlName="openTime"
+                    [ngClass]="{
+                      'is-invalid': submitted && clinicControls['openTime'].errors,
+                      'is-Dirty': clinicForm.get('openTime').dirty
+                    }">
+                  <datalist id="openTimedatalistOptions">
+                      <option *ngFor="let item of TimingHour" [value]="item"> {{ item}}</option>
+                  </datalist>
+                </div>
+                <div class="col mb-1">
+                  <input
+                    class="form-control"
+                    list="openTimePerioddatalistOptions"
+                    id="openTimePeriodDataList"
+                    placeholder="Type to search..."
+                    (change)="selectedOpenTimePeriod($event)"
+                    formControlName="openTimePeriod"
+                    [ngClass]="{
+                      'is-invalid': submitted && clinicControls['openTimePeriod'].errors,
+                      'is-Dirty': clinicForm.get('openTimePeriod').dirty
+                    }">
+                  <datalist id="openTimePerioddatalistOptions">
+                      <option *ngFor="let item of TimingPeriod" [value]="item['TD_Name']"> {{ item['TD_Name']}}</option>
+                  </datalist>
+                </div>
+
+                <div class="col mb-2">
+                  <label style="
+                  text-align: center;
+                  padding-top: 10px;
+                  margin-left: 75px;">To</label>
+                </div>
+
+                <div class="col mb-1">
+                  <input
+                    class="form-control"
+                    list="closeTimedatalistOptions"
+                    id="closeTimeDataList"
+                    placeholder="Type to search..."
+                    formControlName="closeTime"
+                    [ngClass]="{
+                      'is-invalid': submitted && clinicControls['closeTime'].errors,
+                      'is-Dirty': clinicForm.get('closeTime').dirty
+                    }">
+                  <datalist id="closeTimedatalistOptions">
+                      <option *ngFor="let item of TimingHour" [value]="item">{{item}}</option>
+                  </datalist>
+                </div>
+
+                <div class="col mb-1">
+                  <input
+                    class="form-control"
+                    list="closeimePerioddatalistOptions"
+                    id="closeimePeriodDataList"
+                    placeholder="Type to search..."
+                    (change)="selectedCloseTimePeriod($event)"
+                    formControlName="closeimePeriod"
+                    [ngClass]="{
+                      'is-invalid': submitted && clinicControls['closeimePeriod'].errors,
+                      'is-Dirty': clinicForm.get('closeimePeriod').dirty
+                    }">
+                  <datalist id="closeimePerioddatalistOptions">
+                      <option *ngFor="let item of TimingPeriod" [value]="item['TD_Name']">{{ item['TD_Name']}}</option>
+                  </datalist>
+                </div>
+              </div>
+          </div>
+          <div class="col-auto">
+            <button type="submit" class="btn btn-primary mb-3" (click)="SubmitData(this.clinicForm.value)">
+              Submit
+            </button>
+          </div>
+        </div> -->
+
+
+
+<!-- <div *ngFor="let item of forms">
+  <div class="mb-3" *ngIf="!item.align">
+    <label [attr.for]="item.label" class="form-label">
+      {{ item.label }}
+      <strong class="text-danger" *ngIf="item.required">*</strong>
+    </label>
+    <div [ngSwitch]="item.type">
+      <textbox *ngSwitchCase="'text'" [field]="item"></textbox>
+    </div>
+  </div>
+  <div class="mb-3" *ngIf="item.align">
+    <div class="row">
+      <div
+        *ngFor="let child of item.childControl"
+        [ngClass]="child.className"
+      >
+        <label [attr.for]="child.label" class="form-label">
+          {{ child.label }}
+          <strong class="text-danger" *ngIf="child.required"
+            >*</strong
+          >
+        </label>
+        <div [ngSwitch]="child.type">
+          <textbox *ngSwitchCase="'text'" [field]="child"></textbox>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->

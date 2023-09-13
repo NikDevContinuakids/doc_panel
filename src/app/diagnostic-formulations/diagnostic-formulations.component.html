@@ -1,0 +1,41 @@
+<div *ngIf="showDiagnostic">
+    <form [formGroup]="form">
+        <div >
+            <div><strong>Type</strong></div>
+            <div class="form-check">
+                <input class="form-check-input"formControlName="type" value="reels" name="type" id="reels" type="radio">
+                <label class="form-check-label" for="reels"> Reels</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" formControlName="type" value="deal" name="type" id="deal" type="radio">
+                <label class="form-check-label"  for="deal"> COM - DEALL</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" formControlName="type" value="ald" name="type" id="ald" type="radio">
+                <label class="form-check-label" for="ald">ALD(Assessment Of Language Development )</label>
+            </div>
+           
+        </div>
+        <div>
+            <label for="Comment"><strong>Comment</strong> </label>
+          <textarea id="Comment" formControlName="comment" name="comment" class="form-control"></textarea>
+          </div>
+        <div>
+            <button class="btn-primary mt-2"(click)="submit(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+<div *ngIf="!showDiagnostic" class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-secondary">
+          <th *ngFor="let column of columnData">{{column}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rowData">
+          <td *ngFor="let column of columnData">{{row[column]}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

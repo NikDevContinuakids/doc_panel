@@ -17,10 +17,177 @@
     <div class="col-1"></div>
 </div>
  -->
+<div *ngIf="childBehaviorChecklist">
+    <form [formGroup]="form">
+        <table class="table-responsive" width="100%" cellpadding="0" cellspacing="0">
+            <thead>
+                <tr>
+                    <td>
+                        <table width="100% ">
+                            <tr>
+                                <td width="25%"><strong>&nbsp;Areas</strong></td>
+                                <td width="25%"><strong>Scores</strong></td>
+                                <td width="25%"><strong>T Score</strong></td>
+                                <td width="25%"><strong>Range</strong></td>
+                            </tr>
+                        </table>
+                    </td>
 
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td width="100%">
+                        <table width="100%" border="0" cellspacing="5" cellpadding="5">
+                            <tr>
+                                <td width="25%">Anxious/ Depressed</td>
 
- <dynamic-form-builder
+                                <td width="25%"><input formControlName="anxiousScores" name="anxiousScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="anxiousTscore" name="anxiousTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="anxiousRange" name="anxiousRange"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%">Withdrawn/ Depressed</td>
+
+                                <td width="25%"><input formControlName="withdrawnScores" name="withdrawnScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="withdrawnTscore" name="withdrawnTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="withdrawnRange" name="withdrawnRange"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%">Somatic complaints</td>
+
+                                <td width="25%"><input formControlName="somaticComplaintScores" name="somaticComplaintScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="somaticComplaintTscore" name="somaticComplaintTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="somaticComplaintRange" name="somaticComplaintRange"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                           
+                            <tr>
+                                <td width="25%">Social Problems</td>
+
+                                <td width="25%"><input formControlName="socialProblemScores" name="socialProblemScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="socialProblemTscore" name="socialProblemTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="socialProblemRange" name="socialProblemRange"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                           
+                            <tr>
+                                <td width="25%">Thought Problems</td>
+
+                                <td width="25%"><input formControlName="thoughtProblemScore" name="thoughtProblemScore"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="thoughtProblemTscore" name="thoughtProblemTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="thoughtProblemRange" name="thoughtProblemRange"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%">Attention Problems</td>
+                                <td width="25%"><input formControlName="attentionProblemScore" name="attentionProblemScore"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="attentionProblemTscore" name="attentionProblemTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="attentionProblemRange" name="attentionProblemRange"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%">Rule Breaking Behavior</td>
+
+                                <td width="25%"><input formControlName="ruleBreakingBehaviorScore" name="ruleBreakingBehaviorScore"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="ruleBreakingBehaviorTscore" name="ruleBreakingBehaviorTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="ruleBreakingBehaviorRange" name="ruleBreakingBehaviorRange"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%">Aggressive Behavior</td>
+
+                                <td width="25%"><input formControlName="aggressiveBehaviorScores" name="aggressiveBehaviorScores"
+                                  class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="aggressiveBehaviorTscore" name="aggressiveBehaviorTscore"
+                                        class="form-control" type="text">
+                                </td>
+                                <td width="25%"><input formControlName="aggressiveBehaviorRange" name="aggressiveBehaviorRange"
+                                        class="form-control" type="text">
+                                </td>
+                            </tr>                
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                  <td>
+                    <table  width="100%" border="0" cellspacing="5" cellpadding="5">
+                      <tr>
+                        <td width="25%">Comment</td>
+
+                        <td width="75%">
+                          <textarea  formControlName="comment" name="comment"
+                          class="form-control">
+
+                          </textarea >
+                          
+                        </td>
+                      </tr>      
+                    </table>
+                  </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center ">
+            <button type="submit" class="btn btn-primary mt-2" (click)="SubmitData(form.value)">Submit</button>
+        </div>
+    </form>
+</div>
+
+ <!-- <dynamic-form-builder
  *ngFor="let form of forms"
  [fields]="form"
  (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle">
-</dynamic-form-builder>
+</dynamic-form-builder> -->
+<div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-secondary">
+          <th *ngFor="let column of columnData">{{column}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rowData">
+          <td *ngFor="let column of columnData">{{row[column]}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

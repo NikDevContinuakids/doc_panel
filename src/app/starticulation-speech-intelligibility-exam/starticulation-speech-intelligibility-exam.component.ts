@@ -10,10 +10,16 @@ import { NgToastService } from 'ng-angular-popup';
 })
 export class STArticulationSpeechIntelligibilityExamComponent implements OnInit {
   public forms: any[] = [];
-  ID: string;
   PID: string;
   title: string;
   submitButtonTitle: string;
+  page1=false;
+  page2=true;
+  page3=false;
+  appointmentId;
+  public columnData:any[]=[]
+ public rowData:any[]=[]
+ showData;
   constructor(
     private histservice: historyService,
     private route: ActivatedRoute,
@@ -21,45 +27,74 @@ export class STArticulationSpeechIntelligibilityExamComponent implements OnInit 
   ) { }
 
   ngOnInit() {
+    ApiService.historyCardData.subscribe((data:string)=>{
+      this.showData=data
+    })
+    this.appointmentId = JSON.parse(localStorage.getItem('appointmentId'));
+
     this.route.queryParams.subscribe(params => {
-      this.ID = params['ID'];
-      this.PID = params['PID'];
-      if (this.ID != null && this.ID != undefined && this.ID != "") {
-        this.EditData(this.ID);
-        this.title = 'Edit ST-ArticulationSpeechIntelligibility Exam';
-        this.submitButtonTitle = 'Update';
-      }
-      else {
-        this.getFormFields();
-        this.title = 'Add ST-ArticulationSpeechIntelligibility Exam';
-        this.submitButtonTitle = 'Submit';
-      }
+      this.PID = JSON.parse(localStorage.getItem('patientPid'));
+      // if (this.ID != null && this.ID != undefined && this.ID != "") {
+      //   this.EditData(this.ID);
+      //   this.title = 'Edit ST-ArticulationSpeechIntelligibility Exam';
+      //   this.submitButtonTitle = 'Update';
+      // }
+      // else {
+        
+      // }
+    })
+    if(this.showData){
+      this.viewData()
+      
+    }else{
+      this.getFormFields();
+      this.title = 'Add ST-ArticulationSpeechIntelligibility Exam';
+      this.submitButtonTitle = 'Submit';
+    }
+  }
+
+  viewData(){
+    let obj={}
+    obj['pid']=this.PID
+    this.histservice.viewSTArticulationSpeechIntelligibilityForm(obj).subscribe((data)=>{
+      this.columnData=Object.keys(data['result'][0])
+      this.columnData.splice(0,1)
+      this.rowData=data['result']
     })
   }
 
-  EditData(ID) {
-    //   this.histservice.getRoomEditForm(ID).subscribe(response => {
-    //   this.forms.push(response['result']);
-    // });
-  }
-
+  visitId2;
   getFormFields() {
-    this.histservice.getSTArticulationSpeechIntelligibilityForm().subscribe(data => {
+    let obj = {};
+    obj['PID']=this.PID;
+    obj['Aid']=this.appointmentId;
+    this.histservice.getSTArticulationSpeechIntelligibilityForm(obj).subscribe(data => {
+      this.visitId2 = data['Id'];
       this.forms.push(data['result']);
       //alert(JSON.stringify(data['result']));
     });
   }
+  next(){
+    this.page2=false;
+    this.page3=true;
+  }
+  previous(){
+    this.page2=false;
+    this.page1=true;
+  }
 
   SubmitData(data) {
-    if (this.ID != null && this.ID != undefined && this.ID != "") {
-      data["PID"] = this.ID;
+    if (this.PID != null && this.PID != undefined && this.PID != "") {
+      data["PID"] = this.PID;
+      data['Aid'] = this.appointmentId;
+      data['Id'] = this.visitId2 == undefined ? '': this.visitId2;
       this.histservice.submitSTArticulationSpeechIntelligibilityForm(data).subscribe(response => {
         if(response.hasOwnProperty('msg')){
           this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});
         } else if(response.hasOwnProperty('err')){
           this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
         }
-        document.getElementById('closebuttonl').click();
+        // document.getElementById('closebuttonl').click();
       });
     }
     else {
@@ -75,7 +110,7 @@ export class STArticulationSpeechIntelligibilityExamComponent implements OnInit 
         } else if(response.hasOwnProperty('err')){
           this.toast.error({detail:"Error Message",summary:response['err'],duration:ApiService.PopupTimeout});
         }
-        document.getElementById('closebuttonl').click();
+        // document.getElementById('closebuttonl').click();
       });
 
     }

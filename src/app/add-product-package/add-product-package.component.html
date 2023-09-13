@@ -1,4 +1,100 @@
-<dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)"
+<!-- <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)"
     [submitButtonTitle]="submitButtonTitle">
 
-</dynamic-form-builder>
+</dynamic-form-builder> -->
+
+<form [formGroup]="form" (ngSubmit)="onSubmit(form.value)">
+    <div class="row">
+        <div class="col-md-4">
+            <label>Package Name<span class="text-red">*</span></label>
+            <input type="text" formControlName="packageName" id="packageName" name="packageName" class="form-control"
+            [ngClass]="{'is-invalid':submitted && form.controls['packageName'].errors}">
+        </div>
+        <div class="col-md-4">
+            <label>Service Name</label>
+            <ng-multiselect-dropdown
+             [settings]="dropdownSettings"
+            
+             formControlName="serviceName"
+            
+             [data]="forms3"
+             [value]="forms3.keys">
+           </ng-multiselect-dropdown>
+            <!-- <select name="serviceName" id="serviceName" formControlName="serviceName" class="form-select">
+              <option value="" disabled selected hidden>-- Select --</option>
+              <option *ngFor="let data of forms3" [value]="data.key">{{data.label}}</option>
+            </select> -->
+        </div>
+        <div class="col-md-4">
+            <label>Branch Name</label>
+            <ng-multiselect-dropdown
+             [settings]="dropdownSettings"
+            
+             formControlName="branchName"
+            
+             [data]="forms4"
+             [value]="forms4.keys">
+           </ng-multiselect-dropdown>
+            <!-- <select name="serviceName" id="serviceName" formControlName="serviceName" class="form-select">
+              <option value="" disabled selected hidden>-- Select --</option>
+              <option *ngFor="let data of forms3" [value]="data.key">{{data.label}}</option>
+            </select> -->
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-md-3">
+            <label>Price<span class="text-red">*</span></label>
+            <input type="text" formControlName="price" id="price" name="price" class="form-control"
+            [ngClass]="{'is-invalid':submitted && form.controls['price'].errors}">
+        </div>
+        <div class="col-md-3">
+            <label>Sessions<span class="text-red">*</span></label>
+            <input type="text" formControlName="sessions" id="sessions" name="sessions" class="form-control"
+            [ngClass]="{'is-invalid':submitted && form.controls['sessions'].errors}">
+        </div>
+        <div class="col-md-3">
+            <label>Total Cost</label>
+            <input type="text" formControlName="totalCost" id="totalCost" name="totalCost" class="form-control"
+            [ngClass]="{
+                'is-invalid':form.controls['totalCost'].errors}">
+        </div>
+           <div class="col-md-3">
+            <label>Validity<span class="text-red">*</span></label>
+            <input type="text" formControlName="validity" id="validity" name="validity" class="form-control"
+            [ngClass]="{'is-invalid':submitted && form.controls['validity'].errors}" >
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label">Package Price</label>
+            <input type="text"  id="packagePrice" name="packagePrice" formControlName="packagePrice" class="form-control"
+            [ngClass]="{'is-invalid':form.controls['packagePrice'].errors}">
+        </div>
+         <div class="col-md-3">
+            <label class="form-label">Tax</label>
+            <input type="text"  id="tax" name="tax" formControlName="tax" class="form-control"
+            [ngClass]="{'is-invalid':form.controls['tax'].errors}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Total<span class="text-red">*</span></label>
+            <input type="text"  id="total" name="total" formControlName="total" class="form-control"
+            [ngClass]="{'is-invalid':submitted && form.controls['total'].errors}">
+            <div class="text-red" *ngIf="form.controls['total'].hasError('pattern')">Enter a valid number</div>
+
+        </div>
+        <div class="col-md-3">
+            <label>Status<span class="text-red">*</span></label>
+            <select name="status" id="status" formControlName="status" class="form-select"
+            [ngClass]="{'is-invalid':submitted && form.controls['status'].errors}">
+                <option value="" disabled selected hidden>--Select--</option>
+                <option value="1">Active</option>
+                <option value="2">In Active</option>
+            </select>
+        </div>
+    </div>
+        <div class="col-md-12 m-2 d-flex justify-content-center">
+          <button type="submit" [disabled]="isButtonDisabled"
+          class="btn btn-outline-primary text-uppercase">Submit</button>
+        </div>
+</form>

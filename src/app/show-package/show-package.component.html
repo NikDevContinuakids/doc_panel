@@ -1,0 +1,114 @@
+<!--
+<div
+  class="modal fade"
+  id="dynamicCModal"
+  tabindex="-1"
+  aria-labelledby="viewPackageModalLabel"
+  aria-hidden="true"
+  #viewPackageModal
+>
+  <div class="modal-dialog modal-xs modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+         headerName
+        </h5>
+        <button
+          type="button"
+          #closebutton
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        hello
+        <app-package-usage></app-package-usage>
+      </div>
+    </div>
+  </div>
+</div> -->
+<div class="modal fade" id="viewPackageModal" tabindex="-1" aria-labelledby="viewPackageModalLabel" aria-hidden="true"
+  #viewPackageModal>
+  <div class="modal-dialog modal-dialog-centered modal-centered">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between bg-info text-white">
+        <div>NAME: {{packageName}}</div> &nbsp; &nbsp; &nbsp;
+        <div>Total: {{TotalSessions}} </div> &nbsp; &nbsp; &nbsp;
+        <div> Availed : {{UsedSessions}}</div> &nbsp; &nbsp;
+        <button type="button" #closebutton id="closebutton" class="btn-close" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+
+
+        <div *ngFor="let data of packageData"  class="px-1">
+          <!-- <button type="button" class="btn btn-outline-primary float-end"  data-bs-dismiss="modal"  aria-label="Close"  routerLink="/patient/view-package" [queryParams]="{PackageId: data.PackageId}">View</button> -->
+          <button type="button" class="float-end" data-bs-dismiss="modal"
+          aria-label="Close" routerLink="/patient/view-package" [queryParams]="{PackageId:data.PackageId}">View</button>
+          <div>Service Name: &nbsp;{{data.ServiceName}}</div>
+          <div>Scheduled Time: &nbsp;{{data.ConsultTime}}</div>
+          <div>HCP Name: &nbsp;{{data.DoctorName}}</div>
+          <div>Session: &nbsp;{{data.sessionNo}}</div>
+
+          <hr/>
+      </div>
+
+
+
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- <dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds" (onSubmit)="searchData($event)">
+</dynamic-search-builder> -->
+
+<div class="col-12">
+  <h5> Packages
+
+    <!-- <button type="button" class="btn btn-secondary float-end btn-sm mb-2" [queryParams]="{PID:PID}"
+    [routerLink]="['/patient/add-package']">
+    <i class="bi bi-plus-lg"></i> Add Package</button> -->
+
+
+  </h5>
+  <div class="row d-flex justify-content-between my-2">
+    <!-- <label for="search" class="col-sm-1 col-form-label">Search</label> -->
+    <div class="col-sm-3">
+        <!-- <input id="search" class="form-control" [(ngModel)]="filterString" (ngModelChange)="getTableFields()" /> -->
+        <input id="search" placeholder="Search" class="form-control" [(ngModel)]="filterString" />
+
+    </div>
+    <div class="col-sm-3">
+      <button type="button" class="btn btn-secondary float-end btn-sm mb-2 mx-1" [queryParams]="{PID:PID}"
+    [routerLink]="['/patient/present-package']">
+    <i class="bi bi-plus-lg"></i> Preset Package</button>
+    </div>
+</div>
+  <div class="table-responsive">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-dark">
+          <th scope="col" *ngFor="let columnName of columnData">{{columnName}}</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor = "let data of rowData| filter: filterString">
+          <td *ngFor="let columnName of columnData;">{{data[columnName]}}</td>
+          <td>
+            <div class="row">
+              <div class="col text-end"><a data-bs-toggle="modal" data-bs-target="#viewPackageModal"(click)="viewPackageDetail(data['ID'])"
+                style="font-size: 15px;"><i class="bi bi-eye-fill"></i></a></div>
+              <!-- <div class="col text-start">
+                <a class="text-danger" style="font-size: 15px;" *ngIf="data.Usage['0']=='0'">
+                  <i class="bi bi-trash"></i></a>
+              </div> -->
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

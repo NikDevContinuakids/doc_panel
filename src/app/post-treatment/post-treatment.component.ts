@@ -10,8 +10,8 @@ import { historyService } from '../common/services/history.service';
 export class PostTreatmentComponent implements OnInit {
   public forms: any[] = [];
   public form: FormGroup;
-  ID: string; 
-  PID: string; 
+  ID: string;
+  PID: string;
   constructor(private histservice: historyService,
   private fb: FormBuilder) {
     this.form = this.fb.group({
@@ -29,12 +29,11 @@ export class PostTreatmentComponent implements OnInit {
   getFormFields() {
     this.histservice.AddservicePostTreatmentForm().subscribe(data => {
       this.forms.push(data['result']);
-      // alert(JSON.stringify(data['result'])); 
+      // alert(JSON.stringify(data['result']));
     });
   }
 
   addForm(): void {
-    debugger;
     (this.form.get('PostTreatment') as FormArray).push(
       this.fb.control(null)
     );
@@ -44,25 +43,23 @@ export class PostTreatmentComponent implements OnInit {
     (this.form.get('PostTreatment') as FormArray).removeAt(index);
   }
   getPostTreatmentFormControls(): AbstractControl[] {
-    debugger;
     return (<FormArray> this.form.get('PostTreatment')).controls
   }
 
   send(data) {
-    debugger;
     // alert(this.form.value);
-    if (this.ID != null && this.ID != undefined && this.ID != "") {  
+    if (this.ID != null && this.ID != undefined && this.ID != "") {
       data["ID"] =this.ID;
-      this.histservice.submitservicePostTreatment(data).subscribe(response => {  
-        alert(response.msg);       
-      });     
-    }  
-    else{  
+      this.histservice.submitservicePostTreatment(data).subscribe(response => {
+        alert(response.msg);
+      });
+    }
+    else{
       data["PID"] =this.PID;
-      this.histservice.submitservicePostTreatment(data).subscribe(response => {  
-        alert(response.msg);       
-      });  
-    }      
+      this.histservice.submitservicePostTreatment(data).subscribe(response => {
+        alert(response.msg);
+      });
+    }
   }
 
 }

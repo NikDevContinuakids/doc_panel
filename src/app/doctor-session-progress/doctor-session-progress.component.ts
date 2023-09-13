@@ -10,30 +10,33 @@ import { PatientService } from '../common/services/patient.service';
 export class DoctorSessionProgressComponent implements OnInit {
 
   form: any[] = [];
-  id: any;
   PID: any;
   Mode: any;
   constructor(private patientService: PatientService,
     private route: ActivatedRoute) {}
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
-      if (params['queryParams']) {
-        let obj = JSON.parse(params['queryParams']);
-        this.id = obj['ID'];
-        this.PID = obj['PID'];
-        this.Mode = obj['Mode'];
-      }
-    });
-
-    this.getDetails();
+    
+    // this.PID = JSON.parse(localStorage.getItem('patientPid'));
+      this.route.queryParams.subscribe(params=>{
+        this.PID=params['PID']
+      })
+    // this.getDetails();
+    this.getAllSession();
   }
+getAllSession(){
 
-  getDetails() {
-    this.patientService.getSessionProgress().subscribe(response => {
-      this.form = response['result'];
-    });
-  }
+ let obj={}
+ obj['PID']=this.PID
+  this.patientService.patientSessionNotes(obj).subscribe(response => {
+        this.form = response['result'];
+      });
+}
+  // getDetails() {
+  //   this.patientService.getSessionProgress(this.PID).subscribe(response => {
+  //     this.form = response['result'];
+  //   });
+  // }
 
   addModelHeader(patientId) {}
 }

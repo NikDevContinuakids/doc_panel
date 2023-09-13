@@ -1,0 +1,113 @@
+
+<div class="row">
+    <div class="col-md-6">
+        <app-navigation></app-navigation>
+        <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a href="/patient/patient-details">Patient</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Show Patient Profile</li>
+          </ol>
+        </nav>
+    </div>
+   </div>
+   <div class="col-md-6 mt-3">
+    <h5><strong>UHID : {{UHID}} ({{patientName}})</strong> </h5>
+   </div>
+  </div>
+<div class="row g-4">
+    <div class="col-md-3 fullheight px-0" >
+        <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical" >
+
+            <button *ngFor="let item of Profiles; let i=index;"
+            (click)="getUrlId(item.urlId)"
+            [ngClass]="[menuData=='editProfile' && i==0?'active':'',menuData=='appoint'
+            && i==1?'active':'',menuData=='files' && i==2?'active':'',menuData=='credit'
+            && i==3?'active':''
+            ,menuData=='consentForm' && i==4?'active':'',menuData=='package'
+            && i==5?'active':'',menuData=='invoice' && i==6?'active':''
+            ,menuData=='coupon' && i==7?'active':'',menuData=='partner'
+            && i==8?'active':''
+            ,menuData=='loyalty' && i==9?'active':'']" class="nav-link" [attr.id]="item['MenuID']"
+            data-bs-toggle="pill"
+                [attr.data-bs-target]="'#' + item['target']" [attr.type]="item['type']" role="tab"
+                [attr.aria-controls]="item['target']" aria-selected="false">
+
+                {{item.label}}
+
+            </button>
+
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="tab-content" id="v-pills-tabContent">
+            <div class="tab-pane fade show" [ngClass]="menuData=='editProfile'?'active':''" id="v-pills-editProfile" role="tabpanel"  aria-labelledby="v-pills-editProfile-tab"
+            tabindex="0" >
+                <app-patient-registration></app-patient-registration>
+             </div>
+            <div class="tab-pane fade show" [ngClass]="menuData=='appoint' ?'active':''" id="v-pills-appointment" role="tabpanel"  aria-labelledby="v-pills-appointment-tab"
+            tabindex="0" >
+                <app-show-appointments></app-show-appointments>
+                <!-- <app-add-patient-appointments></app-add-patient-appointments> -->
+            </div>
+            <div class="tab-pane fade show" [ngClass]="menuData=='files'?'active':''" id="v-pills-upload" role="tabpanel"  aria-labelledby="v-pills-upload-tab"
+            tabindex="0" >
+                <app-showpatient-files></app-showpatient-files>
+            </div>
+            <!-- <div class="tab-pane fade show" [ngClass]="menuData=='consentForm'?'active':''" id="v-pills-consent" role="tabpanel"  aria-labelledby="v-pills-consent-tab"
+            tabindex="0" >
+                <app-consent-forms></app-consent-forms>
+            </div> -->
+            <div class="tab-pane fade show" [ngClass]="menuData=='credit'?'active':''" id="v-pills-credit" role="tabpanel"  aria-labelledby="v-pills-credit-tab"
+            tabindex="0" >
+            <app-patient-credit></app-patient-credit>
+            </div>
+            <div class="tab-pane fade show" [ngClass]="menuData=='consentForm'?'active':''" id="v-pills-consent" role="tabpanel"  aria-labelledby="v-pills-consent-tab"
+            tabindex="0" >
+            <app-consent-forms></app-consent-forms>
+
+            </div>
+            <div class="tab-pane fade show" [ngClass]="menuData=='package'?'active':''" id="v-pills-package" role="tabpanel"  aria-labelledby="v-pills-package-tab"
+            tabindex="0" >
+                <app-show-package></app-show-package>
+            </div>
+            <div class="tab-pane fade show" [ngClass]="menuData=='invoice'?'active':''" id="v-pills-invoice" role="tabpanel"  aria-labelledby="v-pills-invoice-tab"
+            tabindex="0" >
+                <app-show-invoice></app-show-invoice>
+            </div>
+            <!-- <div class="tab-pane fade" id="v-pills-profile" role="tabpanel"  aria-labelledby="v-pills-profile-tab"
+            tabindex="0" >
+                <app-consent-forms></app-consent-forms>
+            </div> -->
+            <div class="tab-pane fade show"  [ngClass]="menuData=='coupon'?'active':''" id="v-pills-coupon" role="tabpanel"  aria-labelledby="v-pills-coupon-tab"
+            tabindex="0" >
+                <app-show-coupon></app-show-coupon>
+            </div>
+            <div class="tab-pane fade show"  [ngClass]="menuData=='partner'?'active':''" id="v-pills-partnerOrgs" role="tabpanel"  aria-labelledby="v-pills-partnerOrgs-tab"
+            tabindex="0" >
+                <app-view-partner-orgs></app-view-partner-orgs>
+            </div>
+            <div class="tab-pane fade show"  [ngClass]="menuData=='loyalty'?'active':''" id="v-pills-loyaltyPoints" role="tabpanel"  aria-labelledby="v-pills-loyaltyPoints-tab"
+            tabindex="0" >
+                <app-loyalty-points></app-loyalty-points>
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- <select class="form-control selectpicker my-5"  data-live-search="true" style="display:block !important;">
+    <option >Hot Dog, Fries and a Soda</option>
+    <option >Burger, Shake and a Smile</option>
+    <option >Sugar, Spice and all things nice</option>
+  </select> -->
+
+
+
+
+
+

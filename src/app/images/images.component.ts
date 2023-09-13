@@ -41,7 +41,6 @@ uploadFile(event: any) {
 }
 
 SubmitData(data) {
-  debugger;
   this.formData = new FormData();
   let obj = {
     'ID': ''

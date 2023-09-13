@@ -18,32 +18,32 @@ export class AboutComponent implements OnInit {
   public form: FormGroup;
   submitButtonTitle: string;
   formData: any;
+  data: any;
+  columnData :any[] = [];
+  rowData :any[] = [];
   Id: string;
   title: string;
-
   myFiles: any[] = [];
-  PID: string;
-    constructor(    private histservice: historyService,private adService: AdService, 
+    constructor(    private histservice: historyService,private adService: AdService,
           private route: ActivatedRoute,
           private api: ApiService,
     private router: Router
     ) { }
-    columnData :any[] = [];
-    rowData :any[] = [];
+
 
   ngOnInit(): void {
     // let myCompOneObj = new ServicesComponent  ( histservice:AdService, ActivatedRoute, historyService);
 
-    ApiService.serviceEdit.subscribe((data: string) => {
-      this.Id = data;
-      this.router.navigate(
-        ['.'],
-        {
-          relativeTo: this.route,
-          queryParams: { Id: data },
-          queryParamsHandling: 'merge'
-        });
-    });
+    // ApiService.serviceEdit.subscribe((data: string) => {
+    //   this.Id = data;
+    //   this.router.navigate(
+    //     ['.'],
+    //     {
+    //       relativeTo: this.route,
+    //       queryParams: { Id: data },
+    //       queryParamsHandling: 'merge'
+    //     });
+    // });
 
    if(!this.Id){
      this.getFormFields();
@@ -56,7 +56,13 @@ export class AboutComponent implements OnInit {
    }
 
 
-    
+  //  ApiService.submitAllForm.subscribe( (data)=>{
+
+  // this.onFileChange(event)
+  //   this.SubmitData(data)
+  // })
+
+    console.log(this.SubmitData(this.data))
   }
 EditData(Id){
   this.histservice.EditServicesForm(Id).subscribe(data => {
@@ -65,9 +71,10 @@ EditData(Id){
       this.forms.push(data['result']);
     }
 
-    // alert(JSON.stringify(data['result'])); 
+    // alert(JSON.stringify(data['result']));
   });
 }
+
 
 getFormFields() {
   this.histservice.AddServicesForm().subscribe(data => {
@@ -77,7 +84,7 @@ getFormFields() {
     } else if (data.hasOwnProperty('err')) {
 
     }
-    // alert(JSON.stringify(data['result'])); 
+    // alert(JSON.stringify(data['result']));
   });
 }
 
@@ -98,7 +105,6 @@ getFormFields() {
   }
 
   SubmitData(data) {
-    debugger;
     this.formData = new FormData();
     let obj = {
       'fee': data.fee,
@@ -110,11 +116,11 @@ getFormFields() {
       'Branch':data.Branch,
       'ID':''
     }
-    if (this.Id)  
+    if (this.Id)
     obj["ID"] =this.Id;
 
     this.formData.append('data', JSON.stringify(obj));
-    if(this.myFiles.length > 0){ 
+    if(this.myFiles.length > 0){
     for (var i = 0; i < this.myFiles.length; i++) {
       this.formData.append("files[]", this.myFiles[i], this.myFiles[i].name);
     }
@@ -124,10 +130,15 @@ getFormFields() {
   }
     this.histservice.submitServicesForm(this.formData).subscribe(response => {
       alert(response.msg);
-      ApiService.closeModal2.next('1');  
+      // ApiService.closeModal2.next('1');
     });
   }
 
 
 
 }
+
+
+
+
+

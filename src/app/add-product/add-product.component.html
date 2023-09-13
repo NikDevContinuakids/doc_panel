@@ -1,25 +1,36 @@
 <div class="tab-content-new">
     <ul class="nav nav-tabs">
         <li class="nav-item">
-            <a class="nav-link active" id="about-tab" data-bs-toggle="tab"
-                data-bs-target="#about-tab-pane" type="button" role="tab"
-                aria-controls="about-tab-pane" aria-selected="true">ABOUT</a>
+            <a class="nav-link active" id="about-tab" data-bs-toggle="tab" data-bs-target="#about-tab-pane"
+                type="button" role="tab" aria-controls="about-tab-pane" aria-selected="true">ABOUT</a>
         </li>
-        <li class="nav-item">
+        <!-- <li class="nav-item">
             <a class="nav-link" id="images-tab" data-bs-toggle="tab"
                 data-bs-target="#images-tab-pane" type="button" role="tab"
-                aria-controls="images-tab-pane" aria-selected="false">IMAGES</a>
-        </li>
+                aria-controls="images-tab-pane" aria-selected="true">IMAGES</a>
+        </li> -->
     </ul>
     <div class="tab-content border" id="myTabContent">
-        <div class="tab-pane fade show active" id="about-tab-pane" role="tabpanel"
-            aria-labelledby="about-tab" tabindex="0">
+        <div class="tab-pane fade show active" id="about-tab-pane" role="tabpanel" aria-labelledby="about-tab"
+            tabindex="0">
+            <span class="p-0 m-0">(Note*)
+            </span>
+            <br>
+            <span>1.File size less than 1 MB
+              </span>
+              <br>
+              <span>2. Aspect Ratio 1:1 (h:w)</span>
 
-            <app-product-about></app-product-about>            
+            <dynamic-form-builder *ngFor="let form of forms" [fields]="form" (onSubmit)="SubmitData($event)"
+                (change)="onFileChange($event)" [submitButtonTitle]="submitButtonTitle">
+            </dynamic-form-builder>
+
+
+            <!-- <app-product-about></app-product-about>-->
         </div>
-        <div class="tab-pane fade show" id="images-tab-pane" role="tabpanel"
+        <!-- <div class="tab-pane fade show" id="images-tab-pane" role="tabpanel"
             aria-labelledby="images-tab" tabindex="0">
             <app-images></app-images>
-        </div>
+        </div> -->
     </div>
-</div>             
+</div>

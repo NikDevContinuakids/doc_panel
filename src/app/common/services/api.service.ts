@@ -30,7 +30,7 @@ export class ApiService {
   subscription4: Subscription;
   subscription5: Subscription;
   subscription6: Subscription;
-
+  viewParticularData;
   private options;
   static API_URL: any;
   static PopupTimeout: number;
@@ -43,6 +43,10 @@ export class ApiService {
   static deductQuantity = new BehaviorSubject('');
   static productCategoryEdit = new BehaviorSubject('');
   static productAboutEdit = new BehaviorSubject('');
+  static preTreatmentEdit = new BehaviorSubject('');
+  static addStaffEdit = new BehaviorSubject('');
+  static submitAllForm = new BehaviorSubject('');
+  static historyCardData = new BehaviorSubject('');
 
   // button click
   static closeModal1 = new BehaviorSubject('');
@@ -52,13 +56,21 @@ export class ApiService {
   static closeModal5 = new BehaviorSubject('');
   static closeModal6 = new BehaviorSubject('');
   static closeModal7 = new BehaviorSubject('');
+  static closeModal11 = new BehaviorSubject('');
+  static closeModal12 = new BehaviorSubject('');
 
   constructor(
     private httpClient: HttpClient,
     // private dbService: NgxIndexedDBService,
     private router: Router
   ) {}
-
+  setVIiewParticularData(data){
+    this.viewParticularData=data
+  }
+  getVIiewParticularData(){
+    debugger;
+    return this.viewParticularData
+  }
   onFirstComponentButtonClick() {
     this.invokeFirstComponentFunction.emit();
   }

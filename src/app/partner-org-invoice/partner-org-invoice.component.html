@@ -1,0 +1,276 @@
+
+ <div class="col-sm-12 col-md-9 col-lg-9 p-0">
+  <app-navigation></app-navigation>
+</div>
+
+
+<div class="col-sm-12 col-md-9 col-lg-9 mt-3 p-0">
+  <div class="d-flex justify-content-between">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page"><a href="/doctor-appointment">Doctor Appointment</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Parner Organisation Invoice</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+<div class="d-flex justify-content-center">
+    <div class="col-sm-12  invoicediv">
+        <form [formGroup]="form" (ngSubmit)="submitData(form.value)">
+          
+    
+          
+          <div class="row">
+            <div class="col-md-3">
+              <h5>Invoice Total</h5>
+            </div>
+
+            <div class="col-md-5">
+              <strong>Service Name<span class="text-red">*</span>
+                <input type="text" disabled="true" id="serviceName" name="serviceName" formControlName="serviceName" class="form-control"
+               >
+              </strong>
+              </div>
+            <div class="col-md-4">
+              <strong>Total Fee<span class="text-red">*</span>
+                <input type="text" disabled="true" id="totalFee" name="totalFee" formControlName="totalFee" class="form-control"
+               >
+              </strong>
+              </div>
+           
+
+           
+
+
+        </div>
+            <div class="row">
+                <div class="col-md-3">
+                  <h5>Invoice Total</h5>
+                </div>
+    
+                <div class="col-md-9">
+                  <strong>Total Payable<i class="bi bi-currency-rupee"></i><span class="text-red">*</span>
+                    <input type="text" disabled="true" id="totalPayable" name="totalPayable" formControlName="totalPayable" class="form-control"
+                   >
+                  </strong>
+                  </div>
+               
+    
+               
+    
+    
+            </div>
+    
+            
+    
+    
+          
+    
+    
+           <div class="row">
+               <div class="col-md-3">
+                  <h5>Amount Paid</h5>
+               </div>
+    
+               <div class="col-md-3">
+                  <label class="form-label">Paid by Partner Organisation(INR)<span class="text-red">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                    <input type="text" id="paidByPartner" (change)="change1($event)" name="paidByPartner" formControlName="paidByPartner" class="form-control"
+                   >
+                  </div>
+                </div>
+    
+                <div class="col-md-2">
+                  <label class="form-label">Paid by Patient (INR)</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                    <input type="text"  id="paidByPatient" (change)="change2($event)" name="paidByPatient" formControlName="paidByPatient" class="form-control">
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">Due Balance (INR)</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                    <input type="text"  id="dueBalance" name="dueBalance" formControlName="dueBalance" class="form-control">
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <input type="checkbox"(change)=settle($event) formControlName="settleCheckBox"> <label class="form-label">Settle By Center (INR)</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                    <input type="text" readonly id="settleByCenter"  name="settleByCenter" formControlName="settleByCenter" class="form-control">
+                  </div>
+                </div>
+           </div>
+    
+    
+           <div class="row">
+               <div class="col-md-3">
+                  <h5>Payment Mode</h5>
+               </div>
+    
+    
+              
+    
+                  <div class="col-md-1 px-2">
+                  <div class="card py-2 bg-primary bg-opacity-25">
+                    <div class="form-check">
+                      <!-- <input class="form-check-input" type="checkbox" value="" id="cashcheckbox"> -->
+                      <label class="form-check-label" for="cashcheckbox">
+                        <strong>Cash (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                      </label>
+                    </div>
+    
+                    <input type="text" id="cash" name="cash"  formControlName="cash"
+                       class="form-control" value="0"  [ngClass]="{
+                        'is-invalid': submitted && form.controls['cash'].errors}" >
+                        <div *ngIf="submitted && form.controls['cash'].errors" class="invalid-feedback">
+                        </div>
+    
+                  </div>
+                </div>
+    
+    
+                   <div class="col-md-1 px-1">
+                      <div class="card py-2 bg-success bg-opacity-25">
+                          <div class="form-check">
+                            <label class="form-check-label" for="cardCheckbox">
+                              <strong>Card (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                            </label>
+                          </div>
+    
+                          <input type="text" id="card" name="card"formControlName="card" class="form-control" value="0"
+                          [ngClass]="{
+                            'is-invalid': submitted && form.controls['card'].errors}">
+                            <div *ngIf="submitted && form.controls['card'].errors" class="invalid-feedback">
+                            </div>
+                      </div>
+                   </div>
+    
+    
+                   <div class="col-md-1 px-1">
+                      <div class="card py-2 bg-info bg-opacity-25">
+                          <div class="form-check">
+                            <label class="form-check-label" for="chequeCheckbox">
+                              <strong>Cheque (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                            </label>
+                          </div>
+    
+                          <input type="text" id="cheque"name="cheque" formControlName="cheque" class="form-control" value="0"
+                          [ngClass]="{
+                            'is-invalid': submitted && form.controls['cheque'].errors}">
+                            <div *ngIf="submitted && form.controls['cheque'].errors" class="invalid-feedback">
+                            </div> 
+                      </div>
+                   </div>
+    
+    
+                   <div class="col-md-1 px-1">
+                      <div class="card py-2 bg-warning bg-opacity-25">
+                          <div class="form-check">
+                            <label class="form-check-label" for="onlineCheckbox">
+                              <strong>Online (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                            </label>
+                          </div>
+    
+                          <input type="text" id="online" name="online" formControlName="online" class="form-control" value="0"
+                          [ngClass]="{
+                            'is-invalid': submitted && form.controls['online'].errors}">
+                            <div *ngIf="submitted && form.controls['online'].errors" class="invalid-feedback">
+                            </div>
+                      </div>
+                   </div>
+    
+    
+                   <div class="col-md-1 px-1">
+                      <div class="card py-2 bg-secondary bg-opacity-25">
+                          <div class="form-check">
+                            <label class="form-check-label" for="upiCheckbox">
+                              <strong>UPI (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span></strong>
+                            </label>
+                          </div>
+    
+                          <input type="text" id="upi" name="upi" formControlName="upi"  class="form-control" value="0"
+                          [ngClass]="{
+                            'is-invalid': submitted && form.controls['upi'].errors}">
+                            <div *ngIf="submitted && form.controls['upi'].errors" class="invalid-feedback">
+                            </div>
+                      </div>
+                   </div>
+    
+    
+                   <div class="col-md-2 px-2">
+                      <div class="card py-2 bg-danger bg-opacity-25">
+                          <div class="form-check">
+                            <label class="form-check-label" for="prepaidCheckbox">
+                              <strong>Prepaid (<i class="bi bi-currency-rupee"></i>)<span class="text-red">*</span> &nbsp; &nbsp; Balance : {{prepaidBalance}}</strong>
+                            </label>
+                          </div>
+    
+                          <input type="text" id="prepaid" name="prepaid"formControlName="prepaid" class="form-control" value="0"
+                          [ngClass]="{
+                            'is-invalid': submitted && form.controls['prepaid'].errors}" >
+                            <div *ngIf="submitted && form.controls['prepaid'].errors" class="invalid-feedback">
+                            </div>
+                      </div>
+                   </div>
+    
+              
+           </div>
+    
+    
+           <div class="row">
+               <div class="col-md-3">
+                  <h5>Payment Details</h5>
+               </div>
+    
+               <div class="col-md-3">
+                  <label class="form-label">Bank Name</label>
+                  <input type="text" id="bankName" name="bankName" formControlName="bankName" class="form-control" placeholder="">
+               </div>
+    
+               <div class="col-md-3" *ngFor="let data of forms3">
+                <label class="form-label"><h6>Card Type</h6></label>
+                <!-- <input type="text" id="cardType" name="cardType" formControlName="cardType" class="form-control" placeholder=""> -->
+                <select name="cardType" id="cardType"  class="form-select" formControlName="cardType"
+               >
+                <option value="" disabled selected hidden>Please Select</option>
+                  <option *ngFor="let data2 of data.CardType" [value]="data2.key">
+                   {{data2.label}}
+                  </option>
+              </select>
+              </div>
+    
+               <div class="col-md-3" >
+                  <label class="form-label">Card # last 4 digit</label>
+                  <input type="text" id="lastDigits" name="lastDigits" formControlName="lastDigits" class="form-control" placeholder="">
+               </div>
+           </div>
+    
+    
+    
+           <div class="row">
+               <div class="col-md-3">
+                  <h5>Transaction ID / Comments</h5>
+               </div>
+    
+               <div class="col-md-9">
+                  <textarea id="comments" name="comments" formControlName="comments" class="form-control" placeholder="Transation ID / Comments"></textarea>
+               </div>
+          </div>
+    
+    
+          <div class="row mb-5">
+                <div class="col-md-12 my-3">
+                  <button type="submit"
+                  class="btn btn-outline-primary text-uppercase">Save Invoice</button>
+                </div>
+          </div>
+    
+         
+    
+     </form>
+    </div>
+</div>

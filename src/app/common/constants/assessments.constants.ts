@@ -3,6 +3,8 @@ export class AssessemntConstants {
         public static getAssessmentForm: string = 'getAssessmentForm';
         public static getAddCKASAssessmentForm: string = 'getAddCKASAssessmentForm';
         public static getAddPHQAssessmentForm: string = 'getAddPHQAssessmentForm';
+        public static viewPHQAssessmentForm: string = 'viewPHQAssessmentForm';
+        public static viewHARSAssessmentForm: string = 'viewHARSAssessmentForm';
         public static getAddHARSAssessmentForm: string = 'getAddHARSAssessmentForm';
         public static getAddHRDSAssessmentForm: string = 'getAddHRDSAssessmentForm';
 

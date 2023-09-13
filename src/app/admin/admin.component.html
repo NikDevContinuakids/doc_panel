@@ -1,0 +1,152 @@
+
+
+
+
+
+<!-- Modal -->
+
+
+
+
+<div class="modal fade" id="dynamicCompModal"  #dynamicCompModal>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ headerName }}
+                </h5>
+                <button type="button" #closebutton  id="closebutton" class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <app-ad-banner [ads]="ads" [componentName]="headerName"></app-ad-banner>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end modal -->
+
+
+<div class="row">
+<div class="col-md-12">
+  <!-- <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+    <img src="/assets/styles/images/load.gif" />
+  </div> -->
+  <div class="pt-2">
+    <a
+            title="Back"
+            (click)="goBack()"
+            class="backbutton"
+            >
+            <i class="bi bi-arrow-left-circle-fill"></i> Back
+</a>
+  </div>    
+
+    <div class="d-flex justify-content-between">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Admin</li>
+      </ol>
+    </nav>
+</div>
+</div>
+</div>
+<div class="text-center">
+    <span class="lead text-primary">{{notRights}}</span>
+  </div>
+<div class="row g-4" *ngIf="rightsDataView">
+    <div class="col-md-3 fullheight fullheightAdmin px-0">
+        <div class="nav flex-column nav-pills is
+        v-pills-tab" role="tablist" aria-orientation="vertical">
+            <button *ngFor="let item of admin; let i=index"  class="nav-link"
+           (click)="adminButton(i,item.routingUrl)"
+            [ngClass]="i==adminId?'active':''" [attr.id]="item['MenuID']" data-bs-toggle="pill"
+            [attr.data-bs-target]="'#' + item['target']" [attr.type]="item['type']" role="tab"
+            [attr.aria-controls]="item['target']" aria-selected="false">
+                {{item.label}}
+                
+            </button>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <router-outlet></router-outlet>
+        <!-- <div class="tab-content" id="v-pills-tabContent">
+            <div class="tab-pane fade show" [ngClass]="adminId==0?'active':''" id="v-pills-reports" role="tabpanel"
+            aria-labelledby="v-pills-reports-tab"
+                tabindex="0">
+                <app-reports></app-reports>
+
+            </div>
+            <div class="tab-pane fade show"[ngClass]="adminId==1?'active':''" id="v-pills-referredBy" role="tabpanel"
+            aria-labelledby="v-pills-referredBy-tab"
+                tabindex="0">
+                <app-show-referred-by-doctor></app-show-referred-by-doctor>
+
+            </div>
+            
+            <div class="tab-pane fade show" [ngClass]="adminId==2?'active':''" id="v-pills-organisation" role="tabpanel"
+            aria-labelledby="v-pills-organisation-tab"
+                tabindex="0">
+                
+               <app-organisation></app-organisation>
+            </div>
+            <div class="tab-pane fade show" [ngClass]="adminId==3?'active':''" id="v-pills-clinic" role="tabpanel"
+            aria-labelledby="v-pills-clinic-tab"
+                tabindex="0">
+                <app-clinic></app-clinic>
+
+            </div>
+            <div class="tab-pane fade show" [ngClass]="adminId==4?'active':''" id="v-pills-room" role="tabpanel"
+            aria-labelledby="v-pills-room-tab"
+                tabindex="0">
+                <app-room></app-room>
+
+            </div>
+            <div class="tab-pane fade show" [ngClass]="adminId==5?'active':''" id="v-pills-patient" role="tabpanel"
+            aria-labelledby="v-pills-patient-tab"
+                tabindex="0">
+                <app-patient></app-patient>
+
+            </div>
+            <div class="tab-pane fade" [ngClass]="adminId==6?'active':''" id="v-pills-doctor" role="tabpanel"
+            aria-labelledby="v-pills-doctor-tab"
+                tabindex="0">
+                <app-doctor-details></app-doctor-details>
+
+            </div>
+            <div class="tab-pane fade show"[ngClass]="adminId==7?'active':''" id="v-pills-therapist" role="tabpanel"
+            aria-labelledby="v-pills-therapist-tab"
+                tabindex="0">
+                <app-therapist></app-therapist>
+
+            </div>
+            <div class="tab-pane fade show"[ngClass]="adminId==8?'active':''" id="v-pills-addStaff" role="tabpanel"
+            aria-labelledby="v-pills-addStaff-tab"
+                tabindex="0">
+                <app-staff></app-staff>
+            </div>
+            <div class="tab-pane fade show" [ngClass]="adminId==9?'active':''" id="v-pills-userRightDetails" role="tabpanel"
+            aria-labelledby="v-pills-userRightDetails-tab"
+                tabindex="0">
+                <app-user-rights-details></app-user-rights-details>
+
+            </div>
+            <div class="tab-pane fade show"[ngClass]="adminId==10?'active':''" id="v-pills-userDetails" role="tabpanel"
+            aria-labelledby="v-pills-userDetails-tab"
+                tabindex="0">
+                <app-user-details></app-user-details>
+
+            </div>
+            <div class="tab-pane fade show"[ngClass]="adminId==11?'active':''" id="v-pills-partnerOrgs" role="tabpanel"
+            aria-labelledby="v-pills-partnerOrgs-tab"
+                tabindex="0">
+                <app-partner-orgs></app-partner-orgs>
+
+            </div>
+        </div> -->
+    </div>
+</div>
+
+<!-- <script src="https//checkout.razorpay.com/v1/checkout.js"></script> -->
+

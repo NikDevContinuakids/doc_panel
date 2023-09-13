@@ -15,6 +15,8 @@ export class PatientCreditComponent implements OnInit {
   columnData = [];
   rowData = [];
   PID: string;
+  patientId: any;
+  prepaidAmount
   constructor(
     private patientService: PatientregistrationService,
     private route: ActivatedRoute,
@@ -25,15 +27,21 @@ export class PatientCreditComponent implements OnInit {
     this.route.queryParams.subscribe(params => {
       this.PID = params['PID'];
     });
+    // this.patientId = JSON.parse(localStorage.getItem('PID'));
+
     this.getSearchField();
     this.getPatientCredit(this.PID);
   }
 
   getPatientCredit(PID) {
+    
+    // localStorage.setItem('patientID',JSON.stringify(PID));
+
     this.patientService.getPatientCredit(PID).subscribe(data => {
-      this.columnData = Object.keys(data['result'][0]);
+      this.columnData = Object.keys(data['result'][0].Tabdata[0]);
       this.columnData.splice(0, 1);
-      this.rowData = data['result'];
+      this.rowData = data['result'][0].Tabdata;
+      this.prepaidAmount=data['result'][0].Prepaid
     });
   }
 
@@ -55,7 +63,7 @@ export class PatientCreditComponent implements OnInit {
   }
 
   DeleteRow(ID) {
-    if (confirm("Are you sure to delete this?")) {
+    if (confirm("Do you want to cancel receipt?")) {
       this.patientService.DeletePatientCredit(ID).subscribe(response => {
         if(response.hasOwnProperty('msg')){
           this.toast.success({detail:"Success",summary:response['msg'],duration:ApiService.PopupTimeout});

@@ -1,0 +1,7 @@
+<p class="text-center mt-2"><strong>Send a private message to your patient</strong></p>
+<form [formGroup]="form">
+    <textarea name="sendMessage" id="sendMessage" formControlName="sendMessage" cols="30" rows="3" class="form-control"></textarea>
+    <div class="d-flex justify-content-center mt-3">
+        <button class="btn-outline-primary" (click)="submit(form.value)">SEND TO KRITARTH</button>
+    </div>
+</form>

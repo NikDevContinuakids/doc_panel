@@ -1,0 +1,87 @@
+
+
+
+<!-- <div *ngIf="showData" class="row">
+  <div class="col-md-12">
+    <app-navigation></app-navigation>
+    <div class="d-flex justify-content-between">
+    <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Clinic</li>
+        </ol>
+      </nav>
+  </div>
+  </div>
+</div> -->
+
+<div class="text-center">
+  <span class="lead text-primary">{{notRights}}</span>
+</div>
+<div *ngIf="rightsDataView==true">
+<dynamic-search-builder
+  *ngFor="let flds of searchflds"
+  [fields]="flds"
+  (onSubmit)="searchData($event)">
+</dynamic-search-builder>
+</div>
+
+<div class="col-12">
+
+    <button
+      type="button"
+      class="btn btn-secondary float-end btn-sm"
+      routerLink="/admin/admin-details/clinic-registration"
+      *ngIf="rightsDataAdd==true"
+    >
+    <i class="bi bi-plus-lg"></i> Add Clinic
+    </button>
+    <br class="clear"/>
+    <h4 *ngIf="rightsDataView==true">
+      Clinic Details
+  </h4>
+
+  <div class="table-responsive" *ngIf="rightsDataView==true">
+    <table class="table table-bordered textwrap mb-0">
+      <thead>
+        <tr class="table-dark">
+          <th scope="col" *ngFor="let columnName of columnData">
+            {{ columnName }}
+          </th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData">
+          <td *ngFor="let columnName of columnData">{{ data[columnName] }}</td>
+          <td>
+            <a
+              id="btnedit"
+              class="text-primary"
+              data-toggle="tooltip"
+              *ngIf="rightsDataEdit==true"
+              title="Edit"
+              [routerLink]="['/admin/admin-details/clinic-registration']"
+              [queryParams]="{ ID: data.ID }"
+            >
+              <i class="bi bi-pencil-square"></i>
+            </a>&nbsp;
+            <a
+              id="btndelete"
+              class="text-danger"
+              data-toggle="tooltip"
+              title="Delete"
+              *ngIf="rightsDataDelete==true"
+              (click)="deleteClinic(data.ID)"
+            >
+              <i class="bi bi-trash"></i
+            ></a>&nbsp;
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

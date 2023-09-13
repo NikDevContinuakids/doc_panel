@@ -1,0 +1,136 @@
+
+
+<div *ngIf="wechslerProfile">
+    <form [formGroup]="form">
+      <table class="table-responsive"  width="100%" cellpadding="0" cellspacing="0">
+        <thead>
+          <tr>
+            <td>
+              <table width="100% "cellpadding="5" cellspacing="5">
+                <tr>
+                  <td width="20%"><strong>SUBSET SCORES:</strong></td>
+                  <td width="80%"><input type="text" formControlName="subsetScore" name="subsetScore" class="form-control"></td>
+                </tr>
+              </table>
+            </td>
+
+          </tr>
+          <tr>
+            <td>
+              <table width="100%" cellpadding="5" cellspacing="5">
+                <tr>
+                  <td width="20%"><strong>Reading</strong></td>
+                </tr>
+              </table>
+            </td>
+
+          </tr>
+          <tr>
+            <td>
+              <table width="100% ">
+                <tr>
+                  <td width="20%"><strong>&nbsp;Subtest</strong></td>
+                  <td width="20%"><strong>Standard score</strong></td>
+                  <td width="20%"><strong>95% confidence Interval</strong></td>
+                  <td width="20%"><strong>Percentile rank</strong></td>
+                  <td width="20%"><strong>Grade Equivalent</strong></td>
+                </tr>
+              </table>
+            </td>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td width="100%">
+              <table width="100%" border="0" cellspacing="5" cellpadding="5">
+              <tr>
+                <td width="20%">Reading comprehension</td>
+                <td width="20%"><input formControlName="readingComprehensionStandardScore" name="readingComprehensionStandardScore" class="form-control" type="text"></td>
+                <td width="20%"><input  formControlName="readingComprehensionConfidenceInterval" name="readingComprehensionConfidenceInterval" class="form-control" type="text"></td>
+                <td width="20%"><input formControlName="readingComprehensionPercentileRank" name="readingComprehensionPercentileRank"  class="form-control" type="text"></td>
+                <td width="20%"><input formControlName="readingComprehensionGradeEquivalent" name="readingComprehensionGradeEquivalent"  class="form-control" type="text"></td>
+              </tr>
+              <tr class="mt-1">
+                <td width="20%">Word reading</td>
+                <td><input formControlName="wordReadingStandardScore" name="wordReadingStandardScore" class="form-control" type="text"></td>
+                <td><input formControlName="wordReadingConfidenceInterval"  name="wordReadingConfidenceInterval" class="form-control" type="text"></td>
+                <td><input formControlName="wordReadingPercentileRank" class="form-control"  name="wordReadingPercentileRank" type="text"></td>
+                <td><input formControlName="wordReadingGradeEquivalent" class="form-control" name="wordReadingGradeEquivalent" type="text"></td>
+              </tr>
+              <tr class="mt-1">
+                <td width="20%">Essay composition</td>
+                <td><input formControlName="essayCompositionStandardScore" name="essayCompositionStandardScore" class="form-control" type="text"></td>
+                <td><input formControlName="essayCompositionConfidenceInterval" name="essayCompositionConfidenceInterval" class="form-control" type="text"></td>
+                <td><input formControlName="essayCompositionPercentileRank" name="essayCompositionPercentileRank" class="form-control" type="text"></td>
+                <td><input formControlName="essayCompositionGradeEquivalent" name="essayCompositionGradeEquivalent" class="form-control" type="text"></td>
+              </tr>
+              <tr>
+                <td width="20%">Numerical operations</td>
+                <td><input formControlName="numericalOperationsStandardScore" name="numericalOperationsStandardScore"  class="form-control" type="text"></td>
+                <td><input formControlName="numericalOperationsConfidenceInterval" name="numericalOperationsConfidenceInterval" class="form-control" type="text"></td>
+                <td><input formControlName="numericalOperationsPercentileRank" name="numericalOperationsPercentileRank" class="form-control" type="text"></td>
+                <td><input formControlName="numericalOperationsGradeEquivalent" name="numericalOperationsGradeEquivalent" class="form-control" type="text"></td>
+              </tr>
+              <tr >
+                <td width="20%">Spelling</td>
+                <td><input formControlName="spellingStandardScore" name="spellingStandardScore" class="form-control" type="text"></td>
+                <td><input formControlName="spellingConfidenceInterval" name="spellingConfidenceInterval" class="form-control" type="text"></td>
+                <td><input formControlName="spellingPercentileRank" name="spellingPercentileRank" class="form-control" type="text"></td>
+                <td><input formControlName="spellingGradeEquivalent" name="spellingGradeEquivalent" class="form-control" type="text"></td>
+              </tr>
+
+            </table>
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+             <table  width="100%" border="0" cellspacing="5" cellpadding="5">
+
+                  <tr >
+                    <td width="20%">Comment:</td>
+                    <td>
+                    <textarea formControlName="comment" name="comment" class="form-control" rows="2" ></textarea>
+                    </td>
+
+                  </tr>
+                  <tr >
+                    <td width="20%">Mathematics Comment:</td>
+                    <td width="80%">
+                      <textarea formControlName="mathematicsComment" name="mathematicsComment" class="form-control" rows="2" ></textarea>
+                    </td>
+                  </tr>
+                  <tr >
+                    <td width="20%">Written Expression Comment:</td>
+                  <td width="80%">
+                    <textarea formControlName="writtenExpressionComment" name="writtenExpressionComment" class="form-control" rows="3" ></textarea>
+                  </td>
+                  </tr>
+
+             </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+       <div class="d-flex justify-content-center ">
+                <button type="submit" class="btn btn-primary mt-2"(click)="SubmitData(form.value)">Submit</button>
+            </div>
+    </form>
+</div>
+
+
+    <div class="table-responsive">
+      <table class="table table-bordered textwrap mb-0">
+        <thead>
+          <tr class="table-secondary">
+            <th *ngFor="let column of columnData">{{column}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of rowData">
+            <td *ngFor="let column of columnData">{{row[column]}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+

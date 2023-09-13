@@ -1,15 +1,39 @@
+<!-- <div>
+    <a
+            title="Back"
+            class="float-end backbutton"
+            routerLink="/master/room"
+            >
+            <i class="bi bi-arrow-left-circle-fill"></i> Back
+</a>
+  </div> -->
+  <!-- <div class="row">
+    <div class="col-md-12">
+      <app-navigation></app-navigation>
+      <div class="d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><a href="/master/room">Room</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Room Registration</li>
+          </ol>
+        </nav>
+    </div>
+    </div>
+  </div> -->
+
 <div class="row mt-12">
     <div class="col-1"></div>
     <div class="col-10">
         <div class="card h-100">
             <div class="card-body">
-                <h5 class="card-title">{{title}}</h5>
+                <h4 class="card-title"><strong>{{title}}</strong></h4>
                 <form >
-                    <dynamic-form-builder
+                    <dynamic-nonpopup-builder
                     *ngFor="let form of forms"
                     [fields]="form"
                     (onSubmit)="SubmitData($event)" [submitButtonTitle]= "submitButtonTitle">
-                  </dynamic-form-builder>
+                  </dynamic-nonpopup-builder>
             </form>
             </div>
         </div>

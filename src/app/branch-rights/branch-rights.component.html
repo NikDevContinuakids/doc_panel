@@ -1,0 +1,35 @@
+<style>
+    body { padding: 20px !important;}
+    .table th, .table td { font-size: 0.9rem;}
+    .table td a { display: block; text-decoration: none;}
+    .table td a:hover { color: #ff0000;}
+</style>
+
+
+<div class="container">
+<div class="row">
+    <div class="col-md-12">
+        <img class="mt-4" src="/assets/styles/images/continua-kids.png" width="100">
+
+        <h4 class="mt-4 mb-2">Select Branch <small class="text-muted">(Select Branch to proceed Company)</small></h4>
+
+        <div class="table-responsive">
+        <table class="table table-bordered">
+        <thead>
+            <tr class="bg-dark text-white">
+            <th style="width:5%;">S.No</th>
+            <th>Branch</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of ItemsArray;let i=index">
+            <th>{{i+1}}</th>
+            <td><a (click)="setBranchId(item)" routerLink="/dashboard">{{ item.label }}</a></td>
+            </tr>
+        </tbody>
+        </table>
+        </div>
+
+     </div>
+   </div>
+</div>

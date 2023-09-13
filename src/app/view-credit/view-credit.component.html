@@ -1,0 +1,269 @@
+<style type="text/css">
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      font: 10pt "Arial";
+      color: #666;
+    }
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -moz-box-sizing: border-box;
+    }
+    .page {
+      width: 210mm;
+      min-height: auto;
+      /* padding: 1cm; */
+      margin: 0cm auto;
+      border: 0px #D3D3D3 solid;
+      border-radius: 0px;
+      background: white;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+    .smalltext tr td {
+      font: 9pt "Arial" !important;
+    }
+    table tfoot tr td strong {
+        font-weight: 800;
+        color: #000;
+    }
+    @media print {
+      .hideOnPrint {
+	  visibility: hidden;
+	}
+	#downloadInvoice {
+	  visibility: visible;
+	  position: absolute;
+	  left: 0;
+	  top: 0;
+	}
+  }
+    </style>
+    <div class="hideOnPrint">
+    <div id="loader">
+        <style>
+          .application-loading-container {
+            width: 99%;
+          height: 88vh;
+          position: absolute;
+          z-index: 9999;
+            /* display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 78vh; */
+          }
+
+          .application-loading-box {
+            width: 300px;
+            margin: 0px;
+            text-align: center;
+          }
+          .application-loading-box img {
+            position: absolute;
+          left: 50%;
+          top: 45%;
+          margin-top: -50px;
+          margin-left: -50px;
+          width: 100px;
+          }
+        </style>
+        <!-- <div class="loader bg-light bg-opacity-50">
+          <img src="/assets/styles/images/load.gif" />
+        </div> -->
+
+        <div class="application-loading-container"  *ngIf="showSpinner">
+          <div class="application-loading-box">   <img src="/assets/styles/images/load.gif" /></div>
+        </div>
+      </div>
+    <div class="d-flex justify-content-between">
+        <div>
+          <app-navigation></app-navigation>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page"><a href="/patient/patient-details">Patient</a></li>
+                <li class="breadcrumb-item active" aria-current="page"><a routerLink="/patient/show-patient-profile" [queryParams]="{PID:PID}">Show Patient Profile</a></li>
+                <li class="breadcrumb-item active" aria-current="page">View Credit</li>
+              </ol>
+          </nav>
+          </div>
+          <div class="text-end mt-3">
+            <span class="mt-3" (click)="print()">
+              <button
+              data-toggle="tooltip" title="Print"
+                class="btn btn-outline-dark btn-sm me-2">
+                <i class="bi bi-printer"></i>
+              </button>
+            </span>
+            <span class="export-container mt-3"  (click)="exportPDF()">
+              <button
+              data-toggle="tooltip" title="Download Invoice"
+              class="btn btn-outline-dark btn-sm me-2">
+               Download
+            </button>
+          </span>
+            </div>
+          <!-- <div  class="export-container float-end mt-3">
+      <button (click)="exportPDF()"
+      class="btn btn-outline-dark btn-sm me-2">
+      <i class="bi bi-plus-lg"></i> Download Invoice
+    </button>
+  </div> -->
+</div>
+
+
+
+    <div class="page" >
+      <table id="downloadInvoice"  width="100%" border="0" align="center" cellpadding="5" cellspacing="10">
+        <thead >
+          <tr>
+            <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td width="75%"><a href="https://continuakids.com/" target="_blank"><img src="../../assets/styles/images/continua_logo.png" border="0" /></a></td>
+                  <td *ngIf="this.receiptInfo['Branch']" width="25%" align="right" valign="middle">
+                    Continua Kids,<br />
+                    {{this.receiptInfo['Branch']}}
+                    <!-- 6012, DLF Phase IV<br />
+                    Gurgaon, Haryana, 122002 -->
+                  </td>
+                </tr>
+              </table></td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border-top: 2px solid #36b65d;">
+                <div style="min-height: 180mm;">
+                <table width="95%" border="0" align="center" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center" valign="top">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td width="90%" align="center" valign="top"><strong style="color:#000;">RECEIPT</strong></td>
+                </tr>
+                <tr>
+                  <td width="90%" align="center" valign="top"><table width="100%" border="0" cellspacing="5" cellpadding="5">
+                    <tr>
+                      <td width="20%">Patient Name</td>
+                      <td width="40%">: {{patientName}} </td>
+                      <td width="20%">Receipt No.</td>
+                      <td width="20%">: {{ReceiptNo}}</td>
+                    </tr>
+                    <tr>
+                      <td>Date of Birth</td>
+                      <td>: {{dob}}</td>
+                      <td>Receipt Date</td>
+                      <td>: {{ReceiptDate}}</td>
+                    </tr>
+                    <tr>
+                      <td>Patient ID</td>
+                      <td>: {{patientId}} </td>
+                      <td>&nbsp;</td>
+                      <td>&nbsp;</td>
+                    </tr>
+                  </table></td>
+                </tr>
+                <tr>
+                  <td width="90%" align="center" valign="top">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td align="center" valign="top"><table width="98%" border="0" cellspacing="0" cellpadding="15">
+                    <tr style="font-size: 18px;" class="text-success">
+                      <td width="80%">Services/Charges Description</td>
+                      <td width="20%" >Amount (INR)</td>
+
+                    </tr>
+
+                    <tr>
+                      <td>
+                        <p><strong>Total Payable</strong></p>
+                        <p><strong>Amount Paid ({{ReceiptDate}}) {{PaymentMode}}</strong></p>
+                       </td>
+                      <td>
+                        <p>{{totalPayable}}</p>
+                        <p>{{totalPayable}}</p>
+                      </td>
+
+                    </tr>
+                    <tr>
+                      <td>
+                        <p><strong>Payment Details:&nbsp; {{BankName}}&nbsp; {{CardType}}&nbsp; {{CardNumber}}</strong></p>
+                        <p *ngIf="Comments"><strong>Transaction ID/ Comments:&nbsp; {{Comments}}</strong></p>
+                       </td>
+                      <td>
+
+                      </td>
+
+                    </tr>
+                    <tfoot>
+
+
+
+
+                    </tfoot>
+                  </table></td>
+                </tr>
+                <tr style="width: 98%;">
+                  <td style="padding-left: 15px;">
+                      <!-- <div *ngIf="showCardDetails"><strong>Card Details &nbsp; &nbsp; {{CardNumber}} &nbsp; &nbsp;: {{CardType}}</strong></div>
+                      <p *ngIf="Comments"><strong>Transaction ID  &nbsp; &nbsp;: {{Comments}}</strong></p> -->
+                      <!-- <p><strong>Bank Name</strong></p>
+                      <p><strong>Card Type</strong></p>
+                      <p><strong>Transaction Id</strong></p> -->
+                      <!-- <p><strong>Payment Details</strong>: pay_H52gUw1n8khVwD</p> -->
+
+                </tr>
+              </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr >
+          <td>
+           <div class="mx-5">
+            <small ><strong > <div class="text-center"> We are glad to serve you!</div>  </strong>
+
+            We at Continua kids, know that every child is unique in her or his own way, and our motto is to nurture them in the most effective and enjoyable way at his/her pace. Our nurturing environment, family culture, personalized curriculum, and methods are planned to improve every child's experience. We always celebrate the recovery of our young flag bearers and love to see them contributing to society.
+            With a team of more than 150 developmental therapists, we strive to support our children’s development as a whole—cognitively, physically, and emotionally. Our goal is to provide the absolute best care possible in a comfortable setting at affordable fees. I hope that you will agree that we are consistently meeting this goal. We would be glad if you share your experience because positive reviews from awesome customers like you will help others to feel confident about choosing Continua Kids. </small>
+          </div>
+          <div class="text-center"><strong><i>Thank you for your trust and most importantly, for choosing us.</i></strong></div>
+          </td>
+          </tr>
+          <tr>
+            <td>
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" class="smalltext">
+                <tr>
+                  <td width="33%" align="center" valign="middle">
+                    {{this.receiptInfo['Branch']}}
+                  </td>
+                  <td width="33%" align="center" valign="middle">01244000055<br />
+                    <a href="https://continuakids.com/" style="color: #666;">https://continuakids.com</a><br />
+                    <a href="mailto:info@continuakids.com" style="color: #666;">info@continuakids.com </a></td>
+                  <td width="33%" align="center" valign="middle">Monday to Saturday<br /><br />
+                    9:00 am - 7:00 pm</td>
+                </tr>
+                <tr>
+                  <td align="center" valign="middle">&nbsp;</td>
+                  <td align="center" valign="middle">&nbsp;</td>
+                  <td align="center" valign="middle">&nbsp;</td>
+                </tr>
+                <tr>
+
+                </tr>
+                <tr>
+                  <td colspan="3" align="center" valign="middle">This is an automatically generated invoice and does not require a signature</td>
+                  </tr>
+              </table>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+      </div>
+    </div>
+

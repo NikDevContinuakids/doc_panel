@@ -1,36 +1,48 @@
+<!-- <div *ngIf="showData" class="row">
+  <div class="col-md-12">
+    <div class="loader bg-light bg-opacity-50" *ngIf="showSpinner">
+      <img src="/assets/styles/images/load.gif" />
+    </div>
+    <app-navigation></app-navigation>
+    <div class="d-flex justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Doctor</li>
+        </ol>
+      </nav>
+  </div>
+  </div>
+</div> -->
+
+<div class="text-center">
+  <span class="lead text-primary">{{notRights}}</span>
+</div>
+<div *ngIf="rightsDataView==true">
 <dynamic-search-builder *ngFor="let flds of searchflds" [fields]="flds"
 (onSubmit)="searchData($event)">
 </dynamic-search-builder>
+</div>
 
 <div class="col-12">
-  <h4>
-    Doctor Details
-    <!-- <button
+ 
+
+    
+
+   <div class="d-flex justify-content-between">
+    <h4 *ngIf="rightsDataView==true">
+      Doctor Details</h4>
+      <button
       type="button"
-      class="btn btn-outline-primary float-end btn-sm"
-      [routerLink]="['/doctor-practice-details']"
-    >
-      <i class="bi bi-plus-lg"></i> Add Practice Details
-    </button>
-    &nbsp; -->
-    <button
-      type="button"
-      class="btn btn-outline-primary float-end btn-sm mx-2"
-      [routerLink]="['/master/doctor-registration']"
+      class="btn btn-secondary float-end btn-sm mb-2"
+      [routerLink]="['/admin/admin-details/doctor-registration']"
+      *ngIf="rightsDataAdd==true"
     >
       <i class="bi bi-plus-lg"></i> Add Doctor Details
     </button>
 
-    <button
-      type="button"
-      class="btn btn-outline-primary btn-sm float-end"
-      [routerLink]="['/doctor/doctor-appointment-dashboard']"
-    >
-      <i class="bi bi-calendar-check"></i> All Appointments
-    </button>
-    <br class="clear" />
-  </h4>
-  <div class="table-responsive">
+   </div>
+  <div class="table-responsive" *ngIf="rightsDataView==true">
     <table class="table table-bordered textwrap mb-0">
       <thead>
         <tr class="table-dark">
@@ -49,7 +61,8 @@
               class="text-primary"
               data-toggle="tooltip"
               title="Edit Doctor Details"
-              [routerLink]="['/master/doctor-registration']"
+              *ngIf="rightsDataEdit==true"
+              [routerLink]="['/admin/admin-details/doctor-registration']"
               [queryParams]="{ID: data.ID}"
             >
               <i class="bi bi-pencil-square"></i>
@@ -59,8 +72,9 @@
               id="btneditpractice"
               class="text-success"
               data-toggle="tooltip"
+              *ngIf="rightsDataEdit==true"
               title="Add Doctor Practice Details"
-              [routerLink]="['/master/doctor-practice-details']"
+              [routerLink]="['/admin/admin-details/doctor-practice-details']"
               [queryParams]="{ID: data.ID}"
             >
               <i class="bi bi-plus-circle"></i>
@@ -70,6 +84,7 @@
               id="btndelete"
               class="text-danger"
               data-toggle="tooltip"
+              *ngIf="rightsDataDelete==true"
               title="Delete"
               (click)="deleteDoctorDetails(data.ID)"
             >

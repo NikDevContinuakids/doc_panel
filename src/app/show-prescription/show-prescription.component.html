@@ -1,0 +1,255 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Prescription</title>
+<style type="text/css">
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+  font: 10pt "Arial" #000;
+  color: #000;
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+.page {
+  width: 210mm;
+  min-height: auto;
+  padding: 0cm;
+  margin: 0cm auto;
+  border: 0px #D3D3D3 solid;
+  border-radius: 0px;
+  background: white;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+.smalltext tr td {
+  font: 9pt "Arial" !important;
+  color: #000;
+}
+table tfoot tr td strong {
+	font-weight: 800;
+	color: #000;
+}
+.application-loading-container {
+        width: 99%;
+      height: 88vh;
+      position: absolute;
+      z-index: 9999;
+        /* display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 78vh; */
+      }
+
+      .application-loading-box {
+        width: 300px;
+        margin: 0px;
+        text-align: center;
+      }
+      .application-loading-box img {
+        position: absolute;
+      left: 50%;
+      top: 45%;
+      margin-top: -50px;
+      margin-left: -50px;
+      width: 100px;
+      }
+      @media print {
+	body {
+	  visibility: hidden;
+	}
+	#downloadPrescription {
+	  visibility: visible;
+	  position: absolute;
+	  left: 0;
+	  top: 0;
+	}
+  }
+
+</style>
+
+</head>
+
+<body>
+    <div id="loader">
+        <div class="application-loading-container"  *ngIf="showSpinner">
+          <div class="application-loading-box">   <img src="/assets/styles/images/load.gif" /></div>
+        </div>
+      </div>
+    <div class="d-flex justify-content-between">
+        <div>
+          <app-navigation></app-navigation>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page"><a href="/doctor-appointment">Doctor Appointment</a></li>
+              <li class="breadcrumb-item active" aria-current="page">View Prescription</li>
+            </ol>
+          </nav>
+          </div>
+          <div class="text-end mt-3">
+          <span class="mt-3" (click)="print()">
+            <button
+            data-toggle="tooltip" title="Print"
+              class="btn btn-outline-dark btn-sm me-2">
+              <i class="bi bi-printer"></i>
+            </button>
+          </span>
+          <span class="export-container mt-3"  (click)="exportPDF()">
+            <button
+            data-toggle="tooltip" title="Download Prescription"
+            class="btn btn-outline-dark btn-sm me-2">
+             Download
+          </button>
+        </span>
+          </div>
+
+
+</div>
+<div class="page">
+<table  id="downloadPrescription" width="100%" border="0" align="center" cellpadding="5" cellspacing="10">
+  <thead>
+    <tr>
+      <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td *ngIf="test" width="75%"><a href="https://continuakids.com/" target="_blank"><img src="../../assets/styles/images/continua_logo.png" border="0" /></a></td>
+            <td   width="25%" align="right" valign="middle">
+              Continua Kids,<br />
+              {{test}}
+              <!-- Continua Kids<br />
+              6012, DLF Phase IV<br />
+              Gurgaon, Haryana, 122002 -->
+            </td>
+          </tr>
+        </table></td>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border-top: 2px solid #36b65d;">
+      	<div style="min-height: 240mm;">
+      	<table width="95%" border="0" align="center" cellpadding="0" cellspacing="0">
+          <tr>
+            <td align="center" valign="top">&nbsp;</td>
+          </tr>
+          <tr>
+            <td width="90%" align="center" valign="top"><strong style="color:#000;">PRESCRIPTION</strong></td>
+          </tr>
+          <tr>
+            <td width="90%" align="center" valign="top"><table width="100%" border="0" cellspacing="5" cellpadding="5">
+              <tr>
+                <td width="20%">Patient Name</td>
+                <td width="40%">: {{patientName}}</td>
+                <td width="20%">Visit No.</td>
+                <td width="20%">: {{visitId}}</td>
+              </tr>
+              <tr>
+                <td>Date of Birth</td>
+                <td>: {{DOB}}</td>
+                <td>Visit Date</td>
+                <td>: {{visitDate}}</td>
+              </tr>
+              <tr>
+                <td>Patient ID</td>
+                <td>: {{patientId}} </td>
+                <td>Consultation</td>
+                <td>: {{visitType}}</td>
+              </tr>
+              <tr>
+                <td>Doctor Name</td>
+                <td>: {{doctorName}}</td>
+                <td>Specialization</td>
+                <td>: {{procedure}}</td>
+              </tr>
+
+            </table></td>
+          </tr>
+          <tr>
+            <td><hr></td>
+          </tr>
+          <tr >
+            <td>
+              <table width="100%" *ngIf="rowData">
+              <tr>
+                <td width="90%" align="center" valign="top">&nbsp;</td>
+              </tr>
+              <tr *ngIf="!prescriptionData">
+                <td align="center" valign="top">
+                  <table width="98%" border="0" cellspacing="0" cellpadding="15">
+                  <tr>
+                    <td width="25%" bgcolor="#c0c0c0">Medication</td>
+                    <td width="13%" bgcolor="#c0c0c0">Type</td>
+                    <td align="center" bgcolor="#c0c0c0">Route</td>
+                    <td align="center" bgcolor="#c0c0c0">Times&nbsp;a&nbsp;day</td>
+                    <td align="center" bgcolor="#c0c0c0">Duration</td>
+                    <td width="17%" align="center" bgcolor="#c0c0c0">Dosage</td>
+                    <td width="25%" bgcolor="#c0c0c0">Comment</td>
+                  </tr>
+                  <tr *ngFor="let row of rowData">
+                    
+                    <td [ngClass]="i!=0 || i!=columnData.length-1?'text-center':''" [ngClass]="row[column]==null && i>2 ?'d-none':''" *ngFor="let column of columnData; let i=index"> {{row[column]}}&nbsp;</td>
+                  
+                  </tr>
+
+                  <tfoot>
+                  </tfoot>
+                </table></td>
+              </tr>
+              <!-- <tr>
+                <td align="center">{{prescriptionData}}</td>
+              </tr> -->
+            </table>
+            </td>
+          </tr>
+
+        </table>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+
+
+
+  <tfoot>
+    
+    <tr>
+      <td>
+      	<table width="100%" border="0" cellspacing="0" cellpadding="0" class="smalltext">
+          <tr>
+            <td  width="33%" align="center" valign="middle"><strong>Register Office:</strong><br />
+           <span *ngIf="test"> {{test}}</span>
+             <!-- {{test}} 6012, DLF Phase IV<br />
+              Gurgaon, India<br />
+              122002 -->
+            </td>
+            <td width="33%" align="center" valign="middle"><strong>Contact Details:</strong><br />
+              01244000055<br />
+              <a href="https://continuakids.com/" style="color: #666;">https://continuakids.com</a><br />
+              <a href="mailto:info@continuakids.com" style="color: #666;">info@continuakids.com </a></td>
+            <td width="33%" align="center" valign="middle">Monday to Saturday<br /><br />
+              9:00 am - 7:00 pm</td>
+          </tr>
+          <tr>
+            <td colspan="3" align="left" valign="middle">
+            	<!-- <div style="margin: 20px 30px 10px 30px;"><small>You can take<strong> &quot;ONLINE APPOINTMENT&quot; </strong>from our mobile app at <strong>ANY TIME</strong> &gt; Log on continualkids /<strong> CALL CENTER Number</strong> - XXXXXXX</small></div> -->
+            	<div style="margin: 0px 30px;"><small>Printed On: {{currentDate|date: 'dd/MM/yyyy'}}  {{currentTime}} <span id='date-time'></span>.</small></div>
+            </td>
+            </tr>
+          </table>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+
+
+</body>
+</html>
